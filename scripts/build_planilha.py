@@ -247,6 +247,7 @@ revs = [
     ('24/07/2026', 'Exaustão da ilha: plenum embutido no forro c/ 2 frestas de 30 mm + luz linear integrada; motor inline remoto na área técnica; automação pelo consumo do circuito do Invisacook', '1.100 m³/h @ 200 Pa · duto Ø250 (v=6,2 m/s) · 32-38 dB(A) na cozinha · NOVO PONTO SEM RETORNO: furo Ø250 na laje da técnica (etapa 5)'),
     ('27/07/2026', 'Hidrossanitário dimensionado e desenhado (F-11 água, F-12 esgoto, F-13 pluvial/cisterna)', 'Esgoto 50 UHC (Ø100 c/ folga de 4×) · caixa de gordura DUPLA · calhas 150×100 · cisterna 5.000 L · 3 folhas novas no caderno (13 no total)'),
     ('27/07/2026', 'Reservação potável migra da laje da área técnica para o SOLO, com pressurizador', 'Caixa de 1.000 L na técnica = 340 kgf/m² (NBR 6120: 150) · no solo a laje fica em 131 kgf/m² e a autonomia sobe de 33 h para 100 h'),
+    ('30/07/2026', 'Aditivo acrílico p/ argamassa especificado (tipo Smart Additive/Drylevis ou equivalente)', 'Chapisco/basecoat do Monolev · reforço da junta Monolev↔Lightwall · camada fina nas áreas úmidas dos banheiros — cotar equivalentes antes de fechar marca'),
     ('24/07/2026', 'Área técnica passa a ser ABERTA (sem porta, portão-gradil) c/ escada marinheiro na parede da Luz 2', 'Garante ar para a bomba de calor (11,5 m³ fechados seriam insuficientes; fabricantes exigem 15-20 m³ ou ventilação permanente) · exige equipamentos IP65'),
 ]
 for i, (d, a, imp) in enumerate(revs):

@@ -1803,6 +1803,17 @@
       "id": "IT164",
       "tipo": "material",
       "etapa": 8
+    },
+    {
+      "categoria": "Geral / Estrutura",
+      "item": "Aditivo acrílico p/ argamassa (tipo Smart Additive/Drylevis) — chapisco, basecoat e camada fina",
+      "especificacao": "resina acrílica c/ fibras, polímeros · aumenta aderência, flexibilidade e resistência a fissura/retração · compatível c/ cimento, cal e gesso",
+      "unidade": "vb",
+      "quantidade": 1,
+      "obs": "ESPECIFICADO p/: (1) chapisco/basecoat do Monolev — sistema EPS, mesma função do \"Base Coat p/ EPS/Capoto/EIFS\" da ficha do produto; (2) reforço da junta dissimilar Monolev↔Lightwall (tela+basecoat já previstos); (3) camada fina em áreas úmidas — banheiros/box, reforçando o microcimento · marca base Drylevis (Smart Additive/Elastment) — cotar equivalentes (Quartzolit, Vedacit, Bianco) e comparar ficha técnica antes de fechar",
+      "id": "IT165",
+      "tipo": "material",
+      "etapa": 4
     }
   ]
 }
