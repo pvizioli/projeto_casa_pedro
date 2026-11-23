@@ -38,8 +38,8 @@
       "item": "Laje vigotas + EPS — PISO do superior + técnica (estrutural)",
       "especificacao": null,
       "unidade": "m²",
-      "quantidade": 70,
-      "obs": "inclui capa de concreto · é o piso, não forro",
+      "quantidade": 79,
+      "obs": "inclui capa de concreto · é o piso, não forro · área conferida em nov/2026 pela geometria do modelo 3D: piso do superior 74,4 m² (mezanino 8,3 + faixa SO 34,1 + borda do vão 6,5 + suíte 25,6) + técnica 4,8 = 79,2 m² · o terraço em balanço (18,3 m²) está no IT019",
       "id": "IT004",
       "tipo": "material",
       "etapa": 5

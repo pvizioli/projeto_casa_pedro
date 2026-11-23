@@ -8,17 +8,30 @@ Cada gravação feita pelo site vira um **commit** nos arquivos `dados/*.json`.
 
 ```
 projeto_casa_pedro/
-├── index.html            → painel (etapas, cotações, comparativo)
-├── blueprints.html       → as 6 folhas do estudo preliminar (F-01–F-06)
+├── index.html            → painel: régua de obra, etapas, cotações, comparativo
+├── blueprints.html       → caderno de 13 pranchas (F-01 a F-13) + índice lateral
+├── circuitos.html        → instalações: E-01 a E-03 (elétrica), H-01 a H-03 (hidráulica)
+├── modelo-3d.html        → maquete 3D navegável da casa (mapa + "ver pelos olhos")
 ├── css/estilo.css
 ├── js/
-│   ├── github.js         → leitura/escrita via API do GitHub (⚠ ajustar owner/repo)
-│   └── app.js
-└── dados/
-    ├── etapas.json       → 13 etapas c/ faixa de custo, status, % e custo real
-    ├── itens.json        → catálogo de 116 itens cotáveis (da planilha)
-    └── cotacoes.json     → cotações registradas pelo site
+│   ├── github.js         → leitura/escrita via API do GitHub (pvizioli/projeto_casa_pedro)
+│   ├── app.js            → painel
+│   ├── casa3d.js         → geometria e interface do modelo 3D
+│   └── vendor/three-bundle.min.js → three.js r186 local (sem CDN)
+├── dados/
+│   ├── etapas.json       → 13 etapas c/ faixa de custo, status, % e custo real
+│   ├── itens.json        → catálogo de itens cotáveis (IT001…)
+│   └── cotacoes.json     → cotações registradas pelo site
+├── docs/                 → estudos e plano de negócio
+└── scripts/              → geração da planilha (GitHub Actions)
 ```
+
+## Modelo 3D
+
+`modelo-3d.html` abre a casa inteira em 3D: paredes Monolev e Lightwall, esquadrias,
+escada, mobiliário, cobertura treliçada, lanternim, cobogó e muro. Embaixo há um mapa
+da planta: toque para colocar uma pessoa e use **Ver pelos olhos** para andar dentro da
+casa. O three.js vem de `js/vendor/`, então a página não depende de CDN.
 
 ## Montagem — passo a passo
 
@@ -29,11 +42,8 @@ projeto_casa_pedro/
 3. **Renomeie seu arquivo de blueprints para `blueprints.html`** e suba junto.
 
 ### 2. Ajustar o site para o seu repositório
-Abra `js/github.js` e edite as duas primeiras linhas:
-```js
-owner: 'SEU_USUARIO',        // ← seu usuário do GitHub
-repo:  'projeto_casa_pedro',
-```
+`js/github.js` já aponta para `pvizioli/projeto_casa_pedro`. Só mude se o
+repositório trocar de dono ou de nome.
 
 ### 3. Ativar o GitHub Pages
 Repo → **Settings → Pages** → Source: `Deploy from a branch` →
