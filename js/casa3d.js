@@ -238,6 +238,8 @@ divTer(0,10.5,1.5,10.5,[],M.microcimento);
 divTer(1.5,10.5,1.5,13,[]);
 
 divSup(-1.5,3.5,2.5,3.5,[]);
+divSup(-1.5,2.1,0,2.1,[]);                                                 // lavabo do mezanino 1,50 × 1,40 (exaustão mecânica)
+divSup(0,2.1,0,3.5,[{a:0.37,b:1.02,y0:PISO2,y1:PISO2+2.1,lado:1}]);
 divSup(0,3.5,0,5.5,[{a:0.8,b:1.5,y0:PISO2,y1:PISO2+2.1,lado:-1}]);
 divSup(2.5,3.5,2.5,8.2,[{a:0.5,b:1.3,y0:PISO2,y1:PISO2+2.1,lado:-1}]);
 divSup(0,8.2,2.5,8.2,[]);
@@ -565,7 +567,10 @@ tapete(S,-1.2,3.3,0.6,3.2,P2,M.tapete);
 mesa(S,-0.7,1.1,0.2,0.85,P2,M.freijo,M.preto);
 caixa(S,-0.05,0.55,P2+0.79,P2+1.15,0.3,0.33,M.preto); caixa(S,0.15,0.35,P2+0.75,P2+0.79,0.35,0.5,M.preto);
 cadeira(S,0.2,P2,1.25,Math.PI,M.preto,M.preto);
-estante(S,-1.42,0.4,3.0,3.42,P2,2.3);
+estante(S,0.1,1.9,3.0,3.42,P2,2.3);
+/* lavabo do mezanino */
+caixa(S,-0.95,-0.25,P2+0.82,P2+0.86,2.15,2.55,M.sinterEsc); cuba(S,-0.6,P2+0.86,2.35,0.15); torneira(S,-0.6,P2+0.86,2.17,0);
+espelho(S,-0.9,-0.3,P2+1.0,P2+1.6,2.11,2.13); vasoSanitario(S,-1.25,P2,3.05,-Math.PI/2);
 poltrona(S,2.6,P2,2.4,-2.6);
 cil(S,3.15,P2,P2+1.55,2.9,0.015,M.preto); cil(S,3.15,P2+1.5,P2+1.72,2.9,0.16,M.linho,18,0.11);
 /* banheiro do quarto */
@@ -658,7 +663,7 @@ const ROT_T=[['Garagem',1,1.6,2.8],['Sala, pé-direito duplo',5.4,1.6,3.0],['Jan
   ['Lavabo',0.75,1.5,6.25],['Cozinha',5.6,1.6,9.0],['Ilha com Invisacook',3.4,1.4,10.65],['Despensa',0.75,2.6,9.95],
   ['Banheiro',0.75,1.5,11.75],['Lavanderia',7.9,2.3,11.1],['Jardim de inverno',7.9,2.3,2.85],['Varal',7.9,2.3,6.95],
   ['Varanda gourmet',3.3,1.4,14.5],['Churrasqueira',6.9,2.3,13.55]];
-const ROT_S=[['Mezanino',1,P2+1.6,1.75],['Banho do quarto',-0.75,P2+1.6,4.5],['Quarto',1.25,P2+1.6,5.3],['Corredor',3.05,P2+1.6,6.0],
+const ROT_S=[['Mezanino',1,P2+1.6,1.4],['Lavabo',-0.75,P2+1.6,2.8],['Banho do quarto',-0.75,P2+1.6,4.5],['Quarto',1.25,P2+1.6,5.3],['Corredor',3.05,P2+1.6,6.0],
   ['Copa',1.25,P2+1.6,8.85],['Suíte',1.2,P2+1.6,11.2],['Closet',5.35,P2+1.7,11.0],['Banho da suíte',6.45,P2+1.6,10.9],
   ['Terraço',3.6,P2+1.4,14.3],['Área técnica aberta',7.9,P2+1.6,11.0]];
 const ROT_X=[['Cobogó, 3,00 m',6.0,3.5,-1.0],['Rua do condomínio',3.5,0.4,-7],['Quintal',3.5,0.5,19],['Cisterna 5.000 L',-1,2.2,14.7],
