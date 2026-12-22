@@ -56,7 +56,7 @@
       "nome": "Cobertura + lanternim",
       "estimativa_baixa": 40000,
       "estimativa_alta": 60000,
-      "obs": "estrutura, telha sanduíche, vidro/básculas, rufos e calhas",
+      "obs": "estrutura, telha sanduíche, vidro/básculas, rufos e calhas · REVISÃO 01: a faixa foi estimada com 100 m² de telha e 3 treliças; a geometria pede 145 m² e 4 treliças. RECOTAR",
       "status": "nao_iniciada",
       "progresso": 0,
       "custo_real": 0
@@ -106,7 +106,7 @@
       "nome": "Acabamentos resinados (sem porcelanato)",
       "estimativa_baixa": 48000,
       "estimativa_alta": 82000,
-      "obs": "resinados + carpete de pedra + microcimento · forro gesso+EPS ~47 m² (quartos/copa/banheiros/corredor) · forro de MADEIRA ~45 m² acompanhando o telhado (mezanino + vão duplo)",
+      "obs": "resinados + carpete de pedra + microcimento · forro gesso+EPS ~55 m² (quartos/copa/banheiros/corredor) · forro de MADEIRA ~45 m² acompanhando o telhado (mezanino + vão duplo)",
       "status": "nao_iniciada",
       "progresso": 0,
       "custo_real": 0

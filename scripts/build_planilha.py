@@ -251,6 +251,10 @@ revs = [
     ('22/11/2026', 'Laje de piso (IT004) corrigida de 70 para 79 m²', 'Conferida pela geometria: piso do superior 74,4 m² + técnica 4,8 m² · terraço em balanço segue no IT019'),
     ('30/07/2026', 'Aditivo acrílico p/ argamassa especificado (tipo Smart Additive/Drylevis ou equivalente)', 'Chapisco/basecoat do Monolev · reforço da junta Monolev↔Lightwall · camada fina nas áreas úmidas dos banheiros — cotar equivalentes antes de fechar marca'),
     ('24/07/2026', 'Área técnica passa a ser ABERTA (sem porta, portão-gradil) c/ escada marinheiro na parede da Luz 2', 'Garante ar para a bomba de calor (11,5 m³ fechados seriam insuficientes; fabricantes exigem 15-20 m³ ou ventilação permanente) · exige equipamentos IP65'),
+    ('21/12/2026', 'REVISÃO 01 · Escada sai da fachada e vai para a parede da garagem; entrada sob o patamar; lavabo do mezanino removido', 'Piso do degrau 20 → 28 cm · quarto 11,1 → 14,2 m² · banheiro do quarto 2,6 → 4,5 m² · F-14 nova'),
+    ('21/12/2026', 'REVISÃO 01 · Suíte e sacada num ambiente só; banheiro da suíte com parede de vidro; closet aberto para a sacada; copa do outro lado do corredor', 'Suíte 32,5 m² · 4ª treliça e quadro de topo no balanço (validar no estrutural)'),
+    ('21/12/2026', 'REVISÃO 01 · Telhado +15 cm e água NE 18% → 8% para a treliça passar acima dos forros; calha embutida na divisa da viela', 'Forro 2,70 nos dormitórios · telha 100 → 145 m² (medido) · calhas 26 → 32 m'),
+    ('21/12/2026', 'REVISÃO 01 · Despensa sem parede, em marcenaria; churrasqueira na faixa NE com chaminé externa; janela alta no mezanino', '4 itens novos (IT166 a IT169) · erros e pendências na F-15'),
 ]
 for i, (d, a, imp) in enumerate(revs):
     corpo(ws, 3 + i, [d, a, imp])

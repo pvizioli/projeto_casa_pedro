@@ -9,7 +9,7 @@ Cada gravação feita pelo site vira um **commit** nos arquivos `dados/*.json`.
 ```
 projeto_casa_pedro/
 ├── index.html            → painel: régua de obra, etapas, cotações, comparativo
-├── blueprints.html       → caderno de 13 pranchas (F-01 a F-13) + índice lateral
+├── blueprints.html       → caderno de 15 pranchas (F-01 a F-15) + índice lateral
 ├── circuitos.html        → instalações: E-01 a E-03 (elétrica), H-01 a H-03 (hidráulica)
 ├── modelo-3d.html        → casa em 3D com luz calculada: caminhar, passeio, fotos
 ├── modelo-3d-mobiliado.html → maquete anterior, com móveis
@@ -37,11 +37,11 @@ projeto_casa_pedro/
 - **Por fora / Entrar / Passeio**: girar a casa, caminhar (paredes, portas e escada valem) ou passeio guiado de 1 minuto.
 - **Manhã / Tarde / Noite**: sol de São Paulo em 21 de julho, e as lâmpadas do projeto.
 - **Camadas**: pavimentos, estrutura, corte, telhado, cobogó, muro, vegetação e nomes.
-- **Fotos**: 12 imagens finais em `modelo/fotos/`.
+- **Fotos**: 14 imagens finais em `modelo/fotos/`.
 - `modelo-3d-mobiliado.html`: a maquete anterior, com móveis.
 
 Tudo é local (three.js r186 em `js/vendor`), cerca de 7 MB na primeira abertura. Para mudar uma medida,
-edite `ferramentas/render/casa.py` e siga o `LEIA-ME.md` da mesma pasta.
+edite `ferramentas/render/casa.py` (o 3D e as pranchas saem dele) e siga o `LEIA-ME.md` da mesma pasta.
 
 ## Montagem — passo a passo
 

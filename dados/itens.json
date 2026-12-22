@@ -68,11 +68,11 @@
     },
     {
       "categoria": "Geral / Estrutura",
-      "item": "Estrutura metálica da cobertura — 3 treliças galvanizadas a fogo + terças/contrav. Z275",
-      "especificacao": "3 treliças banzos paralelos h=0,40 @3,25 (vão 7,30, degrau triangulado no lanternim): banzos tubo 50×50×2,00 · diagonais 30×30×2,00 · ~72 kg/un · terças Ue100×50×17×2,00 4 linhas @1,33/0,98 · contrav. Ø12 + esticador · vigotas Ue150 @1,25 sobre serviço · ~0,95-1,15 t",
+      "item": "Estrutura metálica da cobertura — 4 treliças galvanizadas a fogo + terças/contrav. Z275",
+      "especificacao": "4 treliças TR1–TR4 em 3,25 · 6,50 · 9,50 · 13,00 (banzos paralelos h=0,40, vão 7,30, degrau triangulado no lanternim): banzos tubo 50×50×2,00 · diagonais 30×30×2,00 · ~72 kg/un · terças Ue100×50×17×2,00 · 5 linhas de 15,50 m · quadro de topo + 6 montantes na ponta do balanço · contrav. Ø12 + esticador · vigotas Ue150 @1,25 sobre serviço",
       "unidade": "m²",
-      "quantidade": 95,
-      "obs": "treliças soldadas em fábrica e galvanizadas a fogo INTEIRAS, parafusadas em obra (tubos c/ furo de dreno) · oitões NO/SE apoiam direto na parede · plenum de 0,40 entre banzos p/ ventilador, luminárias e linhas do split · ver F-07/F-08/F-09",
+      "quantidade": 145,
+      "obs": "REVISÃO 01 (dez/2026): era 95 m² e 3 treliças. A 4ª substitui o apoio da parede entre suíte e sacada · quadro de topo NÃO DIMENSIONADO: descarrega na ponta do balanço de 2,50 · massa total a recalcular no projeto estrutural · água NE a 8% e telhado 15 cm mais alto · ver F-07/F-08/F-09",
       "id": "IT007",
       "tipo": "material",
       "etapa": 6
@@ -80,10 +80,10 @@
     {
       "categoria": "Geral / Estrutura",
       "item": "Telha sanduíche EPS",
-      "especificacao": null,
+      "especificacao": "trapezoidal, inclinação mínima 5% (água NE fica em 8%)",
       "unidade": "m²",
-      "quantidade": 100,
-      "obs": "não cobre a faixa de luz (8,20 × 1,20 descoberta) · cobre serviço/técnica (4,00 × 1,20)",
+      "quantidade": 145,
+      "obs": "REVISÃO 01: era 100 m². Medido na geometria com beirais e extensão da suíte · não inclui perda nem transpasse · não cobre a faixa de luz (8,20 × 1,20)",
       "id": "IT008",
       "tipo": "material",
       "etapa": 6
@@ -93,8 +93,8 @@
       "item": "Lanternim — vidro laminado/policarbonato + básculas",
       "especificacao": null,
       "unidade": "m²",
-      "quantidade": 12,
-      "obs": "13 m × 0,90",
+      "quantidade": 14.6,
+      "obs": "16,20 m × 0,90 (era 13 m: faltava o trecho da extensão)",
       "id": "IT009",
       "tipo": "material",
       "etapa": 6
@@ -115,19 +115,19 @@
       "item": "Guarda-corpos (mezanino, corredor, escada)",
       "especificacao": null,
       "unidade": "m",
-      "quantidade": 14,
-      "obs": "metálico/vidro — definir",
+      "quantidade": 15,
+      "obs": "vidro no mezanino/corredor 6,7 m · patamar 1,8 m · corrimão e guarda da escada 5,7 m",
       "id": "IT011",
       "tipo": "material",
       "etapa": 3
     },
     {
       "categoria": "Geral / Estrutura",
-      "item": "Escada metálica aberta (fachada norte)",
-      "especificacao": null,
+      "item": "Escada metálica aberta — junto à parede da garagem",
+      "especificacao": "18 espelhos de 17,5 cm · 17 pisos de 28 cm · largura 0,90 · lance de 4,76 m · patamar 0,90 × 0,92 no topo",
       "unidade": "vb",
       "quantidade": 1,
-      "obs": "estrutura + degraus",
+      "obs": "REVISÃO 01: saiu da fachada norte (lance não cabia em 3,80 m). Estrutura + degraus · ver F-14",
       "id": "IT012",
       "tipo": "material",
       "etapa": 3
@@ -138,7 +138,7 @@
       "especificacao": null,
       "unidade": "vb",
       "quantidade": 1,
-      "obs": "detalhar por vão",
+      "obs": "detalhar por vão · REVISÃO 01: quarto 1,80 × 1,20 · banheiros e lavabo 1,00 × 0,60 · banho da suíte 1,00 × 0,85 · sai a porta-balcão da suíte · janela alta e parede de vidro em itens próprios",
       "id": "IT013",
       "tipo": "material",
       "etapa": 7
@@ -248,7 +248,7 @@
       "especificacao": null,
       "unidade": "vb",
       "quantidade": 1,
-      "obs": "canto leste da varanda",
+      "obs": "REVISÃO 01: na faixa NE descoberta (1,00 × 1,00), chaminé por fora, sem furar laje nem telhado · confirmar regra do condomínio para churrasqueira junto à divisa",
       "id": "IT023",
       "tipo": "material",
       "etapa": 12
@@ -289,10 +289,10 @@
     {
       "categoria": "Geral / Estrutura",
       "item": "Janelão vertical fachada noroeste (vidro laminado) + película espelhada",
-      "especificacao": "parede da escada · 3,20 × 4,70 m · peitoril 1,00 · caixilho estruturado",
+      "especificacao": "sala · 3,20 × 4,70 m · peitoril 1,00 · caixilho estruturado",
       "unidade": "m²",
       "quantidade": 15,
-      "obs": "CORRIGIDO: largura alinhada à planta F-02 (era 2,2 m no catálogo e 2,4 m na elevação — a planta sempre mostrou 3,20 m, cobrindo todo o lance da escada) · película espelhada só no trecho do piso superior; térreo com vidro transparente",
+      "obs": "película espelhada só no trecho do piso superior; térreo com vidro transparente · REVISÃO 01: a escada saiu da frente dele",
       "id": "IT027",
       "tipo": "material",
       "etapa": 7
@@ -409,11 +409,11 @@
     },
     {
       "categoria": "Hidráulica",
-      "item": "Tubo PVC pluvial 88 mm",
+      "item": "Tubo PVC pluvial Ø100",
       "especificacao": "condutores das calhas",
       "unidade": "m",
-      "quantidade": 12,
-      "obs": "2 descidas",
+      "quantidade": 18,
+      "obs": "3 descidas: duas no fundo e a da calha embutida, no corredor",
       "id": "IT038",
       "tipo": "material",
       "etapa": 8
@@ -632,8 +632,8 @@
       "item": "Caixa d'água 1.000 L",
       "especificacao": "c/ bóia, extravasor e limpeza",
       "unidade": "un",
-      "quantidade": 1,
-      "obs": null,
+      "quantidade": 0,
+      "obs": "ELIMINADA: substituída pela reserva de 3.000 L no solo (ver Reserva potável)",
       "id": "IT058",
       "tipo": "material",
       "etapa": 8
@@ -1194,7 +1194,7 @@
       "especificacao": "quente/frio",
       "unidade": "un",
       "quantidade": 2,
-      "obs": "suíte e quarto — fluxo fora da cama",
+      "obs": "suíte e quarto — fluxo fora da cama · REVISÃO 01: a suíte passou a 32 m² com ~17 m² de vidro. RECALCULAR a carga térmica antes de comprar",
       "id": "IT109",
       "tipo": "material",
       "etapa": 10
@@ -1281,8 +1281,8 @@
       "item": "Forro nivelado gesso acartonado + EPS — pav. superior (quartos, copa, banheiros, corredor)",
       "especificacao": "não acompanha a água do telhado · placas EPS sobre perfilado + gesso",
       "unidade": "m²",
-      "quantidade": 47,
-      "obs": "SEM o mezanino (forro de madeira) · embutir iluminação e sensores antes do fechamento · alçapões de inspeção",
+      "quantidade": 55,
+      "obs": "SEM o mezanino (forro de madeira) · embutir iluminação e sensores antes do fechamento · alçapões de inspeção · forro a 2,70 no quarto e na suíte e 2,50 nos demais",
       "id": "IT117",
       "tipo": "material",
       "etapa": 11
@@ -1303,7 +1303,7 @@
       "item": "Divisórias Lightwall 2P 90 mm — pav. superior completo + lavabo e banheiro do térreo",
       "especificacao": "painéis 2500/3000×610×90 · juntas c/ tela de fibra + basecoat · fixação à laje e à estrutura conforme manual (§8) · uso SVVIE homologado",
       "unidade": "m²",
-      "quantidade": 100,
+      "quantidade": 95,
       "obs": "superior: todas as internas · térreo: caixa do lavabo (canto garagem/corredor) e do banheiro do fundo · hidráulica pesada em shaft ou no radier (cava ≤ 50% = 45 mm: NÃO passa esgoto de 100 mm) · juntas dissimilares Monolev↔Lightwall c/ tela 10 cm cada lado",
       "id": "IT119",
       "tipo": "material",
@@ -1576,7 +1576,7 @@
     {
       "categoria": "Hidráulica",
       "item": "Lavabo do térreo — vaso + cuba + torneira + sifão",
-      "especificacao": "lavabo 1,50 × 1,50 no canto da garagem c/ o corredor lateral · janela p/ o corredor",
+      "especificacao": "lavabo 1,50 × 1,50 no canto da garagem c/ o corredor lateral · janela 1,00 × 0,60 p/ o corredor",
       "unidade": "cj",
       "quantidade": 1,
       "obs": "CRÍTICO: esgoto de 100 mm do vaso NÃO cabe em painel Lightwall de 90 mm — sai pelo RADIER, posição congelada antes da concretagem (etapa 2)",
@@ -1740,11 +1740,11 @@
     },
     {
       "categoria": "Hidráulica",
-      "item": "Calhas retangulares 150 × 100 mm — 2 bordas longas",
+      "item": "Calhas retangulares 150 × 100 mm — NE, SO dos fundos e embutida da garagem",
       "especificacao": "chapa galvanizada #24 (0,65 mm) ou alumínio · declividade 0,5% para o fundo (SE) · suportes a cada 0,80 m · grelha folha-guarda",
       "unidade": "m",
-      "quantidade": 26,
-      "obs": "capacidade 443 L/min vs 169 L/min da calha mais carregada (folga 2,6×) · I=172 mm/h São Paulo T=5 anos · ver F-13",
+      "quantidade": 32,
+      "obs": "maior trecho (NE) 184 L/min para 443 L/min de capacidade (2,4×) com I=172 mm/h, T=5 anos · a embutida exige extravasor e deve ser dimensionada com T=25 · ver F-13",
       "id": "IT159",
       "tipo": "material",
       "etapa": 6
@@ -1752,7 +1752,7 @@
     {
       "categoria": "Hidráulica",
       "item": "Condutores verticais Ø100 + coletor pluvial até a cisterna",
-      "especificacao": "2 descidas Ø100 (capacidade ~430 L/min cada) no fundo SE + coletor Ø100 i=1% ao longo da parede do fundo",
+      "especificacao": "3 descidas Ø100 (capacidade ~430 L/min cada): duas no fundo SE e uma no corredor SO + coletor Ø100 i=1%",
       "unidade": "vb",
       "quantidade": 1,
       "obs": "as duas calhas caem para o fundo → descidas chegam juntas na cisterna, sem coletor atravessando o quintal",
@@ -1763,10 +1763,10 @@
     {
       "categoria": "Hidráulica",
       "item": "Cisterna de água de chuva 5.000 L + filtro + descarte de primeira chuva",
-      "especificacao": "reservatório 5.000 L · filtro de malha 1 mm · dispositivo de first flush 216 L (2 mm × 108 m²) c/ dreno lento · extravasor com sifão e tela",
+      "especificacao": "reservatório 5.000 L · filtro de malha 1 mm · dispositivo de first flush 282 L (2 mm × 141 m²) c/ dreno lento · extravasor com sifão e tela",
       "unidade": "cj",
       "quantidade": 1,
-      "obs": "NBR 15527 · potencial de captação 121 m³/ano (108 m² × 1.470 mm × 0,85 × 0,90) · autonomia 28 dias (irrigação+lavagem) ou 16 dias se alimentar vasos · POSIÇÃO A CONFIRMAR: parede do fundo SE, junto ao canto com o corredor SO",
+      "obs": "NBR 15527 · potencial de captação 158 m³/ano (141 m² × 1.470 mm × 0,85 × 0,90) · autonomia 28 dias (irrigação+lavagem) ou 16 dias se alimentar vasos · POSIÇÃO A CONFIRMAR: parede do fundo SE, junto ao canto com o corredor SO",
       "id": "IT161",
       "tipo": "material",
       "etapa": 8
@@ -1814,6 +1814,50 @@
       "id": "IT165",
       "tipo": "material",
       "etapa": 4
+    },
+    {
+      "categoria": "Geral / Estrutura",
+      "item": "Janela alta do mezanino — faixa horizontal com básculas",
+      "especificacao": "4,00 × 0,60 m · peitoril 1,85 · 4 módulos, 2 com báscula",
+      "unidade": "m²",
+      "quantidade": 2.4,
+      "obs": "REVISÃO 01 · fachada NO · prever acionamento motorizado ou haste",
+      "id": "IT166",
+      "tipo": "material",
+      "etapa": 7
+    },
+    {
+      "categoria": "Geral / Estrutura",
+      "item": "Parede de vidro do banheiro da suíte",
+      "especificacao": "1,28 × 2,50 m · vidro laminado temperado",
+      "unidade": "m²",
+      "quantidade": 3.2,
+      "obs": "REVISÃO 01 · entre o banheiro e a sacada · prever cortina rolô: a película inverte à noite",
+      "id": "IT167",
+      "tipo": "material",
+      "etapa": 7
+    },
+    {
+      "categoria": "Geral / Estrutura",
+      "item": "Despensa em marcenaria — armário corrido na cozinha",
+      "especificacao": "3,40 × 0,60 × 2,70 m · 7 módulos, 2 com gavetas resfriadas e grelha de ventilação",
+      "unidade": "cj",
+      "quantidade": 1,
+      "obs": "REVISÃO 01 · substitui a parede da despensa",
+      "id": "IT168",
+      "tipo": "material",
+      "etapa": 12
+    },
+    {
+      "categoria": "Geral / Estrutura",
+      "item": "Cortinas rolô — suíte, closet e banheiro da suíte",
+      "especificacao": "blackout na suíte e no closet · tela resistente à umidade no banheiro",
+      "unidade": "vb",
+      "quantidade": 1,
+      "obs": "REVISÃO 01 · a película espelhada não dá privacidade à noite com luz acesa",
+      "id": "IT169",
+      "tipo": "material",
+      "etapa": 12
     }
   ]
 }

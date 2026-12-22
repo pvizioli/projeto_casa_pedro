@@ -46,6 +46,11 @@ def grava(ob,chaves,modo):
     tp=np.empty(len(me.loop_triangles),np.int32); me.loop_triangles.foreach_get('polygon_index',tp); g=np.empty(len(me.polygons),np.int32); me.attributes['grupo'].data.foreach_get('value',g); tg=g[tp]
     vi=np.empty(nl,np.int32); me.loops.foreach_get('vertex_index',vi); co=np.empty(len(me.vertices)*3,np.float32); me.vertices.foreach_get('co',co); co=co.reshape(-1,3)[vi]; co=np.stack([co[:,0],co[:,2],-co[:,1]],1)
     no=np.empty(nl*3,np.float32); me.corner_normals.foreach_get('vector',no); no=no.reshape(-1,3); no=np.stack([no[:,0],no[:,2],-no[:,1]],1); n8=np.round(no*127).astype(np.int8)
+    # faces coplanares ao forro e ao piso do superior: 4 a 5 mm de folga para o navegador não piscar
+    if modo=='L':
+        x,y,z=co.T; b=(no[:,1]<-.9)&(np.abs(y-casa.GB)<1e-3)&(((np.abs(x-3.59)<.0465)&(z>3.4)&(z<9.51))|((np.abs(z-9.5)<.0465)&(x>5.9))|((np.abs(z-13)<.0465)&(x>4.4)))
+        c3=b[T].all(1); co[T[c3].ravel(),1]+=.004; print('folga forro',c3.sum())
+    else: b=(co[:,1]>casa.P2+.0005)&(co[:,1]<casa.P2+.0045); co[b,1]+=.005; print('folga ralos',b.sum())
     if modo=='L': uv=np.empty(nl*2,np.float32); me.uv_layers['uv1'].data.foreach_get('uv',uv); uv=np.round(uv.reshape(-1,2)*65535).astype(np.uint16)
     for i,(c,m,_) in enumerate(chaves):
         t=T[tg==i]; ls,inv=np.unique(t.ravel(),return_inverse=True)
@@ -60,17 +65,10 @@ def grava(ob,chaves,modo):
 from scipy.spatial import cKDTree
 _me=bpy.data.objects['V'].data; _n=len(_me.loops); _vi=np.empty(_n,np.int32); _me.loops.foreach_get('vertex_index',_vi); _co=np.empty(len(_me.vertices)*3,np.float32); _me.vertices.foreach_get('co',_co); _co=_co.reshape(-1,3)[_vi]; _no=np.empty(_n*3,np.float32); _me.corner_normals.foreach_get('vector',_no); _no=_no.reshape(-1,3)
 _K=np.concatenate([_co,_no*.09],1); _D,_I=cKDTree(_K).query(_K,k=14,distance_upper_bound=.11); _w=np.where(np.isfinite(_D),np.exp(-(np.where(np.isfinite(_D),_D,9)/.05)**2),0); _I=np.minimum(_I,_n-1)
-for q in VL: VL[q]=(VL[q][_I]*_w[...,None]).sum(1)/_w.sum(1)[:,None]
+# vértice embutido (sem luz em momento nenhum) não entra na média; se só houver embutidos em volta, copia o vizinho iluminado mais próximo
+_v=sum(E.sum(1) for E in VL.values())>.012; _w=_w*_v[_I]; _t=_w.sum(1); _s=np.flatnonzero(_v); _z=_t<1e-6; _j=_s[cKDTree(_K[_s]).query(_K[_z])[1]]; print('vértices embutidos',_z.sum(),'de',_n)
+for q in VL: _b=(VL[q][_I]*_w[...,None]).sum(1)/np.maximum(_t,1e-9)[:,None]; _b[_z]=VL[q][_j]; VL[q]=_b
 grava(bpy.data.objects['L'],kl,'L'); grava(bpy.data.objects['V'],kv,'V')
-# remendo do encontro fachada | laje da garagem (15 x 15 cm)
-_L=bpy.data.objects['L'].data; _u=_L.uv_layers['uv1'].data; best=min(((p.center-__import__('mathutils').Vector((3.2,.075,3.08))).length,p.index) for p in _L.polygons if p.normal.y>.9 and abs(p.center.y-.075)<.01)[1]
-_c=np.mean([_u[i].uv for i in _L.polygons[best].loop_indices],0); casa.caixa('superior','reboco',3.425,3.575,3.0,3.152,-.075,.075,'Z'); _b=casa.M[('superior','reboco','Z')]; _P=[];_N=[];_X=[]
-for f in _b['f']:
-    o=len(_P); q=[_b['v'][i] for i in f]; _P+=q; _N+=[np.append(np.round(casa.nrm(q)*127),0)]*4; _X+=[o,o+1,o+2,o,o+2,o+3]
-_d=dict(c='superior',m='reboco',modo='V',p=put(np.array(_P,np.float32)),n=put(np.array(_N,np.int8)),i=put(np.array(_X,np.uint16)),b=2)
-for q,ps in MOM.items():
-    if q in VL: E=sum(np.load(f'lm_{p}.npy') for p in ps)[int(_c[1]*2048),int(_c[0]*2048),:3]*np.pi; _d['l_'+q]=put(np.tile(np.append(np.round(enc(E)*255),0).astype(np.uint8),(24,1)))
-H['malhas'].append(_d); casa.M.pop(('superior','reboco','Z'))
 for (c,m,modo),b in casa.M.items():
     if modo!='G': continue
     P=[];I=[]

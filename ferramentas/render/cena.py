@@ -46,6 +46,7 @@ def vidro(nome):
     tr=nt.nodes.new('ShaderNodeBsdfTransparent'); gl=nt.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value=.0; mx=nt.nodes.new('ShaderNodeMixShader')
     if nome=='vidro': tr.inputs[0].default_value=(.90,.94,.92,1); fr=nt.nodes.new('ShaderNodeFresnel'); fr.inputs[0].default_value=1.5; mu=nt.nodes.new('ShaderNodeMath'); mu.operation='MULTIPLY'; mu.inputs[1].default_value=1.7; mu.use_clamp=True; lk(fr.outputs[0],mu.inputs[0]); lk(mu.outputs[0],mx.inputs[0])
     if nome=='pelicula': tr.inputs[0].default_value=(.30,.33,.36,1); gl.inputs[0].default_value=(.80,.86,.92,1); mx.inputs[0].default_value=.46
+    if nome=='peliculaClara': tr.inputs[0].default_value=(.62,.65,.68,1); gl.inputs[0].default_value=(.80,.86,.92,1); mx.inputs[0].default_value=.38
     if nome=='vidroFosco':
         t2=nt.nodes.new('ShaderNodeBsdfTranslucent'); t2.inputs[0].default_value=(.85,.9,.9,1); mx.inputs[0].default_value=.12; gl.inputs['Roughness'].default_value=.35; tr=t2
     lk(tr.outputs[0],mx.inputs[1]); lk(gl.outputs[0],mx.inputs[2]); lk(mx.outputs[0],o.inputs[0]); return m
@@ -57,7 +58,7 @@ def malha(nome,v,f,uv,sm,mat):
     me.materials.append(mat); ob=bpy.data.objects.new(nome,me); bpy.context.scene.collection.objects.link(ob); return ob
 def montar(bake=False,moveis=False,veg=True,grama=None):
     bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; mt={}
-    G=lambda n: mt.setdefault(n, None) or mt.__setitem__(n, vidro(n) if n in('vidro','vidroFosco','pelicula') else material(n,bake)) or mt[n]
+    G=lambda n: mt.setdefault(n, None) or mt.__setitem__(n, vidro(n) if n in('vidro','vidroFosco','pelicula','peliculaClara') else material(n,bake)) or mt[n]
     obs={}
     for (c,m,modo),b in casa.M.items():
         ob=malha(f'{c}|{m}|{modo}',b['v'],b['f'],b['uv'],b['sm'],G(m)); obs[(c,m,modo)]=ob
