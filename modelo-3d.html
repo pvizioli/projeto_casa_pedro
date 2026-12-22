@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Q22·L8 — Modelo 3D</title>
+<title>Q22·L8 — Casa em 3D</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath fill=%27%23E5A23C%27 d=%27M3 15 17 7v5l12 4v12H3z%27/%3E%3C/svg%3E">
 <meta name="theme-color" content="#1A1F24">
-<meta name="description" content="Maquete 3D navegável da Residência Q22·L8">
+<meta name="description" content="Casa em 3D com luz calculada da Residência Q22·L8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,19 +14,19 @@
 :root{
   --fundo:#E9ECEE; --painel:rgba(250,251,251,.92); --linha:#C9D0D5; --texto:#1F262C; --apagado:#5E6E7A;
   --ambar:#B9771A; --ambar-suave:rgba(185,119,26,.14); --ceu:#DCE3E8;
-  --m-lote:#C9D2C2; --m-casa:#F1EFEA; --m-parede:#2A3137; --m-vidro:#3F8FC2; --m-vazio:#DDE3E6;
+  --m-lote:#C9D2C2; --m-casa:#F1EFEA; --m-parede:#2A3137; --m-vidro:#3F8FC2; --m-vazio:#DDE3E6; --m-pedra:#D8D0C3;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --fundo:#1A1F24; --painel:rgba(30,36,42,.94); --linha:#333C45; --texto:#E7EAEC; --apagado:#8496A3;
     --ambar:#E5A23C; --ambar-suave:rgba(229,162,60,.16); --ceu:#1E252C;
-    --m-lote:#2B3A2C; --m-casa:#39424A; --m-parede:#E7EAEC; --m-vidro:#79B8DE; --m-vazio:#232A31;
+    --m-lote:#2B3A2C; --m-casa:#39424A; --m-parede:#E7EAEC; --m-vidro:#79B8DE; --m-vazio:#232A31; --m-pedra:#4A4740;
   }
 }
 :root[data-theme="dark"]{
   --fundo:#1A1F24; --painel:rgba(30,36,42,.94); --linha:#333C45; --texto:#E7EAEC; --apagado:#8496A3;
   --ambar:#E5A23C; --ambar-suave:rgba(229,162,60,.16); --ceu:#1E252C;
-  --m-lote:#2B3A2C; --m-casa:#39424A; --m-parede:#E7EAEC; --m-vidro:#79B8DE; --m-vazio:#232A31;
+  --m-lote:#2B3A2C; --m-casa:#39424A; --m-parede:#E7EAEC; --m-vidro:#79B8DE; --m-vazio:#232A31; --m-pedra:#4A4740;
 }
 :root{box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit; margin:0; padding:0}
@@ -53,7 +54,7 @@ button{font-family:inherit}
 .vistas button,.flutua{font-weight:600; font-size:12.5px; color:var(--texto); background:var(--painel); border:1px solid var(--linha);
   border-radius:3px; padding:7px 11px; cursor:pointer; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
 .vistas button:hover,.flutua:hover{border-color:var(--apagado)}
-body.olhos .vistas{display:none}
+body.dentro .vistas{display:none}
 
 .folha{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(10px + env(safe-area-inset-bottom,0px)); z-index:6;
   width:min(760px,calc(100% - 16px)); background:var(--painel); border:1px solid var(--linha); border-radius:6px;
@@ -81,12 +82,12 @@ body.olhos .vistas{display:none}
 .corte output{font-weight:600; font-size:12px; color:var(--ambar); min-width:112px; text-align:right}
 
 .passos{position:fixed; right:12px; z-index:6; display:none; flex-direction:column; gap:6px}
-body.olhos .passos{display:flex}
+body.dentro .passos{display:flex}
 .passos button{width:52px; height:44px; font-size:13px; font-weight:700}
 .olhar{position:fixed; left:50%; top:calc(14px + env(safe-area-inset-top,0px)); transform:translateX(-50%); z-index:5; display:none;
   font-size:12.5px; color:var(--texto); background:var(--painel); border:1px solid var(--linha); border-radius:20px; padding:6px 12px; pointer-events:none}
-body.olhos .olhar{display:block}
-body.olhos .titulo{display:none}
+body.dentro .olhar{display:block}
+body.dentro .titulo{display:none}
 .toast{position:fixed; left:50%; top:calc(56px + env(safe-area-inset-top,0px)); transform:translate(-50%,-10px); opacity:0; z-index:9;
   background:var(--texto); color:var(--fundo); font-size:12.5px; font-weight:600; padding:8px 14px; border-radius:4px; transition:opacity .2s, transform .2s; pointer-events:none}
 .toast.on{opacity:1; transform:translate(-50%,0)}
@@ -102,65 +103,60 @@ button:focus-visible,input:focus-visible,svg:focus-visible{outline:2px solid var
 }
 @media (max-height:520px){ #mapa{max-height:30vh} .dica-mapa{display:none} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* novidades */
+#palco{background:var(--fundo); transition:opacity .22s} body.troca #palco{opacity:.25}
+#carregando b{font-weight:600} .trilho{display:block; width:180px; height:3px; margin:12px auto 0; background:var(--linha); border-radius:2px; overflow:hidden} #carregando #barra{display:block; width:0; height:100%; margin:0; background:var(--ambar); animation:none; transition:width .25s}
+#carregando div{text-align:center}
+.titulo h1,.titulo p,.voltar{text-shadow:0 1px 10px rgba(255,255,255,.55)} 
+.titulo h1{color:#14191d}.titulo p,.voltar{color:#2b343b} body[data-noite] .titulo h1,body[data-noite] .titulo p,body[data-noite] .voltar{color:#f2f4f5; text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.linha{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px}.linha .esp{flex:1}
+.folha.recolhida #mapa,.folha.recolhida .dica-mapa,.folha.recolhida .so-mapa{display:none}.folha.recolhida .linha:last-of-type{margin-bottom:0}
+.so-mapa{margin-bottom:8px; width:max-content}
+.principal{background:var(--ambar-suave); border-color:var(--ambar); color:var(--texto)}
+body.passeio .passos{display:none}
+.passos button{width:auto; min-width:66px}
+.olhar{white-space:nowrap}
+#galeria{position:fixed; inset:0; z-index:30; background:#0d1012; color:#eef0f1; display:grid; grid-template-rows:auto 1fr auto; padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0); touch-action:pan-y}
+#galeria[hidden]{display:none}
+#galeria header{display:flex; align-items:center; justify-content:space-between; padding:10px 16px; font-size:13px; font-weight:600; color:#a9b4bc}
+#galeria button{font-weight:600; font-size:13px; color:#eef0f1; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:3px; padding:9px 14px; min-height:40px; cursor:pointer}
+#galeria figure{min-height:0; display:flex; align-items:center; justify-content:center; padding:0 0 4px}
+#gal-img{max-width:100%; max-height:100%; object-fit:contain; display:block; user-select:none; -webkit-user-drag:none}
+#galeria footer{padding:10px 16px 14px; display:grid; gap:10px; max-width:900px; width:100%; margin:0 auto}
+#galeria h2{font-size:17px; font-weight:700; letter-spacing:-.01em}#galeria footer p{font-size:13.5px; line-height:1.45; color:#bcc6cc; min-height:3.9em}
+.gal-bt{display:flex; gap:8px}.gal-bt .esp{flex:1}
+@media (max-width:640px){ .linha{gap:6px; margin-bottom:6px; flex-wrap:nowrap} .linha .esp{display:none} .linha .seg{flex:1 1 auto} .linha .seg button{flex:1 1 auto; padding:10px 5px} .linha .chip{flex:none} .vistas{top:calc(56px + env(safe-area-inset-top,0px))} .chip{padding:8px 10px} }
 </style>
 </head>
 <body>
 <div id="palco"></div>
-<div id="carregando" role="status"><div>Montando a casa…<span></span></div></div>
+<div id="carregando" role="status"><div><b>Trazendo a casa…</b><span class="trilho"><span id="barra"></span></span></div></div>
 <div id="erro" role="alert" hidden></div>
-<div class="titulo"><a class="voltar" href="index.html">← Painel de obra</a><h1>Residência Q22, lote 8</h1><p>Maquete de estudo: arraste para girar, pinça para aproximar.</p></div>
-<div class="olhar">Arraste a tela para olhar em volta</div>
-<div class="vistas" aria-label="Pontos de vista">
-  <button data-vista="persp">Perspectiva</button><button data-vista="frente">Fachada</button>
-  <button data-vista="fundo">Fundos</button><button data-vista="topo">De cima</button>
-</div>
-<div class="passos" id="passos" aria-label="Caminhar">
-  <button class="flutua" id="ir" aria-label="Andar para a frente">Andar</button>
-  <button class="flutua" id="voltar" aria-label="Andar para trás">Recuar</button>
-</div>
-
+<div class="titulo"><a class="voltar" href="index.html">← Painel de obra</a><h1>Residência Q22, lote 8</h1><p>Arraste para girar, use dois dedos ou a roda para aproximar.</p></div>
+<div class="olhar">Arraste para olhar. Toque no chão para ir.</div>
+<div class="vistas" role="group" aria-label="Pontos de vista"><button data-vista="persp">Rua</button><button data-vista="frente">Fachada</button><button data-vista="fundo">Fundos</button><button data-vista="topo">De cima</button></div>
+<div class="passos" id="passos" role="group" aria-label="Caminhar"><button class="flutua" id="ir">Andar</button><button class="flutua" id="voltar">Recuar</button></div>
 <div class="camadas" id="camadas" hidden>
-  <div class="lin"><span>Pavimentos</span>
-    <div class="seg" role="group" aria-label="Pavimentos na maquete">
-      <button data-modo="casa" aria-pressed="true">Casa inteira</button><button data-modo="terreo" aria-pressed="false">Térreo</button>
-      <button data-modo="superior" aria-pressed="false">Superior</button><button data-modo="estrutura" aria-pressed="false">Estrutura</button>
-    </div></div>
-  <div class="lin"><span>Mostrar</span>
-    <button class="chip" data-camada="telhado" aria-pressed="true">Telhado</button>
-    <button class="chip" data-camada="cobogo" aria-pressed="true">Cobogó</button>
-    <button class="chip" data-camada="muro" aria-pressed="true">Muro</button>
-    <button class="chip" data-camada="moveis" aria-pressed="true">Mobiliário</button>
-    <button class="chip" data-camada="rotulos" aria-pressed="true">Nomes</button></div>
-  <div class="lin"><span>Cortar</span>
-    <label class="corte"><input id="corte" type="range" min="-5" max="16" step="0.05" value="-5" aria-label="Posição do corte, da fachada para o fundo"><output id="corte-val">casa inteira</output></label></div>
+  <div class="lin"><span>Pavimentos</span><div class="seg" role="group" aria-label="Pavimentos"><button data-modo="casa" aria-pressed="true">Casa</button><button data-modo="terreo" aria-pressed="false">Térreo</button><button data-modo="superior" aria-pressed="false">Superior</button><button data-modo="estrutura" aria-pressed="false">Estrutura</button></div></div>
+  <div class="lin"><span>Mostrar</span><button class="chip" data-camada="telhado" aria-pressed="true">Telhado</button><button class="chip" data-camada="cobogo" aria-pressed="true">Cobogó</button><button class="chip" data-camada="muro" aria-pressed="true">Muro</button><button class="chip" data-camada="verde" aria-pressed="true">Vegetação</button><button class="chip" data-camada="rotulos" aria-pressed="false">Nomes</button></div>
+  <div class="lin"><span>Cortar</span><label class="corte"><input id="corte" type="range" min="-5" max="16" step="0.05" value="-5" aria-label="Posição do corte, da fachada para o fundo"><output id="corte-val">casa inteira</output></label></div>
+  <div class="lin"><a class="voltar" href="modelo-3d-mobiliado.html" style="text-shadow:none;color:var(--apagado);margin:0">Ver a maquete com móveis</a></div>
 </div>
-
-<div class="folha" id="folha">
-  <div class="topo-folha">
-    <div class="seg" role="group" aria-label="Pavimento do mapa">
-      <button data-andar="t" aria-pressed="true">Térreo</button><button data-andar="s" aria-pressed="false">Superior</button></div>
-    <div class="seg" role="group" aria-label="Forma de ver">
-      <button data-visao="maquete" aria-pressed="true">Maquete</button><button data-visao="olhos" aria-pressed="false">Ver pelos olhos</button></div>
-    <span class="esp"></span>
-    <button class="chip" id="btn-mapa" aria-pressed="true" aria-controls="mapa">Mapa</button>
-    <button class="chip" id="btn-camadas" aria-expanded="false" aria-controls="camadas">Camadas</button>
-  </div>
-  <svg id="mapa" xmlns="http://www.w3.org/2000/svg" role="application" aria-label="Mapa da casa: toque para posicionar o avatar"></svg>
-  <p class="dica-mapa"><b>Toque no mapa</b> para colocar a pessoa; arraste o dedo para virar o olhar.</p>
+<div class="folha recolhida" id="folha">
+  <div class="linha"><div class="seg" role="group" aria-label="Forma de ver"><button data-visao="maquete" aria-pressed="true">Por fora</button><button data-visao="andar" aria-pressed="false">Entrar</button><button data-visao="passeio" aria-pressed="false">Passeio</button></div><span class="esp"></span><button class="chip" id="btn-camadas" aria-pressed="false" aria-expanded="false" aria-controls="camadas">Camadas</button><button class="chip principal" id="btn-fotos">Fotos</button></div>
+  <div class="linha"><div class="seg" role="group" aria-label="Hora do dia"><button data-hora="manha" aria-pressed="false">Manhã</button><button data-hora="tarde" aria-pressed="true">Tarde</button><button data-hora="noite" aria-pressed="false">Noite</button></div><button class="chip" id="luzes" aria-pressed="false">Luzes</button><span class="esp"></span><button class="chip" id="btn-mapa" aria-pressed="false" aria-controls="mapa">Mapa</button></div>
+  <div class="seg so-mapa" role="group" aria-label="Pavimento do mapa"><button data-andar="t" aria-pressed="true">Térreo</button><button data-andar="s" aria-pressed="false">Superior</button></div>
+  <svg id="mapa" xmlns="http://www.w3.org/2000/svg" role="application" aria-label="Mapa da casa: toque para ir a um ponto"></svg>
+  <p class="dica-mapa"><b>Toque no mapa</b> para ir até lá; arraste para virar o olhar.</p>
+</div>
+<div id="galeria" role="dialog" aria-modal="true" aria-label="Fotos da casa" hidden>
+  <header><span id="gal-n"></span><button id="gal-fecha">Fechar</button></header>
+  <figure><img id="gal-img" alt=""></figure>
+  <footer><h2 id="gal-tit"></h2><p id="gal-txt"></p><div class="gal-bt"><button id="gal-ant">Anterior</button><button id="gal-prox">Próxima</button><span class="esp"></span><button id="gal-ir">Entrar neste ponto</button></div></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>
-(function(){
-  var erro=document.getElementById('erro');
-  function mostra(m){ erro.textContent='Não foi possível abrir o modelo 3D. '+m; erro.hidden=false; var c=document.getElementById('carregando'); if(c) c.hidden=true; }
-  window.addEventListener('error',function(e){ mostra(e.message||String(e)); });
-  var c=document.createElement('canvas');
-  if(!(c.getContext('webgl2')||c.getContext('webgl'))) mostra('Este navegador não tem WebGL ativo.');
-  var f=document.getElementById('folha'), b=document.getElementById('btn-mapa');
-  b.addEventListener('click',function(){ var r=f.classList.toggle('recolhida'); b.setAttribute('aria-pressed',String(!r)); window.dispatchEvent(new Event('resize')); });
-  if(Math.min(innerWidth,innerHeight)<420 && innerHeight<700){ f.classList.add('recolhida'); b.setAttribute('aria-pressed','false'); }
-})();
-</script>
+<script src="modelo/fotos/fotos.js"></script>
 <script src="js/vendor/three-bundle.min.js"></script>
 <script src="js/casa3d.js"></script>
 </body>

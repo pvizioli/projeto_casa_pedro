@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Q22·L8 — Maquete mobiliada</title>
+<meta name="theme-color" content="#1A1F24">
+<meta name="description" content="Maquete 3D navegável da Residência Q22·L8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#E9ECEE; --painel:rgba(250,251,251,.92); --linha:#C9D0D5; --texto:#1F262C; --apagado:#5E6E7A;
+  --ambar:#B9771A; --ambar-suave:rgba(185,119,26,.14); --ceu:#DCE3E8;
+  --m-lote:#C9D2C2; --m-casa:#F1EFEA; --m-parede:#2A3137; --m-vidro:#3F8FC2; --m-vazio:#DDE3E6;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --fundo:#1A1F24; --painel:rgba(30,36,42,.94); --linha:#333C45; --texto:#E7EAEC; --apagado:#8496A3;
+    --ambar:#E5A23C; --ambar-suave:rgba(229,162,60,.16); --ceu:#1E252C;
+    --m-lote:#2B3A2C; --m-casa:#39424A; --m-parede:#E7EAEC; --m-vidro:#79B8DE; --m-vazio:#232A31;
+  }
+}
+:root[data-theme="dark"]{
+  --fundo:#1A1F24; --painel:rgba(30,36,42,.94); --linha:#333C45; --texto:#E7EAEC; --apagado:#8496A3;
+  --ambar:#E5A23C; --ambar-suave:rgba(229,162,60,.16); --ceu:#1E252C;
+  --m-lote:#2B3A2C; --m-casa:#39424A; --m-parede:#E7EAEC; --m-vidro:#79B8DE; --m-vazio:#232A31;
+}
+:root{box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit; margin:0; padding:0}
+html,body{height:100%; overscroll-behavior:none}
+body{background:var(--fundo); color:var(--texto); font-family:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif; overflow:hidden; -webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+#palco{position:fixed; inset:0}
+#palco canvas{display:block; width:100%; height:100%; touch-action:none}
+
+.titulo{position:fixed; left:16px; top:calc(12px + env(safe-area-inset-top,0px)); z-index:5; pointer-events:none}
+.voltar{pointer-events:auto; display:inline-block; font-size:12px; font-weight:600; color:var(--apagado); text-decoration:none; margin-bottom:4px; letter-spacing:.02em}
+.voltar:hover{color:var(--texto)}
+#carregando{position:fixed; inset:0; z-index:20; display:grid; place-items:center; background:var(--fundo); color:var(--apagado); font-size:14px; font-weight:600}
+#carregando[hidden]{display:none}
+#carregando span{display:block; width:140px; height:3px; margin:12px auto 0; background:linear-gradient(90deg,transparent,var(--ambar),transparent); background-size:200% 100%; animation:corre 1.1s linear infinite}
+@keyframes corre{from{background-position:200% 0}to{background-position:-200% 0}}
+#erro{position:fixed; left:12px; right:12px; top:80px; z-index:21; background:#5c1f1f; color:#fff; font-size:13px; padding:12px 14px; border-radius:4px; white-space:pre-wrap}
+#erro[hidden]{display:none}
+.folha.recolhida #mapa,.folha.recolhida .dica-mapa{display:none}
+.folha.recolhida .topo-folha{margin-bottom:0}
+.titulo h1{font-size:clamp(18px,2.6vw,26px); font-weight:800; letter-spacing:-.03em; line-height:1.05}
+.titulo p{font-size:12.5px; color:var(--apagado); margin-top:4px}
+
+.vistas{position:fixed; right:12px; top:calc(12px + env(safe-area-inset-top,0px)); z-index:5; display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end; max-width:60vw}
+.vistas button,.flutua{font-weight:600; font-size:12.5px; color:var(--texto); background:var(--painel); border:1px solid var(--linha);
+  border-radius:3px; padding:7px 11px; cursor:pointer; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+.vistas button:hover,.flutua:hover{border-color:var(--apagado)}
+body.olhos .vistas{display:none}
+
+.folha{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(10px + env(safe-area-inset-bottom,0px)); z-index:6;
+  width:min(760px,calc(100% - 16px)); background:var(--painel); border:1px solid var(--linha); border-radius:6px;
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 12px 36px rgba(0,0,0,.28); padding:10px 10px 8px}
+.topo-folha{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px}
+.topo-folha .esp{flex:1}
+.seg{display:flex; border:1px solid var(--linha); border-radius:3px; overflow:hidden}
+.seg button{font-weight:600; font-size:12.5px; color:var(--apagado); background:none; border:none; padding:7px 11px; cursor:pointer; white-space:nowrap}
+.seg button + button{border-left:1px solid var(--linha)}
+.seg button[aria-pressed="true"]{color:var(--texto); background:var(--ambar-suave); box-shadow:inset 0 -2px 0 var(--ambar)}
+.chip{font-weight:500; font-size:12.5px; color:var(--apagado); background:none; border:1px solid var(--linha); border-radius:20px; padding:6px 11px; cursor:pointer; white-space:nowrap}
+.chip[aria-pressed="true"]{color:var(--texto); border-color:var(--ambar); background:var(--ambar-suave)}
+#mapa{display:block; width:100%; height:auto; max-height:min(34vh,300px); touch-action:none; cursor:crosshair; border-radius:3px; background:var(--m-vazio)}
+.dica-mapa{font-size:12px; color:var(--apagado); margin-top:6px; line-height:1.35}
+.dica-mapa b{color:var(--texto); font-weight:600}
+
+.camadas{position:fixed; left:50%; transform:translateX(-50%); z-index:7; width:min(560px,calc(100% - 16px));
+  background:var(--painel); border:1px solid var(--linha); border-radius:6px; padding:12px; display:grid; gap:10px;
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 12px 36px rgba(0,0,0,.28)}
+.camadas[hidden]{display:none}
+.camadas .lin{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.camadas .lin > span{font-size:12px; color:var(--apagado); min-width:62px}
+.corte{display:flex; align-items:center; gap:10px; flex:1; min-width:200px}
+.corte input{flex:1; accent-color:var(--ambar)}
+.corte output{font-weight:600; font-size:12px; color:var(--ambar); min-width:112px; text-align:right}
+
+.passos{position:fixed; right:12px; z-index:6; display:none; flex-direction:column; gap:6px}
+body.olhos .passos{display:flex}
+.passos button{width:52px; height:44px; font-size:13px; font-weight:700}
+.olhar{position:fixed; left:50%; top:calc(14px + env(safe-area-inset-top,0px)); transform:translateX(-50%); z-index:5; display:none;
+  font-size:12.5px; color:var(--texto); background:var(--painel); border:1px solid var(--linha); border-radius:20px; padding:6px 12px; pointer-events:none}
+body.olhos .olhar{display:block}
+body.olhos .titulo{display:none}
+.toast{position:fixed; left:50%; top:calc(56px + env(safe-area-inset-top,0px)); transform:translate(-50%,-10px); opacity:0; z-index:9;
+  background:var(--texto); color:var(--fundo); font-size:12.5px; font-weight:600; padding:8px 14px; border-radius:4px; transition:opacity .2s, transform .2s; pointer-events:none}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+button:focus-visible,input:focus-visible,svg:focus-visible{outline:2px solid var(--ambar); outline-offset:2px}
+@media (max-width:640px){
+  .titulo p{display:none} .titulo h1{font-size:18px}
+  .seg button{padding:8px 9px; font-size:12px} .chip{padding:7px 10px}
+  .vistas{left:12px; right:12px; top:calc(58px + env(safe-area-inset-top,0px)); justify-content:flex-start; max-width:none}
+  .vistas button{padding:6px 9px; font-size:12px}
+  #mapa{max-height:min(26vh,220px)}
+  .dica-mapa{font-size:11px; margin-top:4px}
+  .topo-folha{gap:6px; margin-bottom:6px}
+}
+@media (max-height:520px){ #mapa{max-height:30vh} .dica-mapa{display:none} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="palco"></div>
+<div id="carregando" role="status"><div>Montando a casa…<span></span></div></div>
+<div id="erro" role="alert" hidden></div>
+<div class="titulo"><a class="voltar" href="modelo-3d.html">← Casa em 3D</a><h1>Residência Q22, lote 8</h1><p>Maquete de estudo: arraste para girar, pinça para aproximar.</p></div>
+<div class="olhar">Arraste a tela para olhar em volta</div>
+<div class="vistas" aria-label="Pontos de vista">
+  <button data-vista="persp">Perspectiva</button><button data-vista="frente">Fachada</button>
+  <button data-vista="fundo">Fundos</button><button data-vista="topo">De cima</button>
+</div>
+<div class="passos" id="passos" aria-label="Caminhar">
+  <button class="flutua" id="ir" aria-label="Andar para a frente">Andar</button>
+  <button class="flutua" id="voltar" aria-label="Andar para trás">Recuar</button>
+</div>
+
+<div class="camadas" id="camadas" hidden>
+  <div class="lin"><span>Pavimentos</span>
+    <div class="seg" role="group" aria-label="Pavimentos na maquete">
+      <button data-modo="casa" aria-pressed="true">Casa inteira</button><button data-modo="terreo" aria-pressed="false">Térreo</button>
+      <button data-modo="superior" aria-pressed="false">Superior</button><button data-modo="estrutura" aria-pressed="false">Estrutura</button>
+    </div></div>
+  <div class="lin"><span>Mostrar</span>
+    <button class="chip" data-camada="telhado" aria-pressed="true">Telhado</button>
+    <button class="chip" data-camada="cobogo" aria-pressed="true">Cobogó</button>
+    <button class="chip" data-camada="muro" aria-pressed="true">Muro</button>
+    <button class="chip" data-camada="moveis" aria-pressed="true">Mobiliário</button>
+    <button class="chip" data-camada="rotulos" aria-pressed="true">Nomes</button></div>
+  <div class="lin"><span>Cortar</span>
+    <label class="corte"><input id="corte" type="range" min="-5" max="16" step="0.05" value="-5" aria-label="Posição do corte, da fachada para o fundo"><output id="corte-val">casa inteira</output></label></div>
+</div>
+
+<div class="folha" id="folha">
+  <div class="topo-folha">
+    <div class="seg" role="group" aria-label="Pavimento do mapa">
+      <button data-andar="t" aria-pressed="true">Térreo</button><button data-andar="s" aria-pressed="false">Superior</button></div>
+    <div class="seg" role="group" aria-label="Forma de ver">
+      <button data-visao="maquete" aria-pressed="true">Maquete</button><button data-visao="olhos" aria-pressed="false">Ver pelos olhos</button></div>
+    <span class="esp"></span>
+    <button class="chip" id="btn-mapa" aria-pressed="true" aria-controls="mapa">Mapa</button>
+    <button class="chip" id="btn-camadas" aria-expanded="false" aria-controls="camadas">Camadas</button>
+  </div>
+  <svg id="mapa" xmlns="http://www.w3.org/2000/svg" role="application" aria-label="Mapa da casa: toque para posicionar o avatar"></svg>
+  <p class="dica-mapa"><b>Toque no mapa</b> para colocar a pessoa; arraste o dedo para virar o olhar.</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var erro=document.getElementById('erro');
+  function mostra(m){ erro.textContent='Não foi possível abrir o modelo 3D. '+m; erro.hidden=false; var c=document.getElementById('carregando'); if(c) c.hidden=true; }
+  window.addEventListener('error',function(e){ mostra(e.message||String(e)); });
+  var c=document.createElement('canvas');
+  if(!(c.getContext('webgl2')||c.getContext('webgl'))) mostra('Este navegador não tem WebGL ativo.');
+  var f=document.getElementById('folha'), b=document.getElementById('btn-mapa');
+  b.addEventListener('click',function(){ var r=f.classList.toggle('recolhida'); b.setAttribute('aria-pressed',String(!r)); window.dispatchEvent(new Event('resize')); });
+  if(Math.min(innerWidth,innerHeight)<420 && innerHeight<700){ f.classList.add('recolhida'); b.setAttribute('aria-pressed','false'); }
+})();
+</script>
+<script src="js/vendor/three-bundle.min.js"></script>
+<script src="js/casa3d-mobiliado.js"></script>
+</body>
+</html>

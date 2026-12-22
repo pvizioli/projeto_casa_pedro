@@ -11,7 +11,10 @@ projeto_casa_pedro/
 ├── index.html            → painel: régua de obra, etapas, cotações, comparativo
 ├── blueprints.html       → caderno de 13 pranchas (F-01 a F-13) + índice lateral
 ├── circuitos.html        → instalações: E-01 a E-03 (elétrica), H-01 a H-03 (hidráulica)
-├── modelo-3d.html        → maquete 3D navegável da casa (mapa + "ver pelos olhos")
+├── modelo-3d.html        → casa em 3D com luz calculada: caminhar, passeio, fotos
+├── modelo-3d-mobiliado.html → maquete anterior, com móveis
+├── modelo/               → geometria, luz, texturas e fotos do 3D
+├── ferramentas/render/   → gerador da casa em 3D (Python + Blender)
 ├── css/estilo.css
 ├── js/
 │   ├── github.js         → leitura/escrita via API do GitHub (pvizioli/projeto_casa_pedro)
@@ -28,10 +31,17 @@ projeto_casa_pedro/
 
 ## Modelo 3D
 
-`modelo-3d.html` abre a casa inteira em 3D: paredes Monolev e Lightwall, esquadrias,
-escada, mobiliário, cobertura treliçada, lanternim, cobogó e muro. Embaixo há um mapa
-da planta: toque para colocar uma pessoa e use **Ver pelos olhos** para andar dentro da
-casa. O three.js vem de `js/vendor/`, então a página não depende de CDN.
+`modelo-3d.html` mostra a casa construída, sem móveis, com luz calculada por traçado de raios
+(Blender/Cycles) gravada na geometria e sol em tempo real por cima.
+
+- **Por fora / Entrar / Passeio**: girar a casa, caminhar (paredes, portas e escada valem) ou passeio guiado de 1 minuto.
+- **Manhã / Tarde / Noite**: sol de São Paulo em 21 de julho, e as lâmpadas do projeto.
+- **Camadas**: pavimentos, estrutura, corte, telhado, cobogó, muro, vegetação e nomes.
+- **Fotos**: 12 imagens finais em `modelo/fotos/`.
+- `modelo-3d-mobiliado.html`: a maquete anterior, com móveis.
+
+Tudo é local (three.js r186 em `js/vendor`), cerca de 7 MB na primeira abertura. Para mudar uma medida,
+edite `ferramentas/render/casa.py` e siga o `LEIA-ME.md` da mesma pasta.
 
 ## Montagem — passo a passo
 
