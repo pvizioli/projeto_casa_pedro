@@ -4,7 +4,7 @@
 'use strict';
 const T=window.THREE3D, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MOVEL=matchMedia('(pointer: coarse)').matches||Math.min(innerWidth,innerHeight)<760;
-const BASE='modelo/', VER='?v=r01', P2=3.15, OLHO=1.62, Q=new URLSearchParams(location.search);
+const BASE='modelo/', VER='?v=r02', P2=3.15, OLHO=1.62, Q=new URLSearchParams(location.search);
 const prog=(t,f)=>{ $('#carregando b').textContent=t; $('#barra').style.width=Math.round(f*100)+'%'; };
 
 /* ---------- dados ---------- */
