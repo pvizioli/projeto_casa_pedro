@@ -139,7 +139,7 @@ luzOn.color.setRGB(16,11.5,7.4); const luzOff=new T.MeshBasicMaterial(); const l
 /* cada ambiente tem o seu reflexo e a sua exposição, como o olho que se adapta */
 const SP=SONDAS.pontos, REF={manha:SONDAS.lum.manha.rua,tarde:SONDAS.lum.tarde.rua};
 const CAIXAS={sala:[3.5,7.3,0,7.7,0],cozinha:[1.5,7.3,7.7,13,0],lavabo:[0,1.5,5.5,7,0],banho0:[0,1.5,10.5,13,0],gourmet:[-.1,7.4,13,15.7,0],garagem:[-1.5,3.5,0,5.5,0],mezanino:[-1.5,3.59,0,3.5,1],corredor:[2.5,3.59,3.5,9.5,1],quarto:[0,2.5,3.5,8.2,1],suite:[0,4.5,9.5,13,1],closet:[4.5,5.9,7.7,13,1],banho1:[5.9,7.3,7.7,13,1],terraco:[0,7.3,13,15.5,1],banho2:[-1.5,0,3.5,5.5,1]};
-function acharZona(){ const p=cam.position; if(modo==='maquete') return 0; const an=p.y>P2+.6?1:0;
+function acharZona(){ const p=cam.position; if(modo==='maquete') return p.z>16?SP.length-1:0; const an=p.y>P2+.6?1:0;
   for(const k in CAIXAS){ const c=CAIXAS[k]; if(c[4]===an&&p.x>=c[0]&&p.x<=c[1]&&p.z>=c[2]&&p.z<=c[3]) return SP.findIndex(s=>s[0]===k); }
   if(p.x>3.5&&p.x<7.3&&p.z>0&&p.z<7.8) return 1; if(p.x>0&&p.x<3.5&&p.z>5.5&&p.z<7.8&&!an) return 1; if(p.x>0&&p.x<2.5&&p.z>8.2&&p.z<9.5&&an) return SP.findIndex(s=>s[0]==='corredor'); return p.z>8?SP.length-1:0; }
 function ajustarZona(ja){ if(!momento) return; const z=acharZona(); if(z!==zona){ zona=z;
@@ -215,7 +215,7 @@ const pc=$('#camadas'), bc=$('#btn-camadas'); bc.onclick=()=>{ pc.hidden=!pc.hid
 $$('[data-modo]').forEach(b=>b.onclick=()=>{ if(modo!=='maquete') sair(); est.modoCasa=b.dataset.modo; $$('[data-modo]').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); aplicar(); voar(...encaixar(...(est.modoCasa==='casa'?VIS.persp:[[-7,19,-5],[3.5,est.modoCasa==='terreo'?.5:3.5,7]]))); });
 $$('[data-camada]').forEach(b=>b.onclick=()=>{ const k=b.dataset.camada; est[k]=!est[k]; b.setAttribute('aria-pressed',String(est[k])); aplicar(); });
 const pl=new T.Plane(new T.Vector3(0,0,1),5), co=$('#corte'); function cortar(){ const z=+co.value, on=z>-4.9&&modo==='maquete'; R.clippingPlanes=on?[pl]:[]; pl.constant=-z; U.uCorte.value=on?1:0; aplicar(); const lado=on?T.DoubleSide:T.FrontSide; for(const m of mats) if(!m.transparent&&!vegMats.includes(m)&&m.name&&m.name!=='folhaPV'&&m.side!==lado){ m.side=lado; m.needsUpdate=true; } $('#corte-val').textContent=on?`a ${z.toFixed(2).replace('.',',')} m da fachada`:'casa inteira'; pedir(true); } co.oninput=cortar;
-const VIS={persp:[[-7.5,4.6,-14.5],[3.3,2.7,4]],frente:[[3.5,2.6,-19],[3.5,3.2,3]],fundo:[[1.4,3.4,27.5],[3.6,2.9,12]],topo:[[-11,20,-8],[3.6,1.5,8]]}; let voo=null;
+const VIS={persp:[[-7.5,4.6,-14.5],[3.3,2.7,4]],frente:[[3.5,2.6,-19],[3.5,3.2,3]],fundo:[[3.7,9.5,31],[3.7,2.4,12]],topo:[[-11,20,-8],[3.6,1.5,8]]}; let voo=null;
 function voar(p,t){ voo={p0:cam.position.clone(),t0:ctl.target.clone(),p:new T.Vector3(...p),t:new T.Vector3(...t),i:performance.now(),d:matchMedia('(prefers-reduced-motion: reduce)').matches?1:1100}; pedir(); }
 $$('[data-vista]').forEach(b=>b.onclick=()=>{ if(modo!=='maquete') sair(); voar(...encaixar(...VIS[b.dataset.vista])); });
 $$('[data-hora]').forEach(b=>b.onclick=async()=>{ if(b.dataset.hora===momento) return; document.body.classList.add('troca'); try{ await mudarMomento(b.dataset.hora); }catch(e){ aviso('Não consegui carregar essa luz. Verifique a conexão.'); } setTimeout(()=>document.body.classList.remove('troca'),120); });
@@ -244,7 +244,7 @@ new MutationObserver(desenhar).observe(document.documentElement,{attributes:true
 let ult=0, prim=true;
 function quadro(ag){ const dt=Math.min(.05,(ag-ult)/1000); ult=ag;
   if(voo){ const k=Math.min(1,(ag-voo.i)/voo.d),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; cam.position.lerpVectors(voo.p0,voo.p,e); ctl.target.lerpVectors(voo.t0,voo.t,e); if(k>=1) voo=null; sujo=true; }
-  andarPasseio(ag); mover(dt); if(modo==='maquete'&&ctl.update()) sujo=true;
+  andarPasseio(ag); mover(dt); if(modo==='maquete'&&ctl.update()) sujo=true; if(modo==='maquete'&&sujo) ajustarZona();
   if(Math.abs(expo-expAlvo)>.004*expAlvo){ expo+=(expAlvo-expo)*Math.min(1,dt*2.6); sujo=true; } else expo=expAlvo;
   if(!sujo) return; sujo=false; R.toneMappingExposure=expo; if(somb){ R.shadowMap.needsUpdate=true; somb=false; } R.render(cena,cam); if(prim&&!pend){ prim=false; $('#carregando').hidden=true; } else if(prim) sujo=true; }
 if(!Q.has('manual')) R.setAnimationLoop(t=>{ if(!document.hidden) quadro(t); });

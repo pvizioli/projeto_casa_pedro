@@ -3,14 +3,14 @@ from cena import *
 OUT='/home/claude/projeto_casa_pedro/modelo/fotos'; os.makedirs(OUT,exist_ok=True)
 F=[ # arquivo, hora, pos, alvo, fov, exposição, título, texto
 ('01-fachada','tarde',(-1.9,1.65,-13.2),(3.7,2.95,2),56,.45,'Fachada, 15h30','O sol de inverno bate de frente. O cobogó filtra a luz antes do janelão da escada, e a garagem fica livre, sem portão.'),
-('02-fachada-noite','noite',(-1.9,1.65,-13.2),(3.7,2.95,2),56,2.1,'Fachada, anoitecer','Com a casa acesa, a escada vira a lanterna que a F-05 previa: vidro transparente embaixo, película espelhada em cima.'),
+('02-fachada-noite','noite',(-1.9,1.65,-13.2),(3.7,2.95,2),56,2.1,'Fachada, anoitecer','Aceso por trás, o cobogó vira a lanterna da fachada. No trecho de cima, a película espelhada segura a luz e a vista de fora.'),
 ('03-sala','manha',(6.75,1.6,7.5),(4.6,2.85,0),84,1.75,'Sala, 9h30','Seis metros de pé-direito. A luz da manhã entra pelo janelão do jardim de inverno e desce pelo lanternim.'),
 ('04-escada','tarde',(4.15,1.6,7.35),(5.9,1.75,0),78,2.25,'Escada e cobogó, 15h30','O desenho do cobogó aparece no piso da sala quando o sol da tarde atravessa a parede vazada.'),
 ('05-cozinha','tarde',(6.75,1.6,8.0),(2.5,1.25,12.3),84,3.05,'Cozinha, 15h30','Ilha de 2,80 por 1,30 m em pedra sinterizada, com a exaustão escondida nas duas frestas do forro.'),
 ('06-mezanino','manha',(-.55,4.78,.55),(6,4.5,4.1),80,2.4,'Mezanino, 9h30','Forro de madeira acompanhando o telhado e o rasgo do lanternim, com as treliças galvanizadas à vista.'),
 ('07-suite','manha',(.45,4.78,9.85),(2.7,4.45,14),82,3.4,'Suíte, 9h30','Porta-balcão de 2,40 m para o terraço em balanço, com mureta e vidro até o forro.'),
 ('08-banho-suite','noite',(6.62,4.78,7.95),(6.62,4.25,13),88,.75,'Banheiro da suíte, à noite','Sem box, com piso de pedra e resina. O rebaixo no teto é a treliça TR3, que passa abaixo do forro.'),
-('09-jardim','manha',(7.60,1.6,1.12),(8.12,1.95,4.9),86,.9,'Jardim de inverno, 9h30','A faixa de luz a céu aberto: parede verde na divisa e, do outro lado, o janelão de 3,50 m da sala.'),
+('09-jardim','manha',(7.60,1.6,1.12),(8.12,1.95,4.9),86,2.3,'Jardim de inverno, 9h30','A faixa de luz a céu aberto: parede verde na divisa e, do outro lado, o janelão de 3,50 m da sala.'),
 ('10-fundos','manha',(5.6,1.65,25.2),(3.4,2.95,14),60,.85,'Fundos, 9h30','Terraço da suíte em balanço de 2,50 m, sem pilares, cobrindo a varanda gourmet.'),
 ('11-gourmet','noite',(.35,1.6,15.35),(6.3,1.45,13.2),82,1.4,'Varanda gourmet, à noite','Churrasqueira no canto nordeste, bancada com pia e cooktop, porta-balcão de 3,50 m para a cozinha.'),
 ('12-de-cima','manha',(13.5,13.5,-8.5),(3.9,2.6,6.6),46,.45,'Cobertura, 9h30','As duas águas, o lanternim com as básculas abertas, a faixa de luz descoberta e a chaminé.'),

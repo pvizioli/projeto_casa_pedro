@@ -4,7 +4,7 @@ import casa
 HEX=lambda h:tuple(((int(h[i:i+2],16)/255)/12.92 if int(h[i:i+2],16)/255<=.04045 else ((int(h[i:i+2],16)/255+.055)/1.055)**2.4) for i in(0,2,4))
 # nome: cor, textura, metros por ladrilho (u,v), rugosidade, metal, força da normal
 MATS={
- 'reboco':('F1EDE5','reboco',(2,2),.88,0,.22),'pintura':('F4F2EC','reboco',(2,2),.82,0,.08),'gesso':('F6F5F1',None,(1,1),.9,0,0),
+ 'reboco':('F1EDE5','reboco',(2,2),.88,0,.22),'pintura':('F4F2EC','reboco',(2,2),.82,0,.015),'gesso':('F6F5F1',None,(1,1),.9,0,0),
  'microcimento':('C9C2B6','cimento',(3,3),.55,0,.25),'resina':('CFC8BB','cimento',(4,4),.32,0,.12),'pedra':('F2ECE2','pedra',(.55,.55),.42,0,.8),
  'pedraExt':('CFCBC4','pedra',(.7,.7),.6,0,.9),'brita':('E6E2DA','brita',(.8,.8),.9,0,1),'pisoGaragem':('B4B2AD','cimento',(3,3),.5,0,.2),
  'concreto':('BDBBB5','concreto',(2,2),.85,0,.5),'concretoClaro':('D9D5CB','concreto',(2,2),.85,0,.4),'cobogo':('E4DDCF','reboco',(1,1),.85,0,.3),
