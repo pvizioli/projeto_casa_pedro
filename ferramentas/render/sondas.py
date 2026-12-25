@@ -2,7 +2,7 @@
 import cena,bpy,numpy as np,cv2,json,math,sys,time
 from cena import *
 OUT='/home/claude/projeto_casa_pedro/modelo'
-S=[('rua',3.5,3.0,-7.5),('sala',5.9,1.7,3.4),('cozinha',4.6,1.6,9.0),('lavabo',.8,1.6,6.3),('banho0',.8,1.6,11.6),('gourmet',3.6,1.6,14.4),('garagem',1,1.6,2.7),('mezanino',1.4,4.75,1.2),('corredor',3.0,4.75,6.2),('quarto',1.2,4.75,6.6),('suite',2.0,4.75,12.0),('closet',5.2,4.75,11.0),('banho1',6.4,4.75,10.6),('copa',4.5,4.75,8.6),('banho2',-.6,4.75,3.6),('quintal',3.5,1.6,20.0)]
+S=[('rua',3.5,3.0,-7.5),('sala',5.6,1.7,5.0),('cozinha',4.6,1.6,9.0),('lavabo',.8,1.6,6.3),('banho0',.8,1.6,11.6),('gourmet',3.6,1.6,14.4),('garagem',1,1.6,2.7),('mezanino',2.4,4.75,1.4),('corredor',3.0,4.75,6.2),('quarto',1.2,4.75,6.6),('suite',2.0,4.75,12.0),('closet',5.2,4.75,11.0),('banho1',6.4,4.75,10.6),('copa',4.5,4.75,8.6),('banho2',-.6,4.75,3.6),('lavabo2',.8,4.75,2.8),('entrada',4.9,1.6,1.7),('quintal',3.5,1.6,20.0)]
 sc,obs,mt=montar(); W,HH=256,128; LO,FX=-9.,12.5; tab={}
 for q in('tarde','manha','noite','lamp'):
     luz(sc,q,satcam=0) if q!='lamp' else luz(sc,'noite',ceu_on=False)

@@ -139,10 +139,9 @@ body.passeio .passos{display:none}
 <div class="passos" id="passos" role="group" aria-label="Caminhar"><button class="flutua" id="ir">Andar</button><button class="flutua" id="voltar">Recuar</button></div>
 <div class="camadas" id="camadas" hidden>
   <div class="lin"><span>Pavimentos</span><div class="seg" role="group" aria-label="Pavimentos"><button data-modo="casa" aria-pressed="true">Casa</button><button data-modo="terreo" aria-pressed="false">Térreo</button><button data-modo="superior" aria-pressed="false">Superior</button><button data-modo="estrutura" aria-pressed="false">Estrutura</button></div></div>
-  <div class="lin"><span>Mostrar</span><button class="chip" data-camada="telhado" aria-pressed="true">Telhado</button><button class="chip" data-camada="cobogo" aria-pressed="true">Cobogó</button><button class="chip" data-camada="muro" aria-pressed="true">Muro</button><button class="chip" data-camada="verde" aria-pressed="true">Vegetação</button><button class="chip" data-camada="rotulos" aria-pressed="false">Nomes</button></div>
+  <div class="lin"><span>Mostrar</span><button class="chip" data-camada="telhado" aria-pressed="true">Telhado</button><button class="chip" data-camada="cobogo" aria-pressed="true">Cobogó</button><button class="chip" data-camada="muro" aria-pressed="true">Muro</button><button class="chip" data-camada="verde" aria-pressed="true">Vegetação</button><button class="chip" data-camada="rotulos" aria-pressed="false">Nomes</button><button class="chip" data-camada="moveis" aria-pressed="false">Móveis</button><button class="chip" data-camada="subsolo" aria-pressed="false">Enterrados</button></div>
   <div class="lin"><span>Cortar</span><label class="corte"><input id="corte" type="range" min="-5" max="16" step="0.05" value="-5" aria-label="Posição do corte, da fachada para o fundo"><output id="corte-val">casa inteira</output></label></div>
-  <div class="lin"><a class="voltar" href="modelo-3d-mobiliado.html" style="text-shadow:none;color:var(--apagado);margin:0">Ver a maquete com móveis</a></div>
-</div>
+  </div>
 <div class="folha recolhida" id="folha">
   <div class="linha"><div class="seg" role="group" aria-label="Forma de ver"><button data-visao="maquete" aria-pressed="true">Por fora</button><button data-visao="andar" aria-pressed="false">Entrar</button><button data-visao="passeio" aria-pressed="false">Passeio</button></div><span class="esp"></span><button class="chip" id="btn-camadas" aria-pressed="false" aria-expanded="false" aria-controls="camadas">Camadas</button><button class="chip principal" id="btn-fotos">Fotos</button></div>
   <div class="linha"><div class="seg" role="group" aria-label="Hora do dia"><button data-hora="manha" aria-pressed="false">Manhã</button><button data-hora="tarde" aria-pressed="true">Tarde</button><button data-hora="noite" aria-pressed="false">Noite</button></div><button class="chip" id="luzes" aria-pressed="false">Luzes</button><span class="esp"></span><button class="chip" id="btn-mapa" aria-pressed="false" aria-controls="mapa">Mapa</button></div>
@@ -156,8 +155,8 @@ body.passeio .passos{display:none}
   <footer><h2 id="gal-tit"></h2><p id="gal-txt"></p><div class="gal-bt"><button id="gal-ant">Anterior</button><button id="gal-prox">Próxima</button><span class="esp"></span><button id="gal-ir">Entrar neste ponto</button></div></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="modelo/fotos/fotos.js?v=r02"></script>
+<script src="modelo/fotos/fotos.js?v=r03"></script>
 <script src="js/vendor/three-bundle.min.js"></script>
-<script src="js/casa3d.js?v=r02"></script>
+<script src="js/casa3d.js?v=r03"></script>
 </body>
 </html>

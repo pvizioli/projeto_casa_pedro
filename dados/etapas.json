@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-07-13",
+  "atualizado": "2026-12-25",
   "etapas": [
     {
       "id": 1,
@@ -13,10 +13,10 @@
     },
     {
       "id": 2,
-      "nome": "Fundação (radier 103 m²) + muro de divisa 210 m²",
+      "nome": "Fundação (radier 130 m²) + muro de divisa 210 m² + tubo canadense",
       "estimativa_baixa": 50500,
       "estimativa_alta": 78500,
-      "obs": "radier inclui eletroduto da ilha e hidráulica embutida · muro pré-moldado (placa) 210 m² (2×30,00 laterais + 10,00 fundo, h=3,00) — sistema mais econômico do mercado, ~30% mais barato que alvenaria convencional",
+      "obs": "radier inclui eletroduto da ilha e hidráulica embutida · muro pré-moldado (placa) 210 m² (2×30,00 laterais + 10,00 fundo, h=3,00) — sistema mais econômico do mercado, ~30% mais barato que alvenaria convencional · REVISÃO 02: faixa de custo ainda é a antiga. RECOTAR: radier de 130 m², tubo enterrado, cava de cerca de 130 m³ e reservas enterradas",
       "status": "nao_iniciada",
       "progresso": 0,
       "custo_real": 0
@@ -26,7 +26,7 @@
       "nome": "Estrutura metálica",
       "estimativa_baixa": 28000,
       "estimativa_alta": 42000,
-      "obs": "vigas (portão, testada 7,30, balanço sacada) + escada aberta",
+      "obs": "vigas da garagem, da faixa do mezanino, das bordas de laje e do balanço + escada em L com patamar · REVISÃO 02: faixa de custo ainda é a antiga. RECOTAR",
       "status": "nao_iniciada",
       "progresso": 0,
       "custo_real": 0
@@ -36,7 +36,7 @@
       "nome": "Paredes: Monolev (estrutural) + divisórias Lightwall",
       "estimativa_baixa": 110000,
       "estimativa_alta": 156000,
-      "obs": "Monolev ~340 m² líq. (perímetro/estruturais + térreo) · divisórias internas do superior ~80 m² em Lightwall 2P 90 mm (conceito mezanino: só o perímetro segura o telhado) · juntas dissimilares Monolev↔Lightwall c/ tela + basecoat",
+      "obs": "Monolev 276 m² líquidos, medidos · divisórias 111 m² em Lightwall 2P 90 mm · juntas entre os dois com tela e basecoat · REVISÃO 02: a faixa de custo usou 340 e 80 m²",
       "status": "nao_iniciada",
       "progresso": 0,
       "custo_real": 0
@@ -46,7 +46,7 @@
       "nome": "Lajes de PISO (superior + sacada + técnica)",
       "estimativa_baixa": 19000,
       "estimativa_alta": 26000,
-      "obs": "86 m² vigotas + EPS + capa — apenas pisos estruturais; NÃO há laje de forro",
+      "obs": "87 m² de piso + 18 m² de sacada, vigotas + EPS + capa. Não há laje de forro · REVISÃO 02: faixa de custo ainda é a antiga. RECOTAR",
       "status": "nao_iniciada",
       "progresso": 0,
       "custo_real": 0
@@ -66,7 +66,7 @@
       "nome": "Esquadrias e vidros",
       "estimativa_baixa": 58000,
       "estimativa_alta": 90000,
-      "obs": "inclui janelão espelhado, porta balcão 3,5 m e da suíte 7 m",
+      "obs": "inclui janelão da frente, vidros da área de luz, porta-balcão da varanda e vidros da suíte · REVISÃO 02: faixa de custo ainda é a antiga. RECOTAR: vidros da frente e do lado NE refeitos, telas externas e porta garagem-flex",
       "status": "nao_iniciada",
       "progresso": 0,
       "custo_real": 0
@@ -76,7 +76,7 @@
       "nome": "Hidráulica + água quente + prep. PV",
       "estimativa_baixa": 33000,
       "estimativa_alta": 52000,
-      "obs": "bomba de calor, boiler 400 L, pressurização, PEX/manifold",
+      "obs": "bomba de calor, boiler 400 L, pressurização, PEX/manifold · REVISÃO 02: soma o lavabo do mezanino",
       "status": "nao_iniciada",
       "progresso": 0,
       "custo_real": 0
@@ -96,7 +96,7 @@
       "nome": "Climatização",
       "estimativa_baixa": 18000,
       "estimativa_alta": 28000,
-      "obs": "multi-split tri + split sala + destratificador, R-32",
+      "obs": "multi-split tri + split sala + destratificador, R-32 · REVISÃO 02: soma captação, filtro e ventilador do tubo canadense",
       "status": "nao_iniciada",
       "progresso": 0,
       "custo_real": 0

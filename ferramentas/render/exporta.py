@@ -2,12 +2,12 @@
 import bpy,numpy as np,pickle,json,gzip,cv2,os,sys,random
 import casa,cena
 OUT='/home/claude/projeto_casa_pedro/modelo'; os.makedirs(OUT,exist_ok=True)
-bpy.ops.wm.open_mainfile(filepath='/home/claude/render/base.blend'); kl,kv=pickle.load(open('grupos.pkl','rb'))
+bpy.ops.wm.open_mainfile(filepath='/home/claude/render/base.blend'); kl,kv,kw=pickle.load(open('grupos.pkl','rb'))
 LO,FX=-9.,12.5
 enc=lambda E:np.clip((np.log2(np.maximum(E,1e-6))-LO)/FX,0,1)
 MOM={'manha':('manha_ceu','manha_sol'),'tarde':('tarde_ceu','tarde_sol'),'noite':('noite_ceu',),'lamp':('lamp',)}
 import ctypes as C
-_d='/usr/local/lib/python3.13/site-packages/oidn/lib.linux.x64/'; C.CDLL(_d+'libtbb.so.12.5',mode=C.RTLD_GLOBAL); O=C.CDLL(_d+'libOpenImageDenoise.so.1.4.3')
+import importlib.util as _u; _d=os.path.dirname(_u.find_spec('oidn').origin)+'/lib.linux.x64/'; C.CDLL(_d+'libtbb.so.12.5',mode=C.RTLD_GLOBAL); O=C.CDLL(_d+'libOpenImageDenoise.so.1.4.3')
 for n,r,a_ in(('oidnSetFilter1i',None,[C.c_void_p,C.c_char_p,C.c_int]),('oidnReleaseFilter',None,[C.c_void_p]),('oidnReleaseDevice',None,[C.c_void_p]),('oidnNewDevice',C.c_void_p,[C.c_int]),('oidnCommitDevice',None,[C.c_void_p]),('oidnNewFilter',C.c_void_p,[C.c_void_p,C.c_char_p]),('oidnSetSharedFilterImage',None,[C.c_void_p,C.c_char_p,C.c_void_p,C.c_int]+[C.c_size_t]*5),('oidnSetFilter1b',None,[C.c_void_p,C.c_char_p,C.c_bool]),('oidnCommitFilter',None,[C.c_void_p]),('oidnExecuteFilter',None,[C.c_void_p]),('oidnGetDeviceError',C.c_int,[C.c_void_p,C.POINTER(C.c_char_p)])):
     f=getattr(O,n); f.restype=r; f.argtypes=a_
 def denoise(a):
@@ -20,7 +20,7 @@ def dilata(rgb,m,it=0):
     for s in (1.6,4,10,30):
         w=cv2.GaussianBlur(mf,(0,0),s); v=cv2.GaussianBlur(base,(0,0),s); ok=falta&(w>.02); out[ok]=v[ok]/w[ok][:,None]; falta=falta&~ok
     out[falta]=float(np.median(rgb[m])); return out
-VL={}
+VL={}; VW={}
 # texel embutido em outra parede não recebe luz nenhuma em nenhum momento: vira buraco e é preenchido pelos vizinhos
 _s=sum(np.load(f'lm_{p}.npy')[...,:3].sum(2) for ps in MOM.values() for p in ps if os.path.exists(f'lm_{p}.npy'))*np.pi; VIS=_s>.012; print('visiveis',VIS.mean())
 for q,ps in MOM.items():
@@ -31,9 +31,11 @@ for q,ps in MOM.items():
     for n,s in(('',2048),('-m',1024)):
         im=e if s==e.shape[0] else cv2.resize(e,(s,s),interpolation=cv2.INTER_AREA)
         cv2.imwrite(f'{OUT}/luz-{q}{n}.jpg',im,[cv2.IMWRITE_JPEG_QUALITY,90,cv2.IMWRITE_JPEG_SAMPLING_FACTOR,cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444])
-    VL[q]=sum(np.load(f'vc_{p}.npy') for p in ps)*np.pi
+    VL[q]=sum(np.load(f'vc_{p}.npy') for p in ps)*np.pi; VW[q]=sum(np.load(f'vw_{p}.npy') for p in ps)*np.pi
 buf=bytearray(); H=dict(malhas=[],mapa=casa.MAPA,veg={},inst=[],grama=casa.GRAMA,mats={k:v for k,v in cena.MATS.items()},lo=LO,fx=FX,sol={k:cena.sol(h)[0] for k,h in cena.CENAS.items()})
 H['mapa']={k:v for k,v in casa.MAPA.items() if k!='luzes'}
+H['geo']=dict(lajes=[[-1.5,0,0,5.5],[0,3.6,0,9.5],*[list(q) for q in casa.FAIXA],[3.59,7.3,7.74,9.5],[0,7.3,9.5,13],[0,7.3,13,15.5]],pend=[list(p) for p in casa.PEND],
+  esc=dict(x0=casa.EX1,x1=casa.EX2,z0=casa.EZ1,z1=casa.EZ2,pe=casa.ZPE,ch=casa.XCH,yp=casa.YPAT,n=casa.N1+casa.N2,n1=casa.N1,run=casa.RUN))   # escada e lajes: o passeio usa as mesmas medidas
 def longe(c):
     c=c.copy(); m=np.abs(c[:,1])<.3
     for k in(0,2): v=c[:,k]; v[m&(v>=79)]=128; v[m&(v<=-79)]=-128
@@ -41,7 +43,8 @@ def longe(c):
 def put(a):
     while len(buf)%4: buf.append(0)
     o=len(buf); buf.extend(a.tobytes()); return [o,a.size]
-def grava(ob,chaves,modo):
+def grava(ob,chaves,modo,VL=None,nome=None):
+    VL=VL if VL is not None else globals()['VL']
     me=ob.data; me.calc_loop_triangles(); nl=len(me.loops); T=np.empty(len(me.loop_triangles)*3,np.int32); me.loop_triangles.foreach_get('loops',T); T=T.reshape(-1,3)
     tp=np.empty(len(me.loop_triangles),np.int32); me.loop_triangles.foreach_get('polygon_index',tp); g=np.empty(len(me.polygons),np.int32); me.attributes['grupo'].data.foreach_get('value',g); tg=g[tp]
     vi=np.empty(nl,np.int32); me.loops.foreach_get('vertex_index',vi); co=np.empty(len(me.vertices)*3,np.float32); me.vertices.foreach_get('co',co); co=co.reshape(-1,3)[vi]; co=np.stack([co[:,0],co[:,2],-co[:,1]],1)
@@ -50,25 +53,39 @@ def grava(ob,chaves,modo):
     if modo=='L':
         x,y,z=co.T; b=(no[:,1]<-.9)&(np.abs(y-casa.GB)<1e-3)&(((np.abs(x-3.59)<.0465)&(z>3.4)&(z<9.51))|((np.abs(z-9.5)<.0465)&(x>5.9))|((np.abs(z-13)<.0465)&(x>4.4)))
         c3=b[T].all(1); co[T[c3].ravel(),1]+=.004; print('folga forro',c3.sum())
-    else: b=(co[:,1]>casa.P2+.0005)&(co[:,1]<casa.P2+.0045); co[b,1]+=.005; print('folga ralos',b.sum())
+    elif modo=='V': b=(co[:,1]>casa.P2+.0005)&(co[:,1]<casa.P2+.0045); co[b,1]+=.005; print('folga ralos',b.sum())
     if modo=='L': uv=np.empty(nl*2,np.float32); me.uv_layers['uv1'].data.foreach_get('uv',uv); uv=np.round(uv.reshape(-1,2)*65535).astype(np.uint16)
-    for i,(c,m,_) in enumerate(chaves):
-        t=T[tg==i]; ls,inv=np.unique(t.ravel(),return_inverse=True)
+    LV=[(i,c,m,None) for i,(c,m,_) in enumerate(chaves) if c!='subsolo'] if modo!='W' else [(i,c if a==0 else 'moveis2',m,a) for i,(c,m,_) in enumerate(chaves) if c=='moveis' for a in(0,1)]   # móveis do superior em camada própria
+    alto=co[T][:,:,1].mean(1)>casa.P2-.02
+    for i,c,m,a in LV:
+        t=T[(tg==i)&((alto==bool(a)) if a is not None else True)]
+        if not len(t): continue
+        md='V' if modo=='W' else modo; ls,inv=np.unique(t.ravel(),return_inverse=True)
         key=[np.round(co[ls]*5000).astype(np.int64),n8[ls].astype(np.int64)]+([uv[ls].astype(np.int64)] if modo=='L' else [])
         _,ix,iv=np.unique(np.concatenate(key,1),axis=0,return_index=True,return_inverse=True); iv=iv.ravel(); ls2=ls[ix]; idx=iv[inv]
-        d=dict(c=c,m=m,modo=modo,p=put(longe(co[ls2]).astype(np.float32)),n=put(np.concatenate([n8[ls2],np.zeros((len(ls2),1),np.int8)],1)),i=put(idx.astype(np.uint16 if len(ls2)<65536 else np.uint32)),b=2 if len(ls2)<65536 else 4)
+        d=dict(c=c,m=m,modo=md,p=put(longe(co[ls2]).astype(np.float32)),n=put(np.concatenate([n8[ls2],np.zeros((len(ls2),1),np.int8)],1)),i=put(idx.astype(np.uint16 if len(ls2)<65536 else np.uint32)),b=2 if len(ls2)<65536 else 4)
         if modo=='L': d['u']=put(uv[ls2])
-        if modo=='V':
+        if md=='V':
             for q,E in VL.items():
                 w=np.bincount(iv,minlength=len(ls2)); e=np.stack([np.bincount(iv,E[ls][:,k],len(ls2))/w for k in range(3)],1); d['l_'+q]=put(np.concatenate([np.round(enc(e)*255).astype(np.uint8),np.zeros((len(ls2),1),np.uint8)],1))
         H['malhas'].append(d)
 from scipy.spatial import cKDTree
-_me=bpy.data.objects['V'].data; _n=len(_me.loops); _vi=np.empty(_n,np.int32); _me.loops.foreach_get('vertex_index',_vi); _co=np.empty(len(_me.vertices)*3,np.float32); _me.vertices.foreach_get('co',_co); _co=_co.reshape(-1,3)[_vi]; _no=np.empty(_n*3,np.float32); _me.corner_normals.foreach_get('vector',_no); _no=_no.reshape(-1,3)
-_K=np.concatenate([_co,_no*.09],1); _D,_I=cKDTree(_K).query(_K,k=14,distance_upper_bound=.11); _w=np.where(np.isfinite(_D),np.exp(-(np.where(np.isfinite(_D),_D,9)/.05)**2),0); _I=np.minimum(_I,_n-1)
-# vértice embutido (sem luz em momento nenhum) não entra na média; se só houver embutidos em volta, copia o vizinho iluminado mais próximo
-_v=sum(E.sum(1) for E in VL.values())>.012; _w=_w*_v[_I]; _t=_w.sum(1); _s=np.flatnonzero(_v); _z=_t<1e-6; _j=_s[cKDTree(_K[_s]).query(_K[_z])[1]]; print('vértices embutidos',_z.sum(),'de',_n)
-for q in VL: _b=(VL[q][_I]*_w[...,None]).sum(1)/np.maximum(_t,1e-9)[:,None]; _b[_z]=VL[q][_j]; VL[q]=_b
-grava(bpy.data.objects['L'],kl,'L'); grava(bpy.data.objects['V'],kv,'V')
+def suaviza(nome,VL):
+    """luz por vértice: média com os vizinhos de mesma orientação; vértice embutido (sem luz em momento nenhum) não entra na média e copia o iluminado mais próximo"""
+    me=bpy.data.objects[nome].data; n=len(me.loops); vi=np.empty(n,np.int32); me.loops.foreach_get('vertex_index',vi); co=np.empty(len(me.vertices)*3,np.float32); me.vertices.foreach_get('co',co); co=co.reshape(-1,3)[vi]; no=np.empty(n*3,np.float32); me.corner_normals.foreach_get('vector',no); no=no.reshape(-1,3)
+    for q in VL: assert len(VL[q])==n,(nome,q,len(VL[q]),n)
+    K=np.concatenate([co,no*.09],1); D_,I=cKDTree(K).query(K,k=14,distance_upper_bound=.11); w=np.where(np.isfinite(D_),np.exp(-(np.where(np.isfinite(D_),D_,9)/.05)**2),0); I=np.minimum(I,n-1)
+    v=sum(E.sum(1) for E in VL.values())>.012; w=w*v[I]; t=w.sum(1); s=np.flatnonzero(v); z=t<1e-6; j=s[cKDTree(K[s]).query(K[z])[1]]; print(nome,'vértices embutidos',z.sum(),'de',n)
+    for q in VL: b=(VL[q][I]*w[...,None]).sum(1)/np.maximum(t,1e-9)[:,None]; b[z]=VL[q][j]; VL[q]=b
+suaviza('V',VL); suaviza('W',VW)
+grava(bpy.data.objects['L'],kl,'L'); grava(bpy.data.objects['V'],kv,'V'); grava(bpy.data.objects['W'],kw,'W',VW)
+for (c,m,modo),b in casa.M.items():          # peças enterradas: sem luz calculada, direto de casa.py
+    if c!='subsolo': continue
+    P=[];N=[];I=[]
+    for f in b['f']:
+        o=len(P); q=[b['v'][i] for i in f]; n=np.append(np.round(casa.nrm(q)*127),0); P+=q; N+=[n]*len(q)
+        for k in range(1,len(q)-1): I+=[o,o+k,o+k+1]
+    H['malhas'].append(dict(c=c,m=m,modo='V',p=put(np.array(P,np.float32)),n=put(np.array(N,np.int8)),i=put(np.array(I,np.uint32)),b=4))
 for (c,m,modo),b in casa.M.items():
     if modo!='G': continue
     P=[];I=[]

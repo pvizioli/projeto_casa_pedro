@@ -2,12 +2,12 @@
 import cena,bpy,numpy as np,math,time,pickle
 from mathutils import Vector
 from cena import *
-sc,obs,mt=montar(bake=True,grama=None)
+sc,obs,mt=montar(bake=True,grama=None,moveis=True)
 dg=bpy.context.evaluated_depsgraph_get(); hemi=[]
 for i in range(26):
     z=(i+.5)/26; f=i*2.39996; r=math.sqrt(1-z*z); hemi.append((r*math.cos(f),r*math.sin(f),z))
 import bmesh; rem=tot=0
-transl={k for k in obs if k[2]=='G'}
+transl={k for k in obs if k[2]=='G' or k[0] in('moveis','subsolo')}      # móveis e subsolo não escondem face nem fazem sombra na casa
 for k in transl: obs[k].hide_viewport=True
 dg.update(); dg=bpy.context.evaluated_depsgraph_get()
 for k,ob in obs.items():
@@ -34,13 +34,15 @@ for k,ob in obs.items():
 print('ocultas',rem,'de',tot)
 for k in transl: obs[k].hide_viewport=False
 def juntar(modo,nome):
-    sel=[(k,o) for k,o in obs.items() if k[2]==modo and len(o.data.polygons)]
+    extra=lambda k:k[0] in('moveis','subsolo')
+    sel=[(k,o) for k,o in obs.items() if (extra(k) if modo=='W' else k[2]==modo and not extra(k)) and len(o.data.polygons)]
     bpy.ops.object.select_all(action='DESELECT')
     for i,(k,o) in enumerate(sel):
         a=o.data.attributes.new('grupo','INT','FACE'); a.data.foreach_set('value',[i]*len(o.data.polygons)); o.select_set(True)
         if not o.data.uv_layers: o.data.uv_layers.new(name='uv0')
     bpy.context.view_layer.objects.active=sel[0][1]; bpy.ops.object.join(); j=bpy.context.view_layer.objects.active; j.name=nome; return j,[k for k,_ in sel]
-L,kl=juntar('L','L'); V,kv=juntar('V','V')
+L,kl=juntar('L','L'); V,kv=juntar('V','V'); W_,kw=juntar('W','W')
+for a in('visible_camera','visible_diffuse','visible_glossy','visible_transmission','visible_volume_scatter','visible_shadow'): setattr(W_,a,False)
 me=L.data
 print('area total',sum(p.area for p in me.polygons))
 u1=me.uv_layers.new(name='uv1'); me.uv_layers.active=u1; bpy.context.view_layer.objects.active=L
@@ -65,4 +67,4 @@ for p in me.polygons:
     q=uv[p.loop_start:p.loop_start+p.loop_total]; x,y=q[:,0],q[:,1]; a=abs(np.dot(x,np.roll(y,1))-np.dot(y,np.roll(x,1)))/2; A+=a
     if fator[g[p.index]]==1: Ac+=a; W+=p.area
 print('ocupação',A,'uv',uv.min(0),uv.max(0),'texels/m em 2048:',2048*math.sqrt(Ac/W))
-pickle.dump((kl,kv),open('grupos.pkl','wb')); bpy.ops.wm.save_as_mainfile(filepath='/home/claude/render/base.blend')
+pickle.dump((kl,kv,kw),open('grupos.pkl','wb')); bpy.ops.wm.save_as_mainfile(filepath='/home/claude/render/base.blend')

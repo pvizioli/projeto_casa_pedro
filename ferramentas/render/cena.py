@@ -10,14 +10,17 @@ MATS={
  'concreto':('BDBBB5','concreto',(2,2),.85,0,.5),'concretoClaro':('D9D5CB','concreto',(2,2),.85,0,.4),'cobogo':('E4DDCF','reboco',(1,1),.85,0,.3),
  'muro':('C9C6BE','concreto',(2,2),.88,0,.5),'lambril':('FFFFFF','lambril',(1,3),.45,0,.6),'porta':('FFFFFF','porta',(1,2.2),.45,0,.3),'madeira':('EAD9C4','porta',(1,1.6),.42,0,.3),
  'esquadria':('2A2F33',None,(1,1),.42,.55,0),'acoPreto':('24282B',None,(1,1),.5,.4,0),'galv':('A9B0B4',None,(1,1),.42,.75,0),'rufo':('8A9196',None,(1,1),.4,.7,0),
- 'telha':('6B747A',None,(1,1),.5,.12,0),'telhaBranca':('ECECE8',None,(1,1),.55,0,0),'inox':('C9CCCE',None,(1,1),.18,1,0),'inoxFosco':('B9BCBE',None,(1,1),.38,.9,0),
+ 'telha':('E9E8E3',None,(1,1),.55,.0,0),'telhaBranca':('ECECE8',None,(1,1),.55,0,0),'inox':('C9CCCE',None,(1,1),.18,1,0),'inoxFosco':('B9BCBE',None,(1,1),.38,.9,0),
  'preto':('17191B',None,(1,1),.5,0,0),'laca':('59636A',None,(1,1),.45,0,0),'sinter':('E3DFD7','cimento',(2.5,2.5),.22,0,.05),'sinterEsc':('3B3F42','cimento',(2.5,2.5),.28,0,.05),
  'louca':('F7F7F4',None,(1,1),.12,0,0),'espelho':('EEF2F3',None,(1,1),.02,1,0),'plastico':('ECECE8',None,(1,1),.4,0,0),'polietileno':('4E6A7C',None,(1,1),.5,0,0),
  'tijolo':('8C4F38','concreto',(1,1),.9,0,.6),'pingadeira':('8F8E8A','concreto',(2,2),.7,0,.2),'asfalto':('4B4C4E','asfalto',(2,2),.9,0,.6),
  'gramaChao':('FFFFFF','grama',(1.6,1.6),.95,0,.7),'gramaLonge':('E6E8D8','grama',(3,3),.95,0,.4),'terra':('FFFFFF','terra',(1.5,1.5),.95,0,1),
  'mata':('4A6238','grama',(9,9),.95,0,0),'folha':('4E7030',None,(1,1),.5,0,0),'folhaClara':('6F8C3C',None,(1,1),.5,0,0),'folhaPV':('4A7A34',None,(1,1),.42,0,0),'tronco':('6B5946',None,(1,1),.9,0,0),
+ 'tuboAr':('3E8FC4',None,(1,1),.45,0,0),'cisterna':('4E6A7C',None,(1,1),.5,0,0),'potavel':('7FA9BE',None,(1,1),.5,0,0),
  'luz':('FFE3B8',None,(1,1),.5,0,0),'luzOpala':('FFF1DC',None,(1,1),.5,0,0),
 }
+import moveis
+MATS.update(moveis.MATS)
 def sol(h,decl=20.5,lat=-23.55):
     H=math.radians(15*(h-12)); d=math.radians(decl); L=math.radians(lat)
     el=math.asin(math.sin(L)*math.sin(d)+math.cos(L)*math.cos(d)*math.cos(H))
@@ -60,7 +63,7 @@ def montar(bake=False,moveis=False,veg=True,grama=None):
     bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; mt={}
     G=lambda n: mt.setdefault(n, None) or mt.__setitem__(n, vidro(n) if n in('vidro','vidroFosco','pelicula','peliculaClara') else material(n,bake)) or mt[n]
     obs={}
-    for (c,m,modo),b in casa.M.items():
+    for (c,m,modo),b in [*casa.M.items(),*(casa.MV.items() if moveis else ())]:
         ob=malha(f'{c}|{m}|{modo}',b['v'],b['f'],b['uv'],b['sm'],G(m)); obs[(c,m,modo)]=ob
     if veg:
         pv=casa.PV; obs[('muro','folhaPV','V')]=malha('muro|folhaPV|V',pv['v'],pv['f'],None,None,G('folhaPV'))

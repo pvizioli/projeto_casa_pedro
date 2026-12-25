@@ -12,6 +12,7 @@
     --bp-blue:#0E3A6B; --bp-line:#DCEBFF; --bp-dim:#8FC1EE;
     --bp-amber:#FFD166; --bp-green:#7FD4A6; --bp-cyan:#7FD4FF;
     --sym:#DCEBFF;
+    --L:#DCEBFF; --D:#8FC1EE; --A:#FFD166; --G:#7FD4A6; --C:#7FD4FF; --V:#BFEBD2; --R:#FF9E8A; --N:#E3A8F5; --P:#0E3A6B; --K:#3A6494; --F:#164675; --T:#DCEBFF; --E:#A9C4E0; --M:#7F9CBB; --S:#244A6B; --B:#1A5080; --Q:#1C5470;
   }
   body { background:#05192f; font-family:'IBM Plex Mono',monospace; color:var(--bp-line); }
   .sheet {
@@ -52,6 +53,7 @@
   .circ.on { background:rgba(255,209,102,0.14); border-left-color:var(--bp-amber); }
   .circ.on b, .circ.on small { color:var(--bp-amber); }
   .circ .flag { color:var(--bp-amber); }
+  .circ small.nv { color:var(--N); }
   .todos { border:1px solid rgba(220,235,255,0.4); margin-bottom:1.5mm; padding:1.2mm 1.6mm; }
 
   /* tabela (folhas de quadro) */
@@ -106,7 +108,7 @@
     .head { padding:9mm 11mm 2mm; } .head h1 { font-size:20pt; } .head .folha-tag { font-size:24pt; }
     .frame { inset:5mm; } .carimbo { margin:2mm 5mm 5mm; } .disclaimer { bottom:1.6mm; }
     :root { --bp-blue:#FFFFFF; --bp-line:#0E3A6B; --bp-dim:#2E5E96;
-            --bp-amber:#B8860B; --bp-green:#0E3A6B; --bp-cyan:#2E5E96; --sym:#0E3A6B; }
+            --bp-amber:#B8860B; --bp-green:#0E3A6B; --bp-cyan:#2E5E96; --sym:#0E3A6B; --L:#0E3A6B; --D:#4E7299; --A:#A35F00; --G:#1E7A4B; --C:#0077AD; --V:#3C8068; --R:#A33B2A; --N:#7B2D8E; --P:#FFFFFF; --K:#B9C6D4; --F:#EAF0F6; --T:#0E3A6B; --E:#6F7F90; --M:#8A9AAB; --S:#FBF3E2; --B:#E1F0F8; --Q:#E6F2EA; }
     body { background:#fff; }
     .sheet { background:#fff !important; border:none; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
     .sheet::before { background-image:
@@ -127,7 +129,7 @@
   /* modo PDF via JS */
   body.pdfmode { background:#fff;
     --bp-blue:#FFFFFF; --bp-line:#0E3A6B; --bp-dim:#2E5E96;
-    --bp-amber:#B8860B; --bp-green:#0E3A6B; --bp-cyan:#2E5E96; --sym:#0E3A6B; }
+    --bp-amber:#B8860B; --bp-green:#0E3A6B; --bp-cyan:#2E5E96; --sym:#0E3A6B; --L:#0E3A6B; --D:#4E7299; --A:#A35F00; --G:#1E7A4B; --C:#0077AD; --V:#3C8068; --R:#A33B2A; --N:#7B2D8E; --P:#FFFFFF; --K:#B9C6D4; --F:#EAF0F6; --T:#0E3A6B; --E:#6F7F90; --M:#8A9AAB; --S:#FBF3E2; --B:#E1F0F8; --Q:#E6F2EA; }
   body.pdfmode .btn-home, body.pdfmode .btn-print { display:none; }
   body.pdfmode .sheet { width:210mm; height:296mm; margin:0; border:none; background:#fff !important; }
   body.pdfmode .sheet::before { background-image:
@@ -162,7 +164,7 @@
     <div><span class="lbl">Projeto</span><span class="val">RESIDÊNCIA UNIFAMILIAR — QUADRA 22 · LOTE 8</span></div>
     <div><span class="lbl">Conteúdo</span><span class="val">PLANTA DE PONTOS — TÉRREO</span></div>
     <div><span class="lbl">Escala</span><span class="val">s/ esc.</span></div>
-    <div><span class="lbl">Data</span><span class="val">DEZ/2026 · R01</span></div>
+    <div><span class="lbl">Data</span><span class="val">25/12/2026 · R02</span></div>
     <div><span class="lbl">Folha</span><span class="val">E-01 / 06</span></div>
   </footer>
   <div class="disclaimer">Projeto indicativo de instalações — sem valor executivo · sujeito a projeto complementar (NBR 5410 / 5626 / 8160)</div>
@@ -181,7 +183,7 @@
     <div><span class="lbl">Projeto</span><span class="val">RESIDÊNCIA UNIFAMILIAR — QUADRA 22 · LOTE 8</span></div>
     <div><span class="lbl">Conteúdo</span><span class="val">PLANTA DE PONTOS — SUPERIOR</span></div>
     <div><span class="lbl">Escala</span><span class="val">s/ esc.</span></div>
-    <div><span class="lbl">Data</span><span class="val">DEZ/2026 · R01</span></div>
+    <div><span class="lbl">Data</span><span class="val">25/12/2026 · R02</span></div>
     <div><span class="lbl">Folha</span><span class="val">E-02 / 06</span></div>
   </footer>
   <div class="disclaimer">Projeto indicativo de instalações — sem valor executivo · sujeito a projeto complementar (NBR 5410 / 5626 / 8160)</div>
@@ -199,7 +201,7 @@
     <div><span class="lbl">Projeto</span><span class="val">RESIDÊNCIA UNIFAMILIAR — QUADRA 22 · LOTE 8</span></div>
     <div><span class="lbl">Conteúdo</span><span class="val">QUADRO DE CIRCUITOS — QDC + QDCA</span></div>
     <div><span class="lbl">Escala</span><span class="val">s/ esc.</span></div>
-    <div><span class="lbl">Data</span><span class="val">DEZ/2026 · R01</span></div>
+    <div><span class="lbl">Data</span><span class="val">25/12/2026 · R02</span></div>
     <div><span class="lbl">Folha</span><span class="val">E-03 / 06</span></div>
   </footer>
   <div class="disclaimer">Projeto indicativo de instalações — sem valor executivo · sujeito a projeto complementar (NBR 5410 / 5626 / 8160)</div>
@@ -218,7 +220,7 @@
     <div><span class="lbl">Projeto</span><span class="val">RESIDÊNCIA UNIFAMILIAR — QUADRA 22 · LOTE 8</span></div>
     <div><span class="lbl">Conteúdo</span><span class="val">PLANTA DE PONTOS — TÉRREO</span></div>
     <div><span class="lbl">Escala</span><span class="val">s/ esc.</span></div>
-    <div><span class="lbl">Data</span><span class="val">DEZ/2026 · R01</span></div>
+    <div><span class="lbl">Data</span><span class="val">25/12/2026 · R02</span></div>
     <div><span class="lbl">Folha</span><span class="val">H-01 / 06</span></div>
   </footer>
   <div class="disclaimer">Projeto indicativo de instalações — sem valor executivo · sujeito a projeto complementar (NBR 5410 / 5626 / 8160)</div>
@@ -237,7 +239,7 @@
     <div><span class="lbl">Projeto</span><span class="val">RESIDÊNCIA UNIFAMILIAR — QUADRA 22 · LOTE 8</span></div>
     <div><span class="lbl">Conteúdo</span><span class="val">PLANTA DE PONTOS — SUPERIOR</span></div>
     <div><span class="lbl">Escala</span><span class="val">s/ esc.</span></div>
-    <div><span class="lbl">Data</span><span class="val">DEZ/2026 · R01</span></div>
+    <div><span class="lbl">Data</span><span class="val">25/12/2026 · R02</span></div>
     <div><span class="lbl">Folha</span><span class="val">H-02 / 06</span></div>
   </footer>
   <div class="disclaimer">Projeto indicativo de instalações — sem valor executivo · sujeito a projeto complementar (NBR 5410 / 5626 / 8160)</div>
@@ -255,267 +257,243 @@
     <div><span class="lbl">Projeto</span><span class="val">RESIDÊNCIA UNIFAMILIAR — QUADRA 22 · LOTE 8</span></div>
     <div><span class="lbl">Conteúdo</span><span class="val">QUADRO — ÁGUA, ESGOTO E PLUVIAL</span></div>
     <div><span class="lbl">Escala</span><span class="val">s/ esc.</span></div>
-    <div><span class="lbl">Data</span><span class="val">DEZ/2026 · R01</span></div>
+    <div><span class="lbl">Data</span><span class="val">25/12/2026 · R02</span></div>
     <div><span class="lbl">Folha</span><span class="val">H-03 / 06</span></div>
   </footer>
   <div class="disclaimer">Projeto indicativo de instalações — sem valor executivo · sujeito a projeto complementar (NBR 5410 / 5626 / 8160)</div>
 </section>
 <a class="btn-home" href="index.html">← Painel de Obra</a>
-<a class="btn-home" href="blueprints.html" style="top:56px">Blueprints</a>
+<a class="btn-home" href="blueprints.html" style="top:56px">Caderno F-00 a F-23</a>
 <a class="btn-home" href="modelo-3d.html" style="top:96px">Modelo 3D</a>
 <button class="btn-print" id="btn-pdf" title="Gera um PDF A4 (1 página por folha)">⎙ Baixar PDF (A4)</button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
+/* gerado por ferramentas/pranchas/circuitos.py a partir de pontos.py e casa.py: não editar aqui */
 const CIRC = [
- {id:'C01',q:'QDC',nome:'Iluminação térreo',disj:'10A',cabo:'1,5mm²',dr:false,v:'127V',
-  pts:[{f:'t',x:315,y:423,s:'luz',l:'garagem'},{f:'t',x:520,y:368,s:'luz',l:'pendentes vão duplo'},{f:'t',x:552,y:453,s:'luz'},{f:'t',x:425,y:718,s:'luz',l:'cozinha'},{f:'t',x:313,y:573,s:'luz',l:'lavabo'},{f:'t',x:306,y:837,s:'luz',l:'banheiro'},{f:'t',x:635,y:741,s:'luz',l:'lavand.'},{f:'t',x:442,y:322,s:'sw',l:'entrada'},{f:'t',x:361,y:554,s:'sw'},{f:'t',x:425,y:557,s:'sw',l:'flex'},{f:'t',x:492,y:589,s:'sens',l:'sensor escada'}]},
- {id:'C02',q:'QDC',nome:'Iluminação superior',disj:'10A',cabo:'1,5mm²',dr:false,v:'127V',
-  pts:[{f:'s',x:333,y:400,s:'luz',l:'mezanino'},{f:'s',x:326,y:566,s:'luz',l:'quarto'},{f:'s',x:409,y:502,s:'luz',l:'corredor'},{f:'s',x:409,y:630,s:'luz'},{f:'s',x:366,y:828,s:'luz',l:'suíte'},{f:'s',x:508,y:810,s:'luz',l:'closet LED'},{f:'s',x:568,y:750,s:'luz',l:'banh.'},{f:'s',x:234,y:442,s:'luz',l:'banh. quarto'},{f:'s',x:435,y:943,s:'luz',l:'sacada'},{f:'s',x:375,y:462,s:'sw'},{f:'s',x:375,y:736,s:'sw'},{f:'s',x:453,y:357,s:'sw',l:'topo da escada'},{f:'s',x:471,y:699,s:'luz',l:'copa'},{f:'s',x:409,y:548,s:'sens',l:'sensor corredor'}]},
- {id:'C03',q:'QDC',nome:'Iluminação externa (relés HA)',disj:'10A',cabo:'1,5mm²',dr:true,v:'127V',
-  pts:[{f:'t',x:556,y:262,s:'luz',l:'jardim/cobogó'},{f:'t',x:230,y:600,s:'luz',l:'viela'},{f:'t',x:430,y:985,s:'luz',l:'quintal'},{f:'t',x:372,y:262,s:'luz',l:'fachada/garagem'}]},
- {id:'C04',q:'QDC',nome:'TUG sala / estar',disj:'20A',cabo:'2,5mm²',dr:false,v:'127V',
-  pts:[{f:'t',x:586,y:538,s:'tug'},{f:'t',x:418,y:594,s:'tug'},{f:'t',x:508,y:630,s:'tug'}]},
- {id:'C05',q:'QDC',nome:'TUG cozinha 1 — bancada NE + b.blend',disj:'20A',cabo:'2,5mm²',dr:true,v:'127V',
-  pts:[{f:'t',x:572,y:705,s:'tug',l:'b.blend (+água)'},{f:'t',x:572,y:735,s:'tug'},{f:'t',x:572,y:762,s:'tug'}]},
- {id:'C06',q:'QDC',nome:'TUG cozinha 2 — ilha (via radier 25mm)',disj:'20A',cabo:'2,5mm²',dr:true,v:'127V',
-  pts:[{f:'t',x:488,y:801,s:'tug',l:'ilha'}],
-  rts:[{f:'t',d:'M621,730 527,759 492,796'}]},
- {id:'C07',q:'QDC',nome:'TUG lavanderia',disj:'20A',cabo:'2,5mm²',dr:true,v:'127V',
-  pts:[{f:'t',x:619,y:833,s:'tug'}]},
- {id:'C08',q:'QDC',nome:'TUG quartos / copa / mezanino',disj:'20A',cabo:'2,5mm²',dr:false,v:'127V',
-  pts:[{f:'s',x:280,y:686,s:'tug'},{f:'s',x:370,y:561,s:'tug'},{f:'s',x:280,y:824,s:'tug'},{f:'s',x:462,y:874,s:'tug'},{f:'s',x:228,y:313,s:'tug',l:'mezanino'},{f:'s',x:416,y:313,s:'tug'},{f:'s',x:524,y:663,s:'tug',l:'bebedouro'},{f:'s',x:524,y:711,s:'tug',l:'frigobar'},{f:'s',x:324,y:975,s:'tug',l:'sacada'}]},
- {id:'C09',q:'QDC',nome:'TUG banheiros + externas IP55',disj:'20A',cabo:'2,5mm²',dr:true,v:'127V',
-  pts:[{f:'t',x:285,y:870,s:'tug',l:'banh.'},{f:'t',x:285,y:559,s:'tug',l:'lavabo'},{f:'t',x:240,y:270,s:'ip55'},{f:'t',x:240,y:960,s:'ip55',l:'quintal'},{f:'t',x:214,y:327,s:'ip55',l:'garagem'},{f:'s',x:214,y:486,s:'tug',l:'banh. quarto'},{f:'s',x:593,y:874,s:'tug',l:'banh. suíte'}]},
- {id:'C10',q:'QDC',nome:'Geladeira side-by-side — DEDICADO',disj:'16A',cabo:'2,5mm²',dr:false,v:'127V',
-  pts:[{f:'t',x:584,y:865,s:'tug',l:'nicho gelad.'}]},
- {id:'C11',q:'QDC',nome:'Gavetas resfriadas (despensa) — DEDICADO',disj:'16A',cabo:'2,5mm²',dr:false,v:'127V',
-  pts:[{f:'t',x:286,y:672,s:'tug',l:'+ grelha vent.'}]},
- {id:'C12',q:'QDC',nome:'Forno elétrico — DEDICADO',disj:'25A',cabo:'6,0mm²',dr:false,v:'220V',
-  pts:[{f:'t',x:572,y:678,s:'t220',l:'bancada NE'}]},
- {id:'C13',q:'QDC',nome:'INVISACOOK — DEDICADO · RADIER 32mm',disj:'40A',cabo:'10mm²',dr:false,v:'220V',
-  pts:[{f:'t',x:455,y:780,s:'t220',l:'cooktop 40A'}],
-  rts:[{f:'t',d:'M621,724 517,743 460,775'}]},
- {id:'C14',q:'QDC',nome:'Lava & seca — DEDICADO',disj:'25A',cabo:'4,0mm²',dr:true,v:'220V',
-  pts:[{f:'t',x:640,y:860,s:'t220',l:'lavanderia'}]},
- {id:'C15',q:'QDC',nome:'Pressurizador + recirculadora',disj:'16A',cabo:'PP',dr:false,v:'127V',
-  pts:[{f:'t',x:622,y:792,s:'eq',l:'press.'},{f:'s',x:614,y:846,s:'eq',l:'recirc.'}]},
- {id:'C16',q:'QDC',nome:'Rack automação / PoE — c/ nobreak',disj:'16A',cabo:'2,5mm²',dr:false,v:'127V',
-  pts:[{f:'s',x:622,y:772,s:'tug',l:'rack 6U'}]},
- {id:'C17',q:'QDC',nome:'Varanda gourmet (luz + IP55 + 220V)',disj:'20A',cabo:'4,0mm²',dr:true,v:'127/220V',
-  pts:[{f:'t',x:421,y:962,s:'luz'},{f:'t',x:340,y:900,s:'ip55'},{f:'t',x:531,y:902,s:'ip55'},{f:'t',x:586,y:906,s:'t220',l:'equip.'}]},
- {id:'C18',q:'QDC',nome:'Alimentador QDCA (técnica)',disj:'40A bif.',cabo:'10mm²',dr:false,v:'220V',
-  pts:[{f:'s',x:621,y:720,s:'eq',l:'QDCA'}],
-  rts:[{f:'t',d:'M634,720 648,720 648,770'},{f:'s',d:'M648,700 648,714 634,718'}]},
- {id:'C19',q:'QDC',nome:'Reserva — inversor PV (bidirecional)',disj:'—',cabo:'—',dr:false,v:'—',pts:[]},
- {id:'A1',q:'QDCA',nome:'Bomba de calor AQS',disj:'32A',cabo:'6,0mm²',dr:false,v:'220V',
-  pts:[{f:'s',x:626,y:826,s:'eq',l:'BC ~5kW'}]},
- {id:'A2',q:'QDCA',nome:'Resistência de apoio do boiler',disj:'20A',cabo:'4,0mm²',dr:false,v:'220V',
-  pts:[{f:'s',x:640,y:846,s:'eq',l:'boiler 400L'}]},
- {id:'A3',q:'QDCA',nome:'Condensadora multi + evaporadoras',disj:'25A',cabo:'4,0mm²',dr:false,v:'220V',
-  pts:[{f:'s',x:629,y:609,s:'eq',l:'cond. poço de luz'},{f:'s',x:324,y:741,s:'eq',l:'EV suíte (recalcular BTU)'},{f:'s',x:326,y:465,s:'eq',l:'EV quarto'}],
-  rts:[{f:'s',d:'M629,618 629,660 622,712'}]},
- {id:'A4',q:'QDCA',nome:'Split independente da sala',disj:'20A',cabo:'4,0mm²',dr:false,v:'220V',
-  pts:[{f:'t',x:580,y:628,s:'eq',l:'piso-teto ~2,5m'}]},
- {id:'A5',q:'QDCA',nome:'Básculas lanternim + estação meteo',disj:'10A',cabo:'1,5mm²',dr:false,v:'127V',
-  pts:[{f:'s',x:552,y:426,s:'eq',l:'motores (plenum)'},{f:'s',x:500,y:340,s:'eq',l:'meteo'}]},
- {id:'A6',q:'QDCA',nome:'Reserva',disj:'—',cabo:'—',dr:false,v:'—',pts:[]}
+ {"id":"C01","q":"QDC","nome":"Iluminação térreo","disj":"10A","cabo":"1,5mm²","dr":false,"v":"127V","novo":"pontos refeitos sob a faixa","pts":[{"f":"t","x":315,"y":423,"s":"luz","l":"garagem"},{"f":"t","x":570,"y":490,"s":"luz","l":"pendente"},{"f":"t","x":478,"y":600,"s":"luz","l":"pendente"},{"f":"t","x":561,"y":610,"s":"luz","l":"pendente"},{"f":"t","x":527,"y":416,"s":"luz","l":"sob a faixa"},{"f":"t","x":481,"y":359,"s":"luz"},{"f":"t","x":375,"y":690,"s":"luz"},{"f":"t","x":517,"y":690,"s":"luz","l":"jantar"},{"f":"t","x":441,"y":780,"s":"luz","l":"linear da ilha"},{"f":"t","x":304,"y":580,"s":"luz","l":"lavabo"},{"f":"t","x":304,"y":801,"s":"luz","l":"banheiro"},{"f":"t","x":384,"y":584,"s":"luz","l":"flex"},{"f":"t","x":635,"y":750,"s":"luz","l":"lavand."},{"f":"t","x":438,"y":327,"s":"sw","l":"entrada"},{"f":"t","x":363,"y":554,"s":"sw"},{"f":"t","x":344,"y":553,"s":"sw"},{"f":"t","x":547,"y":428,"s":"sens","l":"pé da escada"}]},
+ {"id":"C02","q":"QDC","nome":"Iluminação superior","disj":"10A","cabo":"1,5mm²","dr":false,"v":"127V","novo":"faixa e lavabo do mezanino","pts":[{"f":"s","x":241,"y":336,"s":"luz","l":"mezanino"},{"f":"s","x":343,"y":336,"s":"luz"},{"f":"s","x":494,"y":416,"s":"luz","l":"faixa"},{"f":"s","x":563,"y":416,"s":"luz"},{"f":"s","x":306,"y":416,"s":"luz","l":"lavabo"},{"f":"s","x":326,"y":594,"s":"luz","l":"quarto"},{"f":"s","x":409,"y":520,"s":"luz","l":"corredor"},{"f":"s","x":409,"y":640,"s":"luz"},{"f":"s","x":324,"y":824,"s":"luz","l":"suíte"},{"f":"s","x":425,"y":824,"s":"luz"},{"f":"s","x":508,"y":805,"s":"luz","l":"closet"},{"f":"s","x":573,"y":778,"s":"luz","l":"banho"},{"f":"s","x":234,"y":469,"s":"luz","l":"banho"},{"f":"s","x":437,"y":946,"s":"luz","l":"sacada"},{"f":"s","x":485,"y":676,"s":"luz","l":"copa"},{"f":"s","x":448,"y":342,"s":"sw","l":"topo da escada"},{"f":"s","x":345,"y":380,"s":"sw"},{"f":"s","x":390,"y":462,"s":"sw"},{"f":"s","x":430,"y":734,"s":"sw"},{"f":"s","x":409,"y":580,"s":"sens","l":"corredor"}]},
+ {"id":"C03","q":"QDC","nome":"Iluminação externa (relés da automação)","disj":"10A","cabo":"1,5mm²","dr":true,"v":"127V","novo":"","pts":[{"f":"t","x":527,"y":261,"s":"luz","l":"cobogó"},{"f":"t","x":230,"y":713,"s":"luz","l":"corredor"},{"f":"t","x":471,"y":1118,"s":"luz","l":"quintal"},{"f":"t","x":315,"y":262,"s":"luz","l":"frente"},{"f":"t","x":621,"y":410,"s":"luz","l":"jardim"}]},
+ {"id":"C04","q":"QDC","nome":"Tomadas da sala e do estar","disj":"20A","cabo":"2,5mm²","dr":false,"v":"127V","novo":"","pts":[{"f":"t","x":596,"y":594,"s":"tug"},{"f":"t","x":439,"y":529,"s":"tug"},{"f":"t","x":439,"y":469,"s":"tug"},{"f":"t","x":596,"y":449,"s":"tug"}]},
+ {"id":"C05","q":"QDC","nome":"Cozinha 1, bancada NE","disj":"20A","cabo":"2,5mm²","dr":true,"v":"127V","novo":"","pts":[{"f":"t","x":596,"y":711,"s":"tug","l":"misturador"},{"f":"t","x":596,"y":738,"s":"tug"},{"f":"t","x":596,"y":764,"s":"tug"}]},
+ {"id":"C06","q":"QDC","nome":"Cozinha 2, ilha (pelo radier, eletroduto 25 mm)","disj":"20A","cabo":"2,5mm²","dr":true,"v":"127V","novo":"ponto acompanha a ilha nova","pts":[{"f":"t","x":490,"y":801,"s":"tug","l":"ilha"}],"rts":[{"f":"t","d":"M620,719 531,757 490,780"}]},
+ {"id":"C07","q":"QDC","nome":"Lavanderia","disj":"20A","cabo":"2,5mm²","dr":true,"v":"127V","novo":"","pts":[{"f":"t","x":620,"y":821,"s":"tug"}]},
+ {"id":"C08","q":"QDC","nome":"Quarto, suíte e mezanino","disj":"20A","cabo":"2,5mm²","dr":false,"v":"127V","novo":"tomadas da faixa","pts":[{"f":"s","x":278,"y":686,"s":"tug"},{"f":"s","x":375,"y":561,"s":"tug"},{"f":"s","x":278,"y":824,"s":"tug"},{"f":"s","x":467,"y":874,"s":"tug"},{"f":"s","x":209,"y":313,"s":"tug","l":"mesa"},{"f":"s","x":425,"y":313,"s":"tug"},{"f":"s","x":596,"y":423,"s":"tug","l":"faixa"},{"f":"s","x":442,"y":444,"s":"tug","l":"piso"},{"f":"s","x":324,"y":994,"s":"tug","l":"sacada"}]},
+ {"id":"C09","q":"QDC","nome":"Banheiros e externas IP55","disj":"20A","cabo":"2,5mm²","dr":true,"v":"127V","novo":"lavabo do mezanino","pts":[{"f":"t","x":278,"y":865,"s":"tug","l":"banho"},{"f":"t","x":278,"y":566,"s":"tug","l":"lavabo"},{"f":"t","x":209,"y":318,"s":"ip55","l":"garagem"},{"f":"t","x":260,"y":980,"s":"ip55","l":"quintal"},{"f":"s","x":209,"y":495,"s":"tug","l":"banho"},{"f":"s","x":596,"y":879,"s":"tug","l":"banho"},{"f":"s","x":336,"y":428,"s":"tug","l":"lavabo"}]},
+ {"id":"C10","q":"QDC","nome":"Geladeira, dedicado","disj":"16A","cabo":"2,5mm²","dr":true,"v":"127V","novo":"DR","pts":[{"f":"t","x":591,"y":863,"s":"tug","l":"geladeira"}]},
+ {"id":"C11","q":"QDC","nome":"Gavetas resfriadas da despensa, dedicado","disj":"16A","cabo":"2,5mm²","dr":true,"v":"127V","novo":"DR","pts":[{"f":"t","x":283,"y":713,"s":"tug","l":"despensa"}]},
+ {"id":"C12","q":"QDC","nome":"Forno elétrico, dedicado","disj":"25A","cabo":"6,0mm²","dr":true,"v":"220V","novo":"DR","pts":[{"f":"t","x":596,"y":681,"s":"t220","l":"forno"}]},
+ {"id":"C13","q":"QDC","nome":"Invisacook, dedicado (radier, eletroduto 32 mm)","disj":"40A","cabo":"10mm²","dr":false,"v":"220V","novo":"ponto anda 0,22 m","pts":[{"f":"t","x":465,"y":780,"s":"t220","l":"cooktop"}],"rts":[{"f":"t","d":"M620,719 527,741 465,780"}]},
+ {"id":"C14","q":"QDC","nome":"Lava e seca, dedicado","disj":"25A","cabo":"4,0mm²","dr":true,"v":"220V","novo":"","pts":[{"f":"t","x":648,"y":837,"s":"t220","l":"lava e seca"}]},
+ {"id":"C15","q":"QDC","nome":"Pressurizador e recirculadora","disj":"16A","cabo":"2,5mm²","dr":true,"v":"127V","novo":"DR","pts":[{"f":"t","x":646,"y":732,"s":"eq","l":"pressurizador"},{"f":"s","x":620,"y":819,"s":"eq","l":"recirc."}]},
+ {"id":"C16","q":"QDC","nome":"Rack de automação e rede, com nobreak","disj":"16A","cabo":"2,5mm²","dr":false,"v":"127V","novo":"","pts":[{"f":"s","x":620,"y":764,"s":"tug","l":"rack"}]},
+ {"id":"C17","q":"QDC","nome":"Varanda gourmet","disj":"20A","cabo":"4,0mm²","dr":true,"v":"127/220V","novo":"","pts":[{"f":"t","x":437,"y":952,"s":"luz"},{"f":"t","x":350,"y":900,"s":"ip55"},{"f":"t","x":529,"y":904,"s":"ip55"},{"f":"t","x":582,"y":906,"s":"t220","l":"equip."}]},
+ {"id":"C18","q":"QDC","nome":"Alimentador do QDCA","disj":"40A bif.","cabo":"10mm²","dr":false,"v":"220V","novo":"","pts":[]},
+ {"id":"C19","q":"QDC","nome":"Reserva para inversor solar","disj":"—","cabo":"—","dr":false,"v":"—","novo":"","pts":[]},
+ {"id":"C20","q":"QDC","nome":"Tomadas da copa","disj":"20A","cabo":"2,5mm²","dr":true,"v":"127V","novo":"circuito novo, sai do C08","pts":[{"f":"s","x":527,"y":663,"s":"tug","l":"bebedouro"},{"f":"s","x":527,"y":711,"s":"tug","l":"frigobar"}]},
+ {"id":"C21","q":"QDC","nome":"Motor da exaustão da ilha","disj":"16A","cabo":"2,5mm²","dr":true,"v":"127V","novo":"circuito novo","pts":[{"f":"s","x":639,"y":796,"s":"eq","l":"exaustor"}]},
+ {"id":"C22","q":"QDC","nome":"Bomba da água de chuva","disj":"16A","cabo":"2,5mm²","dr":true,"v":"127V","novo":"circuito novo","pts":[{"f":"t","x":580,"y":1130,"s":"eq","l":"bomba (no fundo)"}]},
+ {"id":"C23","q":"QDC","nome":"Ventilador do tubo canadense e sensores","disj":"10A","cabo":"2,5mm²","dr":true,"v":"127V","novo":"circuito novo","pts":[{"f":"t","x":370,"y":1130,"s":"eq","l":"ventilador (no fundo)"},{"f":"t","x":442,"y":416,"s":"sens","l":"ar"},{"f":"t","x":597,"y":508,"s":"sens","l":"ar"}]},
+ {"id":"C24","q":"QDC","nome":"Telas externas e básculas dos vidros","disj":"10A","cabo":"1,5mm²","dr":true,"v":"127V","novo":"circuito novo","pts":[{"f":"s","x":439,"y":302,"s":"eq","l":"tela J1"},{"f":"s","x":280,"y":902,"s":"eq","l":"tela suíte"},{"f":"s","x":287,"y":302,"s":"eq","l":"básculas J2"}]},
+ {"id":"A1","q":"QDCA","nome":"Bomba de calor","disj":"32A","cabo":"6,0mm²","dr":false,"v":"220V","novo":"","pts":[{"f":"s","x":632,"y":847,"s":"eq","l":"bomba de calor"}]},
+ {"id":"A2","q":"QDCA","nome":"Resistência do boiler","disj":"20A","cabo":"4,0mm²","dr":false,"v":"220V","novo":"","pts":[{"f":"s","x":644,"y":775,"s":"eq","l":"boiler"}]},
+ {"id":"A3","q":"QDCA","nome":"Condensadora multi e evaporadoras","disj":"25A","cabo":"4,0mm²","dr":false,"v":"220V","novo":"condensadora saiu do poço de luz","pts":[{"f":"s","x":632,"y":874,"s":"eq","l":"condensadora"},{"f":"s","x":356,"y":736,"s":"eq","l":"evap. suíte"},{"f":"s","x":326,"y":461,"s":"eq","l":"evap. quarto"}]},
+ {"id":"A4","q":"QDCA","nome":"Split da sala","disj":"20A","cabo":"4,0mm²","dr":false,"v":"220V","novo":"","pts":[{"f":"s","x":540,"y":637,"s":"eq","l":"evap. sala"}]},
+ {"id":"A5","q":"QDCA","nome":"Básculas do lanternim e estação do tempo","disj":"10A","cabo":"1,5mm²","dr":false,"v":"127V","novo":"","pts":[{"f":"s","x":453,"y":538,"s":"eq","l":"lanternim"},{"f":"s","x":471,"y":594,"s":"eq","l":"estação"}]},
+ {"id":"A6","q":"QDCA","nome":"Reserva","disj":"—","cabo":"—","dr":false,"v":"—","novo":"","pts":[]}
 ];
 const CIRC_HID = [
- {id:'H01',q:'AF',nome:'Barrilete — reserva 3.000 L no solo → pressurizador → manifolds',disj:'PPR 32mm',cabo:'PPR PN25',dr:false,v:'fria',
-  pts:[{f:'t',x:622,y:792,s:'eqh',l:'pressurizador'},{f:'s',x:621,y:745,s:'mnf',l:'manifold F (12 saídas)'},{f:'s',x:524,y:683,s:'af',l:'copa'}]},
- {id:'H02',q:'AQ',nome:'Bomba de calor ↔ boiler 400 L → manifold quente',disj:'PPR 28mm',cabo:'PPR PN25 isolado',dr:false,v:'quente',
-  pts:[{f:'s',x:626,y:826,s:'eqh',l:'bomba de calor'},{f:'s',x:640,y:846,s:'eqh',l:'boiler 400 L'},{f:'s',x:621,y:762,s:'mnf',l:'manifold Q (8 saídas)'}]},
- {id:'H03',q:'AQ',nome:'Recirculação por demanda — anel + retorno da suíte',disj:'PEX 20mm',cabo:'PEX-A c/ barreira O₂',dr:false,v:'quente',
-  pts:[{f:'s',x:614,y:846,s:'eqh',l:'recirculadora'},{f:'s',x:593,y:814,s:'aq',l:'retorno suíte'}]},
- {id:'H04',q:'AF',nome:'ILHA DA COZINHA — água F/Q pelo RADIER',disj:'PEX 20mm',cabo:'PEX-A',dr:true,v:'fria+quente',
-  pts:[{f:'t',x:389,y:771,s:'af',l:'pia da ilha'},{f:'t',x:405,y:771,s:'aq'}],
-  rts:[{f:'t',d:'M621,745 508,741 407,766'}]},
- {id:'H05',q:'ESG',nome:'ESGOTO DA ILHA — ramal + VENTILAÇÃO própria do sifão',disj:'PVC 50mm',cabo:'PVC série normal',dr:true,v:'esgoto',
-  pts:[{f:'t',x:396,y:798,s:'esg',l:'sifão + anel de vent.'}],
-  rts:[{f:'t',d:'M396,805 430,828 605,837'}]},
- {id:'H06',q:'ESG',nome:'VASOS DO TÉRREO — esgoto 100 mm pelo RADIER (não passa em Lightwall 90)',disj:'PVC 100mm',cabo:'PVC série normal',dr:true,v:'esgoto',
-  pts:[{f:'t',x:313,y:557,s:'esg',l:'vaso lavabo'},{f:'t',x:326,y:867,s:'esg',l:'vaso banheiro'}],
-  rts:[{f:'t',d:'M313,564 236,575 236,883 326,874'}]},
- {id:'H07',q:'ESG',nome:'Prumadas dos banheiros do superior + ventilação',disj:'PVC 100mm',cabo:'PVC série normal',dr:false,v:'esgoto',
-  pts:[{f:'s',x:214,y:410,s:'pru',l:'banh. quarto'},{f:'s',x:591,y:709,s:'pru',l:'banh. suíte'}]},
- {id:'H08',q:'ESG',nome:'Ralos lineares ocultos — 3 banheiros sem box',disj:'inox',cabo:'sob carpete de pedra',dr:false,v:'esgoto',
-  pts:[{f:'t',x:306,y:796,s:'ralo',l:'banh. térreo'},{f:'s',x:234,y:522,s:'ralo'},{f:'s',x:573,y:663,s:'ralo',l:'suíte'}]},
- {id:'H09',q:'AF',nome:'Lavanderia — máquina, tanque e torneira',disj:'PEX 20mm',cabo:'PEX-A',dr:false,v:'fria',
-  pts:[{f:'t',x:640,y:850,s:'af',l:'máq. sob a janela'},{f:'t',x:616,y:820,s:'af',l:'tanque'}]},
- {id:'H10',q:'AF',nome:'Bancada NE — lava-louças + b.blend (ponto c/ registro)',disj:'PEX 20mm',cabo:'PEX-A',dr:false,v:'fria',
-  pts:[{f:'t',x:586,y:768,s:'af',l:'lava-louças'},{f:'t',x:572,y:700,s:'af',l:'b.blend'}]},
- {id:'H11',q:'AF',nome:'Jardim de inverno — irrigação da parede verde + dreno',disj:'PVC 25mm',cabo:'PVC soldável',dr:false,v:'fria',
-  pts:[{f:'t',x:632,y:400,s:'af',l:'irrigação'},{f:'t',x:632,y:470,s:'esg',l:'dreno próprio'}]},
- {id:'H12',q:'PLU',nome:'Pluvial — 3 calhas → descidas nos fundos + embutida no corredor',disj:'PVC 100mm',cabo:'PVC pluvial',dr:false,v:'pluvial',
-  pts:[{f:'t',x:209,y:554,s:'pru',l:'calha embutida'},{f:'t',x:260,y:994,s:'pru',l:'descida SO'},{f:'t',x:612,y:1008,s:'pru',l:'descida NE'}]},
- {id:'H13',q:'ESG',nome:'Caixa de gordura + caixas de inspeção → rede do condomínio',disj:'—',cabo:'—',dr:false,v:'esgoto',
-  pts:[{f:'t',x:250,y:900,s:'esg',l:'c. gordura'},{f:'t',x:250,y:960,s:'esg',l:'c. inspeção'}]}
+ {"id":"H01","q":"AF","nome":"Reserva potável 3.000 L, pressurizador e manifolds","disj":"PPR 32mm","cabo":"PPR PN25","dr":false,"v":"fria","novo":"reserva enterrada na frente","pts":[{"f":"t","x":598,"y":159,"s":"eqh","l":"reserva 3.000 L"},{"f":"t","x":646,"y":732,"s":"eqh","l":"pressurizador"},{"f":"s","x":620,"y":745,"s":"mnf","l":"manifold fria"},{"f":"s","x":531,"y":683,"s":"af","l":"copa"}],"rts":[{"f":"t","d":"M598,205 648,235 648,727"}]},
+ {"id":"H02","q":"AQ","nome":"Bomba de calor, boiler 400 L e manifold quente","disj":"PPR 28mm","cabo":"PPR isolado","dr":false,"v":"quente","novo":"","pts":[{"f":"s","x":632,"y":847,"s":"eqh","l":"bomba de calor"},{"f":"s","x":644,"y":775,"s":"eqh","l":"boiler"},{"f":"s","x":620,"y":762,"s":"mnf","l":"manifold quente"}]},
+ {"id":"H03","q":"AQ","nome":"Recirculação sob demanda","disj":"PEX 20mm","cabo":"PEX-A","dr":false,"v":"quente","novo":"","pts":[{"f":"s","x":620,"y":819,"s":"eqh","l":"recirculadora"},{"f":"s","x":593,"y":814,"s":"aq","l":"suíte"}]},
+ {"id":"H04","q":"AF","nome":"Ilha, água fria e quente pelo radier","disj":"PEX 20mm","cabo":"PEX-A","dr":true,"v":"fria e quente","novo":"ponto acompanha a ilha","pts":[{"f":"t","x":414,"y":798,"s":"af","l":"pia"},{"f":"t","x":425,"y":798,"s":"aq"}],"rts":[{"f":"t","d":"M620,745 508,738 410,780"}]},
+ {"id":"H05","q":"ESG","nome":"Ilha, esgoto Ø50 e ventilação do sifão","disj":"PVC 50mm","cabo":"PVC série normal","dr":true,"v":"esgoto","novo":"vai à caixa de gordura com lava-louças e pia da varanda","pts":[{"f":"t","x":419,"y":780,"s":"esg","l":"pia da ilha"}],"rts":[{"f":"t","d":"M596,778 419,780 244,780"},{"f":"t","d":"M544,902 255,902 244,780"}]},
+ {"id":"H06","q":"ESG","nome":"Vasos do térreo, Ø100 pelo radier","disj":"PVC 100mm","cabo":"PVC série normal","dr":true,"v":"esgoto","novo":"","pts":[{"f":"t","x":313,"y":559,"s":"esg","l":"vaso"},{"f":"t","x":323,"y":867,"s":"esg","l":"vaso"}],"rts":[{"f":"t","d":"M313,559 230,573"},{"f":"t","d":"M275,589 230,573"},{"f":"t","d":"M323,867 230,916"},{"f":"t","d":"M304,807 275,837 230,916"}]},
+ {"id":"H07","q":"ESG","nome":"Quedas dos banheiros do superior e ventilação","disj":"PVC 100mm","cabo":"PVC série normal","dr":false,"v":"esgoto","novo":"","pts":[{"f":"s","x":206,"y":411,"s":"pru","l":"TQ1"},{"f":"s","x":597,"y":709,"s":"pru","l":"TQ2"},{"f":"t","x":206,"y":411,"s":"pru","l":"TQ1"},{"f":"t","x":597,"y":709,"s":"pru","l":"TQ2"}],"rts":[{"f":"t","d":"M597,709 635,722 635,918"},{"f":"t","d":"M648,810 635,824"},{"f":"t","d":"M206,411 230,387"}]},
+ {"id":"H08","q":"ESG","nome":"Ralos lineares dos três banheiros sem box","disj":"inox","cabo":"sob o piso de pedra","dr":false,"v":"esgoto","novo":"","pts":[{"f":"t","x":304,"y":807,"s":"ralo"},{"f":"s","x":235,"y":500,"s":"ralo"},{"f":"s","x":572,"y":693,"s":"ralo"}]},
+ {"id":"H09","q":"AF","nome":"Lavanderia, máquina e tanque","disj":"PEX 20mm","cabo":"PEX-A","dr":false,"v":"fria","novo":"","pts":[{"f":"t","x":648,"y":824,"s":"af","l":"máquina"},{"f":"t","x":642,"y":791,"s":"af","l":"tanque"}]},
+ {"id":"H10","q":"AF","nome":"Bancada NE, lava-louças e misturador","disj":"PEX 20mm","cabo":"PEX-A","dr":false,"v":"fria","novo":"","pts":[{"f":"t","x":596,"y":778,"s":"af","l":"lava-louças"},{"f":"t","x":596,"y":702,"s":"af","l":"misturador"}]},
+ {"id":"H11","q":"AF","nome":"Jardim de inverno, irrigação e dreno","disj":"PVC 25mm","cabo":"PVC soldável","dr":false,"v":"não potável","novo":"","pts":[{"f":"t","x":646,"y":391,"s":"af","l":"irrigação"},{"f":"t","x":632,"y":456,"s":"esg","l":"dreno"}]},
+ {"id":"H12","q":"PLU","nome":"Três calhas até a cisterna","disj":"PVC 100mm","cabo":"PVC pluvial","dr":false,"v":"pluvial","novo":"","pts":[{"f":"t","x":209,"y":550,"s":"pru","l":"AP3"},{"f":"t","x":261,"y":1009,"s":"pru","l":"AP1"},{"f":"t","x":613,"y":1009,"s":"pru","l":"AP2"}]},
+ {"id":"H13","q":"ESG","nome":"Caixa de gordura e caixas de inspeção","disj":"Ø100 1%","cabo":"PVC","dr":false,"v":"esgoto","novo":"","pts":[{"f":"t","x":244,"y":780,"s":"cx","l":"CG"},{"f":"t","x":230,"y":916,"s":"cx","l":"CI1"},{"f":"t","x":230,"y":695,"s":"cx","l":"CI2"},{"f":"t","x":230,"y":573,"s":"cx","l":"CI3"},{"f":"t","x":230,"y":134,"s":"cx","l":"CI final"},{"f":"t","x":635,"y":918,"s":"cx","l":"CI NE"}],"rts":[{"f":"t","d":"M635,918 230,916 230,695 230,573 230,134"},{"f":"t","d":"M244,780 230,695"}]},
+ {"id":"H14","q":"ESG","nome":"Lavabo do mezanino, esgoto pelo teto da garagem","disj":"PVC 100/40mm","cabo":"PVC série normal","dr":false,"v":"esgoto","novo":"ponto novo","pts":[{"f":"s","x":283,"y":419,"s":"esg","l":"vaso"},{"f":"s","x":325,"y":437,"s":"esg"}],"rts":[{"f":"s","d":"M325,437 297,426 283,419 214,411 206,411"}]},
+ {"id":"H15","q":"AF","nome":"Lavabo do mezanino, água fria","disj":"PEX 20mm","cabo":"PEX-A","dr":false,"v":"fria","novo":"ponto novo","pts":[{"f":"s","x":275,"y":407,"s":"af","l":"lavabo"},{"f":"s","x":336,"y":437,"s":"af"}]},
+ {"id":"H16","q":"PLU","nome":"Cisterna de chuva 5.000 L, filtro e bomba","disj":"PVC 32mm","cabo":"PVC roxo","dr":false,"v":"não potável","novo":"posição definida no fundo","pts":[{"f":"t","x":506,"y":1130,"s":"eqh","l":"cisterna (no fundo)"},{"f":"t","x":580,"y":1130,"s":"eqh","l":"bomba (no fundo)"}],"rts":[{"f":"t","d":"M580,1130 651,1130 651,391"}]},
+ {"id":"H17","q":"AF","nome":"Banheiros e lavabos, água fria","disj":"PEX 20mm","cabo":"PEX-A","dr":false,"v":"fria","novo":"","pts":[{"f":"s","x":214,"y":456,"s":"af"},{"f":"s","x":206,"y":403,"s":"af"},{"f":"s","x":234,"y":535,"s":"af","l":"ducha"},{"f":"s","x":593,"y":835,"s":"af"},{"f":"s","x":597,"y":725,"s":"af"},{"f":"s","x":566,"y":651,"s":"af","l":"ducha"},{"f":"t","x":282,"y":584,"s":"af"},{"f":"t","x":301,"y":549,"s":"af"},{"f":"t","x":283,"y":830,"s":"af"},{"f":"t","x":333,"y":876,"s":"af"},{"f":"t","x":291,"y":779,"s":"af","l":"ducha"}]},
+ {"id":"H18","q":"AQ","nome":"Banheiros, água quente","disj":"PEX 20mm","cabo":"PEX-A","dr":false,"v":"quente","novo":"","pts":[{"f":"s","x":214,"y":472,"s":"aq"},{"f":"s","x":248,"y":535,"s":"aq"},{"f":"s","x":593,"y":865,"s":"aq"},{"f":"s","x":582,"y":651,"s":"aq"},{"f":"t","x":283,"y":849,"s":"aq"},{"f":"t","x":306,"y":779,"s":"aq"}]}
 ];
-function baseT(){return `
-<line x1="200" y1="225" x2="200" y2="1005" class="wthin"/>
-<line x1="660" y1="225" x2="660" y2="1005" class="wall2"/>
-<line x1="200" y1="543" x2="200" y2="290" class="wall"/>
-<line x1="430" y1="543" x2="248" y2="543" class="wall"/>
-<line x1="214" y1="543" x2="200" y2="543" class="wall"/>
-<line x1="269" y1="888" x2="269" y2="854" class="wall"/>
-<line x1="269" y1="854" x2="269" y2="808" class="wthin"/>
-<line x1="269" y1="808" x2="269" y2="605" class="wall"/>
-<line x1="269" y1="605" x2="269" y2="559" class="wthin"/>
-<line x1="269" y1="559" x2="269" y2="543" class="wall"/>
-<line x1="605" y1="290" x2="605" y2="348" class="wall"/>
-<line x1="605" y1="348" x2="605" y2="508" class="wthin"/>
-<line x1="605" y1="508" x2="605" y2="658" class="wall"/>
-<line x1="605" y1="658" x2="605" y2="704" class="wthin"/>
-<line x1="605" y1="704" x2="605" y2="810" class="wall"/>
-<line x1="605" y1="847" x2="605" y2="888" class="wall"/>
-<line x1="605" y1="888" x2="517" y2="888" class="wall"/>
-<line x1="517" y1="888" x2="356" y2="888" class="wthin"/>
-<line x1="356" y1="888" x2="322" y2="888" class="wall"/>
-<line x1="285" y1="888" x2="269" y2="888" class="wall"/>
-<line x1="430" y1="290" x2="430" y2="336" class="wall"/>
-<line x1="430" y1="377" x2="430" y2="543" class="wall"/>
-<line x1="430" y1="290" x2="444" y2="290" class="wall"/>
-<line x1="444" y1="290" x2="591" y2="290" class="wthin"/>
-<line x1="591" y1="290" x2="605" y2="290" class="wall"/>
-<line x1="605" y1="327" x2="660" y2="327" class="wall"/>
-<line x1="605" y1="515" x2="660" y2="515" class="wall"/>
-<line x1="605" y1="704" x2="613" y2="704" class="wall"/>
-<line x1="650" y1="704" x2="657" y2="704" class="wall"/>
-<line x1="657" y1="888" x2="646" y2="888" class="wall"/>
-<line x1="646" y1="888" x2="619" y2="888" class="wthin"/>
-<line x1="619" y1="888" x2="605" y2="888" class="wall"/>
-<line x1="657" y1="704" x2="657" y2="888" class="wall"/>
-<line x1="338" y1="543" x2="338" y2="566" class="wall2"/>
-<line x1="338" y1="603" x2="338" y2="612" class="wall2"/>
-<line x1="269" y1="612" x2="338" y2="612" class="wall2"/>
-<line x1="338" y1="773" x2="338" y2="888" class="wall2"/>
-<line x1="269" y1="773" x2="338" y2="773" class="wall2"/>
-<line x1="436" y1="596" x2="477" y2="596" class="wthin" opacity=".6"/>
-<line x1="436" y1="583" x2="477" y2="583" class="wthin" opacity=".6"/>
-<line x1="436" y1="571" x2="477" y2="571" class="wthin" opacity=".6"/>
-<line x1="436" y1="558" x2="477" y2="558" class="wthin" opacity=".6"/>
-<line x1="436" y1="545" x2="477" y2="545" class="wthin" opacity=".6"/>
-<line x1="436" y1="532" x2="477" y2="532" class="wthin" opacity=".6"/>
-<line x1="436" y1="519" x2="477" y2="519" class="wthin" opacity=".6"/>
-<line x1="436" y1="506" x2="477" y2="506" class="wthin" opacity=".6"/>
-<line x1="436" y1="493" x2="477" y2="493" class="wthin" opacity=".6"/>
-<line x1="436" y1="480" x2="477" y2="480" class="wthin" opacity=".6"/>
-<line x1="436" y1="468" x2="477" y2="468" class="wthin" opacity=".6"/>
-<line x1="436" y1="455" x2="477" y2="455" class="wthin" opacity=".6"/>
-<line x1="436" y1="442" x2="477" y2="442" class="wthin" opacity=".6"/>
-<line x1="436" y1="429" x2="477" y2="429" class="wthin" opacity=".6"/>
-<line x1="436" y1="416" x2="477" y2="416" class="wthin" opacity=".6"/>
-<line x1="436" y1="403" x2="477" y2="403" class="wthin" opacity=".6"/>
-<line x1="436" y1="390" x2="477" y2="390" class="wthin" opacity=".6"/>
-<line x1="436" y1="377" x2="477" y2="377" class="wthin" opacity=".6"/>
-<rect x="436" y="336" width="41" height="260" class="wthin"/>
-<rect x="360" y="750" width="131" height="60" class="wall2"/>
-<rect x="574" y="658" width="31" height="145" class="wthin"/>
-<rect x="273" y="614" width="27" height="157" class="wthin"/>
-<rect x="269" y="888" width="336" height="115" class="wthin" stroke-dasharray="6 4"/>
-<rect x="610" y="948" width="46" height="46" class="wthin"/>
-<text x="287" y="400" class="room">GARAGEM</text>
-<text x="504" y="437" class="room">SALA</text>
-<text x="504" y="584" class="room">JANTAR</text>
-<text x="425" y="686" class="room">COZINHA</text>
-<text x="389" y="784" class="room">ILHA</text>
-<text x="291" y="732" class="room" transform="rotate(-90 291 732)">DESPENSA</text>
-<text x="292" y="856" class="room">BANHO</text>
-<text x="287" y="610" class="room">LAVABO</text>
-<text x="379" y="957" class="room">VARANDA</text>
-<text x="616" y="1014" class="room">CHURR.</text>
-<text x="639" y="456" class="room" transform="rotate(-90 639 456)">LUZ 1</text>
-<text x="639" y="630" class="room" transform="rotate(-90 639 630)">LUZ 2</text>
-<text x="651" y="842" class="room" transform="rotate(-90 651 842)">LAVAND.</text>
-<text x="377" y="359" class="room">ENTRADA</text>
-<rect x="608" y="712" width="26" height="16" class="quadro"/><text x="606" y="742" class="quadrolbl">QDC</text>
-<rect x="640" y="246" width="16" height="16" class="quadro"/><text x="600" y="258" class="quadrolbl" text-anchor="end">POSTINHO</text>
-<path d="M648,262 648,714 636,716" class="rt" style="opacity:.35"/>
-<g opacity=".55">
-  <line x1="499" y1="245" x2="660" y2="245" stroke="var(--bp-green,#7FD4A6)" stroke-width="3" stroke-dasharray="3 3"/>
-  <text x="565" y="238" class="room" text-anchor="middle">COBOGÓ h=3,00 (1,00 à frente do janelão)</text>
-</g>`}
-function baseS(){return `
-<line x1="200" y1="225" x2="200" y2="1005" class="wthin"/>
-<line x1="660" y1="225" x2="660" y2="1005" class="wall2"/>
-<line x1="200" y1="543" x2="200" y2="290" class="wall"/>
-<line x1="269" y1="543" x2="258" y2="543" class="wall"/>
-<line x1="258" y1="543" x2="212" y2="543" class="wthin"/>
-<line x1="212" y1="543" x2="200" y2="543" class="wall"/>
-<line x1="269" y1="888" x2="269" y2="653" class="wall"/>
-<line x1="269" y1="653" x2="269" y2="571" class="wthin"/>
-<line x1="269" y1="571" x2="269" y2="543" class="wall"/>
-<line x1="605" y1="290" x2="605" y2="348" class="wall"/>
-<line x1="605" y1="348" x2="605" y2="508" class="wthin"/>
-<line x1="605" y1="508" x2="605" y2="653" class="wall"/>
-<line x1="605" y1="653" x2="605" y2="699" class="wthin"/>
-<line x1="605" y1="699" x2="605" y2="888" class="wall"/>
-<line x1="200" y1="290" x2="223" y2="290" class="wall"/>
-<line x1="223" y1="290" x2="407" y2="290" class="wthin"/>
-<line x1="407" y1="290" x2="444" y2="290" class="wall"/>
-<line x1="444" y1="290" x2="591" y2="290" class="wthin"/>
-<line x1="591" y1="290" x2="605" y2="290" class="wall"/>
-<line x1="657" y1="704" x2="657" y2="888" class="wall"/>
-<line x1="657" y1="888" x2="652" y2="888" class="wall"/>
-<line x1="610" y1="888" x2="605" y2="888" class="wall"/>
-<line x1="200" y1="387" x2="269" y2="387" class="wall2"/>
-<line x1="269" y1="387" x2="269" y2="451" class="wall2"/>
-<line x1="269" y1="451" x2="269" y2="458" class="wall2"/>
-<line x1="269" y1="490" x2="269" y2="543" class="wall2"/>
-<line x1="269" y1="451" x2="384" y2="451" class="wall2"/>
-<line x1="384" y1="451" x2="384" y2="474" class="wall2"/>
-<line x1="384" y1="511" x2="384" y2="727" class="wall2"/>
-<line x1="269" y1="727" x2="389" y2="727" class="wall2"/>
-<line x1="425" y1="727" x2="540" y2="727" class="wall2"/>
-<line x1="476" y1="727" x2="476" y2="734" class="wall2"/>
-<line x1="476" y1="773" x2="476" y2="888" class="wall2"/>
-<line x1="540" y1="646" x2="540" y2="738" class="wall2"/>
-<line x1="540" y1="773" x2="540" y2="888" class="wall2"/>
-<line x1="434" y1="646" x2="605" y2="646" class="wall2"/>
-<line x1="605" y1="888" x2="601" y2="888" class="wall2"/>
-<line x1="601" y1="888" x2="542" y2="888" class="wthin"/>
-<line x1="542" y1="888" x2="540" y2="888" class="wall2"/>
-<line x1="269" y1="1003" x2="269" y2="888" class="wall"/>
-<line x1="605" y1="888" x2="605" y2="1003" class="wall"/>
-<line x1="605" y1="1003" x2="269" y2="1003" class="wall"/>
-<line x1="477" y1="336" x2="477" y2="377" class="wthin"/>
-<line x1="436" y1="336" x2="477" y2="336" class="wthin"/>
-<line x1="436" y1="294" x2="436" y2="335" class="wthin"/>
-<line x1="436" y1="378" x2="436" y2="643" class="wthin"/>
-<line x1="436" y1="596" x2="477" y2="596" class="wthin" opacity=".6"/>
-<line x1="436" y1="583" x2="477" y2="583" class="wthin" opacity=".6"/>
-<line x1="436" y1="571" x2="477" y2="571" class="wthin" opacity=".6"/>
-<line x1="436" y1="558" x2="477" y2="558" class="wthin" opacity=".6"/>
-<line x1="436" y1="545" x2="477" y2="545" class="wthin" opacity=".6"/>
-<line x1="436" y1="532" x2="477" y2="532" class="wthin" opacity=".6"/>
-<line x1="436" y1="519" x2="477" y2="519" class="wthin" opacity=".6"/>
-<line x1="436" y1="506" x2="477" y2="506" class="wthin" opacity=".6"/>
-<line x1="436" y1="493" x2="477" y2="493" class="wthin" opacity=".6"/>
-<line x1="436" y1="480" x2="477" y2="480" class="wthin" opacity=".6"/>
-<line x1="436" y1="468" x2="477" y2="468" class="wthin" opacity=".6"/>
-<line x1="436" y1="455" x2="477" y2="455" class="wthin" opacity=".6"/>
-<line x1="436" y1="442" x2="477" y2="442" class="wthin" opacity=".6"/>
-<line x1="436" y1="429" x2="477" y2="429" class="wthin" opacity=".6"/>
-<line x1="436" y1="416" x2="477" y2="416" class="wthin" opacity=".6"/>
-<line x1="436" y1="403" x2="477" y2="403" class="wthin" opacity=".6"/>
-<line x1="436" y1="390" x2="477" y2="390" class="wthin" opacity=".6"/>
-<line x1="436" y1="377" x2="477" y2="377" class="wthin" opacity=".6"/>
-<rect x="436" y="336" width="41" height="260" class="wthin"/>
-<rect x="269" y="888" width="336" height="115" class="wthin" stroke-dasharray="6 4"/>
-<text x="241" y="350" class="room">MEZANINO</text>
-<text x="508" y="446" class="room">VAZIO</text>
-<text x="290" y="630" class="room">QUARTO</text>
-<text x="207" y="400" class="room">BANHO</text>
-<text x="446" y="676" class="room">COPA</text>
-<text x="306" y="791" class="room">SUÍTE</text>
-<text x="534" y="851" class="room" transform="rotate(-90 534 851)">CLOSET</text>
-<text x="561" y="851" class="room" transform="rotate(-90 561 851)">BANHO</text>
-<text x="412" y="594" class="room" transform="rotate(-90 412 594)">CORREDOR</text>
-<text x="356" y="962" class="room">SACADA INTEGRADA</text>
-<text x="639" y="548" class="room" transform="rotate(-90 639 548)">FAIXA DE LUZ</text>
-<text x="651" y="837" class="room" transform="rotate(-90 651 837)">TÉCNICA</text>
-<rect x="608" y="712" width="26" height="16" class="quadro"/><text x="606" y="742" class="quadrolbl">QDCA</text>`}
+const BASE_T = `<g transform="translate(269 290) scale(2.3)" fill="none" stroke-linecap="round"><path d="M76.54 -6.98L76.54 -5.98M143.08 49.18L143.08 50.11M143.08 50.49L143.08 58.9M1.98 238.08L5.02 238.08M138.96 264.9L139.22 265.2M2.2 237.96L2.2 239.44M3.32 132.18L3.92 132.72M138.96 268.9L139.22 269.2M137.58 266L137.84 266.3M132.7 265.6L132.78 266M117.96 262.6L117.98 262.68M21.56 120.18L20.84 121.1M4.92 238.08L4.84 238.2M4.2 129.92L4.2 130.08M143.3 49.15L143.3 58.92M138.6 264.72L138.96 264.9M4.82 237.8L4.9 237.92M4.54 238.08L4.5 238.2M5.72 241.88L6.68 241.88M132.78 269.2L132.7 269.6M5.36 126.32L6.24 126.32M15.9 114.82L15.64 116.18M4.48 133.46L5.36 133.68M9.48 236.28L9.8 237.12M3.92 132.72L4.62 133.08M1.7 129.92L4.62 129.92M2.34 131.82L2.88 132.58M146.44 76.1L146.44 92.9M9.5 130L9.4 130.88M2.2 239.36L2.12 239.38M2.58 129.8L2.56 129.92M160 175.36L167.2 175.36M8.42 234.8L9.12 235.42M15.64 117.62L15.9 118.98M28.86 249.98L28.5 250.04M9.8 238.88L9.48 239.72M133.4 268.72L133.04 268.9M134.16 266.3L133.8 266.48M28.7 251L28.5 251.96M57.8 207.6L57.8 217.6M8.08 240.72L7.38 241.08M133.8 264.72L134.16 264.9M38.9 260.68L55.5 260.68M73 260.68L90.5 260.68M65.28 220.08L66.72 220.08M1.88 131.42L1.8 131.44M134.42 266L134.16 266.3M6.2 126.72L6.98 126.92M138.2 268.72L137.84 268.9M1.92 130.7L1.92 131.4M7.52 234.54L8.3 234.96M96.8 -6.98L96.8 -5.98M9.08 128.28L9.4 129.12M24.42 247.64L25.78 247.9M91.5 259.32L91.5 259.96M2.52 238.08L2.44 238.2M1.7 130.08L1.78 130.2M8.3 234.96L8.96 235.54M22.1 118.98L21.56 120.18M2.6 238.88L2.92 239.72M7.68 127.28L8.28 127.82M133.4 268.72L133.8 268.72M138.2 268.72L138.6 268.72M1.98 237.92L5.02 237.92M8.08 235.28L8.68 235.82M2.52 131.72L3.04 132.46M4.56 237.8L4.48 237.92M139.3 265.6L139.22 266M3.06 130.08L3.08 130.2M134.42 269.2L134.5 269.6M3 237.22L2.9 238M133.04 270.3L133.4 270.48M138.96 270.3L138.6 270.48M4.08 237.8L4.12 237.92M2.48 129.92L2.48 130.08M2.48 237.92L2.48 238.08M3.72 129.92L3.72 130.08M145.3 65.1L146.7 65.1M7.52 241.46L6.64 241.68M145.3 74.9L146.7 74.9M118 262.48L119.4 262.48M3.52 237.8L3.54 237.92M2.28 239.42L2.2 239.44M1.7 130.08L4.62 130.08M4.6 238.08L4.54 238.2M26.98 253.56L25.78 254.1M2.4 237.92L2.4 238.08M57.8 207.6L72.8 207.6M137.84 264.9L137.58 265.2M5.32 133.88L6.28 133.88M107 259.32L107 259.96M139.1 -0.7L139.1 0.7M4.14 130.08L4.1 130.2M3.54 238.08L3.52 238.2M8.3 241.04L7.52 241.46M8.56 127.54L9.08 128.28M134.42 270L134.16 270.3M132.78 265.2L132.7 265.6M19.5 249.16L18.9 250.04M3.04 127.54L2.52 128.28M25.78 247.9L26.98 248.44M7.38 241.08L6.6 241.28M117.98 262.68L119.42 262.68M133.4 264.72L133.8 264.72M138.2 264.72L138.6 264.72M4.6 237.92L4.6 238.08M137.84 270.3L138.2 270.48M1.74 131.34L1.88 131.38M4.04 238.08L4.02 238.2M26.98 248.44L27.9 249.16M3.14 130.08L3.12 130.2M12.4 210.9L12.4 211.8M22.36 117.62L22.1 118.98M2.5 237.8L2.46 237.92M20.42 248.44L19.5 249.16M145.3 25.9L145.3 39.7M145.3 44.3L145.3 65.1M145.3 75.86L145.3 94.1M38.9 259.3L38.9 260.7M146.7 25.9L146.7 39.7M146.7 44.3L146.7 65.1M146.7 74.9L146.7 94.1M22.98 254.36L24.42 254.36M133.4 266.48L133.8 266.48M138.2 266.48L138.6 266.48M54.71 260.7L74.48 260.7M89.31 260.7L107.1 260.7M9 130.78L8.72 131.54M134.5 269.6L134.42 270M144.26 98.6L144.26 117.4M4.14 129.8L4.2 129.92M2.02 129.06L1.9 130M9.4 237.22L9.5 238M8.96 240.46L8.3 241.04M139.22 270L138.96 270.3M160 175.04L167.2 175.04M4.16 129.8L4.08 129.92M2.92 237.8L2.88 237.92M9.48 239.72L8.96 240.46M117.96 262.6L119.44 262.6M3.12 129.8L3.14 129.92M8.68 235.82L9.12 236.46M17.98 111.74L18.04 112.1M27.9 249.16L28.5 250.04M9.9 238L9.8 238.88M107.1 259.32L107.1 260.7M7.38 234.92L8.08 235.28M76.9 -7.32L76.9 -6.32M76.9 -0.7L76.9 0.7M139.22 266L138.96 266.3M4.62 126.92L3.92 127.28M4.1 241.04L4.88 241.46M7.68 132.72L6.98 133.08M1.78 129.8L1.7 129.92M56.5 259.32L56.5 259.96M133.04 266.3L133.4 266.48M22.36 116.18L22.36 117.62M143.52 49.18L143.52 50.11M143.52 50.49L143.52 58.9M2.06 129.92L2.06 130.08M2.06 237.92L2.06 239.38M134.42 265.2L134.5 265.6M11.78 210.9L11.78 211.8M4.48 126.54L3.7 126.96M118.04 262.6L118.02 262.68M15.9 118.98L16.44 120.18M8.72 127.42L9.26 128.18M132.7 269.6L132.78 270M19 111.9L19.96 112.1M166.4 288.2L166.4 303.8M132.78 270L133.04 270.3M4.42 126.36L3.58 126.8M134.16 264.9L134.42 265.2M133.4 270.48L133.8 270.48M138.2 270.48L138.6 270.48M28.5 250.04L28.7 251M4.88 234.54L4.1 234.96M19.96 121.7L19 121.9M4.12 129.92L4.12 130.08M4.12 237.92L4.12 238.08M9.12 236.46L9.4 237.22M145.3 25.9L146.7 25.9M9.08 131.72L8.56 132.46M138.6 268.72L138.96 268.9M8.72 131.54L8.28 132.18M3.28 239.54L3.72 240.18M133.04 264.9L132.78 265.2M5.8 234.72L6.6 234.72M4.92 237.92L4.92 238.08M6.6 234.72L7.38 234.92M134.5 265.6L134.42 266M2.88 128.46L2.6 129.22M2.9 238L3 238.78M145.56 76.1L145.56 92.9M2.06 130.08L2.1 130.2M20.02 111.74L19.96 112.1M66.66 220L66.68 220.08M137.84 268.9L137.58 269.2M4.04 237.92L4.04 238.08M2.4 238.08L2.46 238.2M134.16 268.9L134.42 269.2M3.28 236.46L3 237.22M65.28 219.92L66.72 219.92M2.74 239.82L3.28 240.58M3.32 127.82L2.88 128.46M18.04 112.1L17.16 112.7M2.88 127.42L2.34 128.18M76.9 0.7L139.1 0.7M3.64 130.08L3.62 130.2M19.5 252.84L20.42 253.56M138.2 264.72L137.84 264.9M72.8 207.6L72.8 217.6M57.8 217.6L72.8 217.6M7.12 126.54L7.9 126.96M133.8 268.72L134.16 268.9M18.7 251L18.9 251.96M6.98 133.08L6.2 133.28M139.22 265.2L139.3 265.6M132.78 266L133.04 266.3M3.46 238.08L3.48 238.2M65.28 219.92L65.26 220M20.84 121.1L19.96 121.7M9 129.22L9.1 130M9.12 239.54L8.68 240.18M2.92 236.28L2.6 237.12M2.2 239.36L2.28 239.38M137.58 265.2L137.5 265.6M2.52 129.8L2.48 129.92M137.84 266.3L138.2 266.48M9.5 238L9.4 238.78M18.9 250.04L18.7 251M133.4 264.72L133.04 264.9M4.62 133.08L5.4 133.28M4.42 133.64L5.32 133.88M3.44 235.54L2.92 236.28M138.96 266.3L138.6 266.48M18.9 251.96L19.5 252.84M28.5 251.96L27.9 252.84M4.88 241.46L5.76 241.68M2.5 238L2.6 238.88M4.42 129.8L4.5 129.92M3.98 241.2L4.82 241.64M6.24 126.32L7.12 126.54M21.62 247.9L20.42 248.44M137.5 269.6L137.58 270M8.68 240.18L8.08 240.72M137.5 265.6L137.58 266M145.3 94.1L146.7 94.1M2.92 239.72L3.44 240.46M22.98 247.64L21.62 247.9M134.16 270.3L133.8 270.48M3.48 237.8L3.46 237.92M22.1 114.82L22.36 116.18M7.18 133.64L6.28 133.88M39 260.04L54.5 260.04M74 260.04L89.5 260.04M137.58 270L137.84 270.3M27.9 252.84L26.98 253.56M96.44 -7.32L96.44 -6.32M139.3 269.6L139.22 270M9.98 237.06L10.1 238M20.42 253.56L21.62 254.1M4.5 237.8L4.54 237.92M74 260.04L74 260.68M25.78 254.1L24.42 254.36M3.44 240.46L4.1 241.04M8.96 235.54L9.48 236.28M65.26 220L66.74 220M3.72 240.18L4.32 240.72M139.22 269.2L139.3 269.6M2.88 238.08L2.92 238.2M7.58 241.64L6.68 241.88M3.08 129.8L3.06 129.92M18.04 121.7L19 121.9M4.52 129.92L4.52 130.08M4.52 237.92L4.52 238.08M145.3 39.7L146.7 39.7M54.5 260.04L54.5 260.68M117.98 262.52L117.96 262.6M76.9 -0.7L139.1 -0.7M8.28 132.18L7.68 132.72M160 175.2L167.2 175.2M5.32 126.12L6.28 126.12M148.8 288.2L148.8 303.8M9.1 130L9 130.78M5.76 234.32L4.88 234.54M12 210.9L12 211.8M5.4 133.28L6.2 133.28M3.68 129.8L3.72 129.92M9.4 238.78L9.12 239.54M2.44 237.8L2.52 237.92M1.68 129.92L1.68 130.08M21.56 113.62L22.1 114.82M56.5 259.96L72 259.96M91.5 259.96L107 259.96M2.6 130.78L2.88 131.54M16.44 113.62L15.9 114.82M2.1 129.8L2.06 129.92M8.72 128.46L9 129.22M16.44 120.18L17.16 121.1M5.36 126.32L4.48 126.54M3.72 235.82L3.28 236.46M2.06 129.8L2 129.92M3.92 127.28L3.32 127.82M5.4 126.72L6.2 126.72M145.3 44.3L146.7 44.3M11.6 210.9L11.6 211.8M2.6 129.22L2.5 130M2.02 130.94L2.34 131.82M4.54 237.8L4.6 237.92M5.76 241.68L6.64 241.68M2.46 237.8L2.4 237.92M4.82 234.36L3.98 234.8M148.8 288.2L166.4 288.2M4.5 130.08L4.42 130.2M145.56 76.1L146.44 76.1M4.08 130.08L4.16 130.2M4.32 240.72L5.02 241.08M5.72 234.12L6.68 234.12M2.96 238.08L2.98 238.2M5.76 234.32L6.64 234.32M2.2 130.88L2.52 131.72M4.12 238.08L4.08 238.2M65.3 220.12L66.7 220.12M2.32 238.7L2.32 239.4M2.46 238.08L2.5 238.2M7.9 126.96L8.56 127.54M1.54 141L1.54 209M28.5 251.96L28.86 252.02M5.8 234.72L5.02 234.92M6.98 126.92L7.68 127.28M4.1 129.8L4.14 129.92M2.98 237.8L2.96 237.92M4.1 234.96L3.44 235.54M3.46 237.92L3.46 238.08M3.04 132.46L3.7 133.04M3.06 129.92L3.06 130.08M118.02 262.52L118.04 262.6M17.16 112.7L16.44 113.62M2.6 237.12L2.5 238M19.96 112.1L20.84 112.7M5.02 234.92L4.32 235.28M2.1 130L2.2 130.88M148.8 303.8L166.4 303.8M89.5 260.04L89.5 260.68M133.04 268.9L132.78 269.2M1.8 131.36L1.72 131.38M145.56 92.9L146.44 92.9M4.02 237.8L4.04 237.92M6.64 234.32L7.52 234.54M3.7 126.96L3.04 127.54M3 238.78L3.28 239.54M8.42 241.2L7.58 241.64M65.34 220L65.32 220.08M4.32 235.28L3.72 235.82M66.72 219.92L66.74 220M8.02 126.8L8.72 127.42M3.7 133.04L4.48 133.46M1.9 130L2.02 130.94M65.32 219.92L65.34 220M5.32 126.12L4.42 126.36M2.56 130.08L2.58 130.2M9.4 130.88L9.08 131.72M5.8 241.28L6.6 241.28M3.72 130.08L3.68 130.2M2.88 131.54L3.32 132.18M2.16 237.8L2.08 237.92M15.64 116.18L15.64 117.62M9.12 240.58L8.42 241.2M9.4 129.12L9.5 130M12.22 210.9L12.22 211.8M2.5 130L2.6 130.78M9.12 235.42L9.66 236.18M2.12 130.08L2.04 130.2M2.08 238.08L2.17 238.21M21.62 254.1L22.98 254.36M137.58 269.2L137.5 269.6M2 129.92L2 130.08M65.3 219.88L66.7 219.88M39 260.04L39 260.68M2.34 128.18L2.02 129.06M2.2 129.12L2.1 130M5.36 133.68L6.24 133.68M3.58 133.2L4.42 133.64M65.26 220L65.28 220.08M4.48 238.08L4.56 238.2M66.74 220L66.72 220.08M2.3 238L2.42 238.94M8.56 132.46L7.9 133.04M9.8 237.12L9.9 238M3.14 129.92L3.14 130.08M8.28 127.82L8.72 128.46M2.04 129.8L2.12 129.92M7.12 133.46L6.24 133.68M66.68 219.92L66.66 220M2.48 130.08L2.52 130.2M5.02 241.08L5.8 241.28M2.12 239.42L2.2 239.44M2.56 129.92L2.56 130.08M2.18 237.8L2.1 237.92M2.88 237.92L2.88 238.08M3.62 129.8L3.64 129.92M22.98 247.64L24.42 247.64M2.52 128.28L2.2 129.12M4.2 130.08L4.14 130.2M5.4 126.72L4.62 126.92M17.16 121.1L18.04 121.7M20.84 112.7L21.56 113.62M72 259.32L72 259.96M7.9 133.04L7.12 133.46M3.54 237.92L3.54 238.08M2 130.08L2.06 130.2M2.96 237.92L2.96 238.08M19 111.9L18.04 112.1" stroke="var(--K)" stroke-width="0.22"/>
+<path d="M167.56 175.08L167.56 175.32M28.86 253.4L29 253.4M147.5 181.5L149.6 181.5M165.6 181.5L167.6 181.5M144.5 74L146.75 74M1.5 229.6L1.74 229.6M2.06 238.2L4.94 238.2M167.6 181.5L167.6 258.5M4.53 130.17L4.3 130.24M11.48 210.9L12.52 210.9M2.06 237.8L4.94 237.8M144.5 1.44L144.5 75M144.5 75.3L144.5 75.7M144.5 76L144.5 226M144.5 242.97L144.5 258.57M2.06 238.22L2.29 238.28M147.5 -1.5L147.5 14.5M147.5 17.15L147.5 24.5M147.5 41.53L147.5 42.47M147.5 66.5L147.5 73.5M147.5 95.5L147.5 96.5M147.5 99L147.5 178.5M147.5 181.5L147.5 226M147.5 241.5L147.5 258.57M147.5 261L147.5 285.26M147.5 307L147.5 312M19.18 249.06L18.54 249.98M140 -0.7L140 1.5M65.06 215.28L65.14 215.42M144.5 75.7L145.6 75.7M13.88 149.24L14.12 149.24M119.66 262.6L119.62 262.74M143.5 19.1L143.5 48.9M119.54 266L119.62 266.12M2.18 238.2L2.3 238.24M1.78 130.2L4.54 130.2M144.1 117L144.26 117M38 259.32L108 259.32M143.72 49.26L143.72 58.82M119.56 265.98L119.64 266.12M28.86 135.3L28.86 136M28.86 248.6L28.86 253.4M2.3 237.76L2.18 237.8M148.2 24.4L148.2 41.2M148.2 42.8L148.2 66.6M148.2 73.4L148.2 95.6M5.04 238.08L4.96 238.22M1.78 129.76L4.54 129.76M4.64 129.92L4.64 130.08M2.42 238.19L2.2 238.26M13.88 207.52L14.12 207.52M29 248.6L29 253.4M4.54 238.2L4.42 238.24M143.66 58.82L143.52 58.9M146.5 24.4L146.5 25.39M146.5 40.21L146.5 41.2M146.5 42.8L146.5 43.79M146.5 65.61L146.5 66.6M146.5 73.4L146.5 74.37M146.5 94.63L146.5 95.6M97.16 -7.32L97.16 -5.66M110.4 261.5L144.4 261.5M147.5 261.5L170 261.5M-24 111.74L-23.3 111.74M-9.7 111.74L-9 111.74M16.6 111.74L21.4 111.74M44 111.74L44.7 111.74M1.78 130.2L1.9 130.24M4.02 129.76L4.1 129.8M1.5 229L11 229M13.54 141L13.54 209M119.54 266.4L119.4 266.44M143.66 58.58L143.72 58.7M127.5 53.4L142.5 53.4M31 258.5L38 258.5M108 258.5L144.5 258.5M147.5 258.5L167.43 258.5M127.5 59L143.5 59M2.52 130.2L2.6 130.24M71.5 1.43L71.5 20M71.5 38L71.5 67.4M71.5 67.79L71.5 111.5M1.9 129.76L1.76 129.8M13.54 199.16L13.68 199.16M2.6 129.76L2.68 129.8M3.51 130.22L3.59 130.26M168.4 285.4L168.4 306.6M16.6 111.6L21.4 111.6M18.54 252.02L19.18 252.94M2.2 237.74L2.08 237.78M1.5 111.5L1.5 120M1.5 120.4L1.5 138.91M1.5 229L1.5 247M127.5 19.1L127.5 59M22.94 247.44L24.46 247.44M119.16 266.28L119.24 266.42M15.72 114.66L15.44 116.14M119.62 266.28L119.54 266.4M2.58 237.76L2.66 237.8M20.18 248.28L19.18 249.06M98.8 200L98.8 226M50.8 226L98.8 226M2.66 238.2L2.58 238.24M65.46 214.98L65.54 215.12M159.64 175.08L159.64 175.32M132.4 160L132.4 223M13.88 190.78L14.32 190.78M18.32 251L18.54 252.02M4.5 238.2L4.42 238.24M1.8 129.73L2.02 129.8M119.56 266.42L119.4 266.46M4.8 237.74L4.96 237.78M76.18 -7.32L97.16 -7.32M11.44 210.9L11.44 211.8M-31.5 111.5L-24 111.5M-9 111.5L-1.15 111.5M1.34 111.5L29.5 111.5M30.5 111.5L44.13 111.5M60.5 111.5L71.99 111.5M1.74 121L1.74 137.8M1.74 229.6L1.74 246.4M156.8 209.6L167.6 209.6M-1.5 111.5L-1.5 312M68.5 -1.5L68.5 20M68.5 38L68.5 108.5M144.1 99L144.1 117M4.18 130.2L4.3 130.24M2.3 237.76L2.42 237.8M29.1 111.5L29.1 120M29.1 136L29.1 138.94M132.4 160L144.5 160M22.28 114.66L22.56 116.14M50.8 200L98.8 200M30.9 111.5L30.9 119.06M30.9 136L30.9 140.9M30.9 209.1L30.9 258.5M1.5 137.8L1.74 137.8M144.1 99L144.26 99M147.5 14.5L170 14.5M44.7 108.26L44.7 111.74M28.22 252.94L27.22 253.72M4.64 238.22L4.8 238.26M4.42 237.76L4.34 237.8M27.22 253.72L25.94 254.28M4.56 129.78L4.64 129.92M18.54 249.98L18.32 251M144.26 98.6L144.5 98.6M13.88 149.48L14.12 149.48M65.14 215.42L65.3 215.46M119.4 265.96L119.54 266M5.02 238.08L4.94 238.2M1.98 238.14L2.06 238.22M13.68 179.98L13.68 199.16M147.2 285.4L168.4 285.4M146.5 73.4L148.2 73.4M2.02 130.2L1.8 130.27M14.08 188.38L14.32 188.38M3.01 237.74L3.09 237.78M3.92 238.2L4 238.24M16.28 120.42L17.06 121.42M1.81 129.73L2.04 129.8M142.94 49.26L142.94 58.82M65.54 215.12L65.54 215.28M4 237.76L3.92 237.8M13.88 149.24L13.88 149.48M13.88 151.96L13.88 152.2M13.88 168.66L13.88 168.9M13.88 171.38L13.88 171.62M13.88 188.1L13.88 188.34M13.88 190.82L13.88 191.06M13.88 207.52L13.88 207.76M11.48 211.8L12.52 211.8M4.02 129.76L4.14 129.8M24.46 247.44L25.94 247.72M127.5 25.4L143.5 25.4M19.18 252.94L20.18 253.72M146.87 241.3L147.74 241.3M146.5 42.8L148.2 42.8M119.64 266.28L119.56 266.42M17.06 121.42L17.98 122.06M2.58 237.76L2.7 237.8M1.5 140.9L30.9 140.9M14.12 149.24L14.12 149.48M14.12 151.96L14.12 152.2M14.12 168.66L14.12 168.9M14.12 171.38L14.12 171.62M14.12 181.06L14.12 188.38M14.12 190.78L14.12 198.08M14.12 207.52L14.12 207.76M2.7 238.2L2.58 238.24M147.5 99.5L170 99.5M2.1 130.2L2.18 130.24M146.5 95.6L148.2 95.6M119.54 262.4L119.62 262.52M119.26 266L119.18 266.12M2.58 237.76L2.46 237.8M2.04 130.2L1.81 130.27M6.28 126.12L7.18 126.36M167.2 175.04L167.2 175.36M9.58 129.06L9.7 130M119.4 262.36L119.54 262.4M119.64 262.52L119.64 262.68M119.64 266.12L119.64 266.28M127.5 36.6L143.5 36.6M2.43 238.17L2.2 238.24M4.96 237.78L5.04 237.92M147.2 306.6L168.4 306.6M3.98 234.8L3.28 235.42M144.5 66L146.75 66M160 175.04L160 175.36M127.5 47.8L143.5 47.8M119.18 262.48L119.14 262.6M147.5 96.5L170 96.5M12.52 210.9L12.52 211.8M4.56 238.2L4.7 238.24M65.14 214.98L65.06 215.12M160 174.96L167.2 174.96M142.94 58.82L143.08 58.9M147.5 17.5L170 17.5M146.5 66.6L148.2 66.6M140.6 -2.2L140.6 -0.5M4.02 129.76L3.9 129.8M4.26 130.2L4.4 130.24M147.74 226L147.74 226.7M147.74 241.3L147.74 242M1.5 246.4L1.74 246.4M-1.5 312L147.5 312M145.6 75.3L145.6 75.7M142.94 52.06L142.88 52.16M119.26 266.4L119.4 266.44M4.94 238.2L4.71 238.27M-24 108.26L-23.3 108.26M-9.7 108.26L-9 108.26M44 108.26L44.7 108.26M59.3 108.26L60 108.26M147.5 178.5L149.6 178.5M165.6 178.5L170 178.5M21.72 120.42L20.94 121.42M71.74 20L71.74 20.7M71.74 37.3L71.74 38M147.5 114.4L156.4 114.4M4.3 129.76L4.18 129.8M1.5 120.4L10 120.4M3.6 129.76L3.52 129.8M2.69 130.22L2.61 130.26M4.7 237.76L4.56 237.8M154.5 195L154.5 203M166.98 175.5L167.2 175.58M71.5 1.5L144.5 1.5M13.88 168.9L14.12 168.9M76.18 -7.32L76.18 -5.66M110.4 274L144.4 274M2.21 237.73L2.44 237.8M-31.5 -1.5L-28.5 -1.5M68.01 -1.5L75.1 -1.5M140.54 -1.5L147.5 -1.5M21.72 113.38L22.28 114.66M38 258.5L38 259.5M143.08 58.9L143.3 58.92M65.06 215.12L65.06 215.28M4.4 129.74L4.24 129.78M9.26 128.18L9.58 129.06M11 229L11 247M14.08 198.08L14.32 198.08M2.06 130.2L2.18 130.24M9.26 131.82L8.72 132.58M4.7 237.76L4.82 237.8M50.8 200L50.8 226M13.88 207.76L14.12 207.76M28.86 248.6L29 248.6M21.46 254.28L22.94 254.56M119.18 262.52L119.18 262.68M119.18 266.12L119.18 266.28M65.46 215.42L65.3 215.46M79.5 40.6L79.5 67.4M110.4 261.5L110.4 274M4.3 129.76L4.16 129.8M3.58 126.8L2.88 127.42M2.42 237.06L2.3 238M160.22 175.5L160 175.58M147.2 285.4L147.2 306.6M4.08 238.2L4 238.24M127.5 31L143.5 31M10 120.4L10 138.4M119.4 262.36L119.26 262.4M9.98 238.94L9.66 239.82M14.32 181.06L14.32 188.38M14.32 190.78L14.32 198.08M8.72 132.58L8.02 133.2M119.24 266.42L119.4 266.46M144.4 261.5L144.4 274M159.64 175.32L159.78 175.5M4.1 130.2L4.02 130.24M15.72 119.14L16.28 120.42M2.74 236.18L2.42 237.06M13.88 171.62L14.12 171.62M108 258.5L108 259.5M4.42 130.2L4.3 130.24M2.18 129.76L2.1 129.8M7.18 126.36L8.02 126.8M119.18 266.28L119.26 266.4M142.88 50.3L142.88 58.7M3.94 130.2L4.02 130.24M144.5 25L146.75 25M13.88 168.66L14.12 168.66M119.28 262.38L119.18 262.48M1.54 209L13.54 209M146.5 41.2L148.2 41.2M4.3 129.76L4.44 129.8M5.72 234.12L4.82 234.36M12.56 210.9L12.56 211.8M132.4 223L144.5 223M10.1 238L9.98 238.94M65.3 214.94L65.14 214.98M160 174.82L159.78 174.9M4.8 237.74L4.64 237.78M1.6 141L1.6 209M22.94 247.44L21.46 247.72M75.4 -2.2L75.4 -0.5M20.18 253.72L21.46 254.28M144.26 226.7L147.74 226.7M13.88 151.96L14.12 151.96M71.5 40.6L79.5 40.6M144.5 40.6L146.75 40.6M144.5 75.3L145.6 75.3M59.3 108.26L59.3 109.13M144.26 226L144.26 226.7M2.6 129.76L2.52 129.8M22.56 116.14L22.56 117.66M119.4 262.34L119.52 262.38M2.18 129.76L2.26 129.8M2.2 237.74L2.32 237.78M16.6 111.6L16.6 111.74M2.42 238.94L2.74 239.82M1.5 138.4L10 138.4M71.5 67.4L79.5 67.4M3.28 235.42L2.74 236.18M27.22 248.28L28.22 249.06M142.94 58.58L142.88 58.7M119.18 262.68L119.26 262.8M119.24 265.98L119.16 266.12M143.72 58.7L143.66 58.82M13.88 188.34L14.12 188.34M156.8 209.6L156.8 226.4M144.26 117.4L144.5 117.4M149.6 178.5L149.6 181.5M2.5 238.2L2.58 238.24M1.5 121L1.74 121M2.92 238.2L3 238.24M4.14 130.2L4.02 130.24M76.9 -6.66L76.9 -5.66M4.58 238.2L4.7 238.24M22.94 254.56L24.46 254.56M4 237.76L4.08 237.8M1.9 129.76L1.78 129.8M143.72 52.16L143.66 52.28M156.8 226.4L167.6 226.4M143.66 52.06L143.72 52.16M1.94 238L1.98 238.14M119.4 265.94L119.56 265.98M119.26 262.4L119.18 262.52M4.82 238.2L4.7 238.24M4.7 237.76L4.84 237.8M170 14.5L170 17.5M170 96.5L170 99.5M170 178.5L170 261.5M159.78 174.9L159.64 175.08M167.2 174.82L167.42 174.9M1.5 209.1L30.9 209.1M4.62 130.08L4.54 130.2M1.98 238.08L2.06 238.2M3.68 130.2L3.6 130.24M25.94 247.72L27.22 248.28M119.4 265.94L119.24 265.98M1.5 139.1L29.1 139.1M2.88 132.58L3.58 133.2M4.7 237.76L4.58 237.8M147.5 203L154.5 203M160 174.82L160.22 174.9M167.2 174.82L166.98 174.9M143.52 58.9L143.3 58.92M76 -0.7L76 1.5M9.58 130.94L9.26 131.82M13.54 189.7L13.68 189.7M127.5 19.1L143.5 19.1M2.2 237.76L2.06 237.8M22.56 117.66L22.28 119.14M-28.5 -1.5L-28.5 108.5M-31.5 -1.5L-31.5 111.5M119.62 262.74L119.52 262.82M4.54 129.8L4.62 129.92M119.4 265.96L119.26 266M2.26 130.2L2.18 130.24M28.86 252.02L28.22 252.94M9.66 239.82L9.12 240.58M119.54 262.8L119.4 262.84M167.42 175.5L167.2 175.58M8.02 133.2L7.18 133.64M4.42 237.76L4.5 237.8M5.04 237.92L5.04 238.08M3.08 238.2L3 238.24M4.4 129.76L4.54 129.8M75.4 -2.2L140.6 -2.2M4.94 237.8L5.02 237.92M75.4 -0.5L76.39 -0.5M139.61 -0.5L140.6 -0.5M4.42 237.76L4.3 237.8M-28.5 108.5L-24 108.5M-9 108.5L44 108.5M60 108.5L68.62 108.5M1.58 129.88L1.54 130M20.94 121.42L20.02 122.06M28.86 135.3L31.14 135.3M119.26 262.8L119.4 262.84M1.54 130L1.58 130.12M142.88 58.7L142.94 58.82M28.22 249.06L28.86 249.98M13.54 179.98L13.68 179.98M31.14 135.3L31.14 136M14.08 181.06L14.32 181.06M16.28 113.38L15.72 114.66M2.3 130.2L2.18 130.24M167.56 175.32L167.42 175.5M9.7 130L9.58 130.94M119.52 262.82L119.4 262.86M1.76 130.2L1.9 130.24M2.18 129.76L2.06 129.8M9.66 236.18L9.98 237.06M1.5 247L11 247M144.5 43.4L146.75 43.4M25.94 254.28L24.46 254.56M3 237.76L2.92 237.8M13.88 152.2L14.12 152.2M147.5 101.6L156.4 101.6M2.08 237.78L1.98 237.88M1.54 141L13.54 141M119.28 262.82L119.4 262.86M17.06 112.38L16.28 113.38M21.4 111.6L21.4 111.74M2.3 237.76L2.16 237.8M127.5 42.2L143.5 42.2M7.58 234.36L8.42 234.8M68.26 20L68.26 20.7M68.26 37.3L68.26 38M13.54 189.46L13.68 189.46M65.3 214.94L65.46 214.98M15.44 117.66L15.72 119.14M159.78 175.5L160 175.58M119.62 262.48L119.66 262.6M21.46 247.72L20.18 248.28M3.9 130.2L4.02 130.24M2.58 237.76L2.5 237.8M4.02 129.76L3.94 129.8M167.42 174.9L167.56 175.08M13.88 188.1L14.12 188.1M13.88 171.38L14.12 171.38M119.18 262.74L119.28 262.82M17.98 111.74L17.06 112.38M144.5 95L146.75 95M4.3 129.76L4.42 129.8M147.5 195L154.5 195M4.64 130.08L4.56 130.22M65.54 215.28L65.46 215.42M160 175.44L167.2 175.44M15.44 116.14L15.44 117.66M119.52 262.38L119.62 262.48M165.6 178.5L165.6 181.5M142.88 52.16L142.94 52.28M20.94 112.38L21.72 113.38M4.42 237.76L4.54 237.8M1.98 237.88L1.94 238M2.18 129.76L2.3 129.8M2.06 237.8L1.98 237.92M4.34 238.2L4.42 238.24M96.44 -6.66L96.44 -5.66M13.88 191.06L14.12 191.06M4.82 241.64L5.72 241.88M119.4 262.34L119.28 262.38M119.62 262.68L119.54 262.8M20.02 122.06L19 122.28M6.68 234.12L7.58 234.36M3.28 240.58L3.98 241.2M1.98 237.92L1.98 238.08M20.02 111.74L20.94 112.38M2.46 238.2L2.58 238.24M4.3 238.2L4.42 238.24M4.16 130.2L4.3 130.24M119.14 262.6L119.18 262.74M17.98 122.06L19 122.28M146.5 24.4L148.2 24.4M22.28 119.14L21.72 120.42M3.6 129.76L3.68 129.8M156.4 101.6L156.4 114.4" stroke="var(--K)" stroke-width="0.3"/>
+<path d="M-33.2 -80L-33.2 372M172 -80L172 372" stroke="var(--M)" stroke-width="0.4"/>
+<path d="M-31.5 111.5L-31.5 -1.5L-28.5 -1.5L-28.5 111.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M71.5 111.5L60 111.5L60 108.5L71.5 108.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M44 111.5L-9 111.5L-9 108.5L44 108.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M-24 111.5L-28.5 111.5L-28.5 108.5L-24 108.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M-1.5 261.5L-1.5 111.5L1.5 111.5L1.5 261.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M-0.68 137L-0.68 117" stroke="var(--P)" stroke-width="0.3" stroke-dasharray="1.4 .9"/>
+<path d="M0.68 137L0.68 117" stroke="var(--P)" stroke-width="0.3" stroke-dasharray="1.4 .9"/>
+<path d="M-0.68 245L-0.68 225" stroke="var(--P)" stroke-width="0.3" stroke-dasharray="1.4 .9"/>
+<path d="M0.68 245L0.68 225" stroke="var(--P)" stroke-width="0.3" stroke-dasharray="1.4 .9"/>
+<path d="M147.5 -1.5L147.5 25L144.5 25L144.5 -1.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M147.5 40.6L147.5 43.4L144.5 43.4L144.5 40.6Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M147.5 66L147.5 74L144.5 74L144.5 66Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M147.5 95L147.5 226L144.5 226L144.5 95Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M147.5 242L147.5 261.5L144.5 261.5L144.5 242Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M146.68 160L146.68 180" stroke="var(--P)" stroke-width="0.3" stroke-dasharray="1.4 .9"/>
+<path d="M145.32 160L145.32 180" stroke="var(--P)" stroke-width="0.3" stroke-dasharray="1.4 .9"/>
+<path d="M144.5 261.5L108 261.5L108 258.5L144.5 258.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M38 261.5L23 261.5L23 258.5L38 258.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M7 261.5L1.5 261.5L1.5 258.5L7 258.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M71.5 -1.5L71.5 20L68.5 20L68.5 -1.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M71.5 38L71.5 108.5L68.5 108.5L68.5 38Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M71.5 -1.5L76 -1.5L76 1.5L71.5 1.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M140 -1.5L144.5 -1.5L144.5 1.5L140 1.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M147.5 14.5L170 14.5L170 17.5L147.5 17.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M147.5 96.5L170 96.5L170 99.5L147.5 99.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M147.5 178.5L149.6 178.5L149.6 181.5L147.5 181.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M165.6 178.5L167.6 178.5L167.6 181.5L165.6 181.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M170 261.5L147.5 261.5L147.5 258.5L170 258.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M164 260.68L152 260.68" stroke="var(--P)" stroke-width="0.3" stroke-dasharray="1.4 .9"/>
+<path d="M164 259.32L152 259.32" stroke="var(--P)" stroke-width="0.3" stroke-dasharray="1.4 .9"/>
+<path d="M170 178.5L170 258.5L167.6 258.5L167.6 178.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M30.9 111.5L30.9 120L29.1 120L29.1 111.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M30.9 136L30.9 140.9L29.1 140.9L29.1 136Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M1.5 139.1L29.1 139.1L29.1 140.9L1.5 140.9Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M30.9 209.1L30.9 258.5L29.1 258.5L29.1 209.1Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M1.5 209.1L29.1 209.1L29.1 210.9L1.5 210.9Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M146.44 25L146.44 40.6" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M145.56 25L145.56 40.6" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M144.5 25L147.5 25" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M144.5 40.6L147.5 40.6" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M146.44 43.4L146.44 66" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M145.56 43.4L145.56 66" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M144.5 43.4L147.5 43.4" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M144.5 66L147.5 66" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M146.44 74L146.44 95" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M145.56 74L145.56 95" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M144.5 74L147.5 74" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M144.5 95L147.5 95" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M108 260.44L38 260.44" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M108 259.56L38 259.56" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M108 258.5L108 261.5" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M38 258.5L38 261.5" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M76 -0.44L140 -0.44" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M76 0.44L140 0.44" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M76 1.5L76 -1.5" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M140 1.5L140 -1.5" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M126.5 58.7L144.5 58.7" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M126.5 53.1L144.5 53.1" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M126.5 47.5L144.5 47.5" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M126.5 41.9L144.5 41.9" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M126.5 36.3L144.5 36.3" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M126.5 30.7L144.5 30.7" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M126.5 25.1L144.5 25.1" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M126.5 19.5L144.5 19.5" stroke="var(--D)" stroke-width="0.16" stroke-dasharray="1.3 .8"/>
+<path d="M126.5 1.5L126.5 19.5" stroke="var(--D)" stroke-width="0.16" stroke-dasharray="1.3 .8"/>
+<path d="M120.9 1.5L120.9 19.5" stroke="var(--D)" stroke-width="0.16" stroke-dasharray="1.3 .8"/>
+<path d="M115.3 1.5L115.3 19.5" stroke="var(--D)" stroke-width="0.16" stroke-dasharray="1.3 .8"/>
+<path d="M109.7 1.5L109.7 19.5" stroke="var(--D)" stroke-width="0.16" stroke-dasharray="1.3 .8"/>
+<path d="M104.1 1.5L104.1 19.5" stroke="var(--D)" stroke-width="0.16" stroke-dasharray="1.3 .8"/>
+<path d="M98.5 1.5L98.5 19.5" stroke="var(--D)" stroke-width="0.16" stroke-dasharray="1.3 .8"/>
+<path d="M92.9 1.5L92.9 19.5" stroke="var(--D)" stroke-width="0.16" stroke-dasharray="1.3 .8"/>
+<path d="M87.3 1.5L87.3 19.5" stroke="var(--D)" stroke-width="0.16" stroke-dasharray="1.3 .8"/>
+<path d="M81.7 1.5L81.7 19.5" stroke="var(--D)" stroke-width="0.16" stroke-dasharray="1.3 .8"/>
+<path d="M76.1 1.5L76.1 19.5" stroke="var(--D)" stroke-width="0.16" stroke-dasharray="1.3 .8"/>
+<path d="M126.5 19.5L126.5 58.7" stroke="var(--D)" stroke-width="0.25" stroke-dasharray="1.3 .8"/>
+<path d="M76.1 19.5L126.5 19.5" stroke="var(--D)" stroke-width="0.25" stroke-dasharray="1.3 .8"/>
+<path d="M135.5 59.7L135.5 10.5L77.1 10.5" fill="none" stroke="var(--A)" stroke-width="0.22"/>
+<path d="M77.1 10.5L79.5 9.5L79.5 11.5Z" fill="var(--A)" stroke="var(--A)" stroke-width="0.1"/>
+<circle cx="135.5" cy="59.7" r="0.7" fill="var(--A)" stroke="var(--A)" stroke-width="0.2"/>
+<path d="M118 -77L168 -77L168 -37L118 -37Z" fill="none" stroke="var(--C)" stroke-width="0.3" stroke-dasharray="2 1"/></g><text x="315" y="492" class="room" text-anchor="middle">GARAGEM</text><text x="481" y="382" class="room" text-anchor="middle">ENTRADA</text><text x="527" y="561" class="room" text-anchor="middle">SALA</text><text x="304" y="600" class="room" text-anchor="middle">LAVABO</text><text x="481" y="718" class="room" text-anchor="middle">COZINHA</text><text x="313" y="681" class="room" text-anchor="middle" transform="rotate(-90 313 681)">DESPENSA</text><text x="304" y="835" class="room" text-anchor="middle">BANHO</text><text x="624" y="870" class="room" text-anchor="middle">LAVAND.</text><text x="632" y="430" class="room" text-anchor="middle" transform="rotate(-90 632 430)">JARDIM</text><text x="632" y="610" class="room" text-anchor="middle" transform="rotate(-90 632 610)">VARAL</text><text x="425" y="985" class="room" text-anchor="middle">VARANDA</text><text x="425" y="1081" class="room" text-anchor="middle">GRAMADO</text><rect x="607" y="711" width="26" height="16" class="quadro"/><text x="604" y="722" class="quadrolbl" text-anchor="end">QDC</text>`, BASE_S = `<g transform="translate(269 290) scale(2.3)" fill="none" stroke-linecap="round"><path d="M144 244.56L144.08 244.58M115.26 169.58L115.26 171.08M-20.34 72.58L-20.02 73.46M142.76 230.46L142.1 231.04M143.7 246L143.6 246.88M-26.56 71.94L-27.08 72.68M141.18 227.92L144.22 227.92M143.8 227.92L143.8 228.08M143.8 245.92L143.8 246.08M115.22 170.8L115.3 170.92M1.3 56L1.5 56.96M144 226.56L144 228.04M144 244.56L144 246.04M144.1 228.08L144.02 228.2M-28.02 74.48L-24.98 74.48M119.8 259.3L143.6 259.3M75.9 20.4L125.7 20.4M72.6 69.3L144.2 69.3M141.66 227.92L141.66 228.08M141.66 245.92L141.66 246.08M139.56 242.32L138.68 242.54M24.2 66.72L24.32 66.74M24.32 65.3L24.32 68.1M24.32 65.6L24.48 65.6M72.7 70L72.7 153.6M115.2 169.56L115.2 171.04M125.96 20.3L125.96 42.8M141.88 248.72L141.18 249.08M142.92 226.46L143.2 227.22M75.9 20.2L125.7 20.2M143.68 228.08L143.76 228.2M-21.02 54.7L-22.38 54.96M24.26 65.3L24.18 65.42M26.88 63.22L27.32 63.86M143.2 227.22L143.3 228M21.48 62.82L20.94 63.58M142.08 227.92L142.08 228.08M142.08 245.92L142.08 246.08M112.6 170.92L112.6 171.08M20.8 66.28L21.12 67.12M141.18 246.08L144.22 246.08M-18.3 50.64L-18.1 51.6M125.44 20.3L125.44 42.8M137.78 242.8L137.08 243.42M141.28 227.92L141.28 228.08M141.28 245.92L141.28 246.08M25.72 61.94L26.5 62.36M-25.9 77.44L-25.12 77.86M125.6 20.3L125.6 42.8M-25.18 54.7L-23.82 54.96M125.7 42.54L144.2 42.54M27.32 62.82L27.86 63.58M142.87 225.45L143.41 226.21M143.74 245.8L143.8 245.92M142.1 242.96L142.76 243.54M1.14 54.98L1.5 55.04M142.18 245.8L142.16 245.92M141.18 228.08L144.22 228.08M138.62 231.64L139.52 231.88M-27.92 74.48L-27.84 74.6M24.32 66.16L24.2 66.18M-25.4 74.32L-25.4 74.48M75.9 20.56L125.7 20.56M21.48 67.98L22.18 68.6M-25.9 71.36L-26.56 71.94M139.6 242.72L140.4 242.72M23.56 69.1L25.54 69.1M72.6 69.1L144.2 69.1M143.7 227.8L143.74 227.92M111.78 171.08L112.66 171.08M114.54 171.08L115.42 171.08M3.02 58.56L4.22 59.1M-26.46 74.48L-26.48 74.6M24.8 62.12L25.58 62.32M143.6 228.88L143.28 229.72M139.6 224.72L140.4 224.72M141.38 231.64L140.48 231.88M144.08 226.62L144 226.64M-21.7 77.44L-22.48 77.86M144.1 182L143.9 182.96M72.34 70L72.34 153.6M111.78 170.92L112.66 170.92M114.54 170.92L115.42 170.92M24 62.12L23.22 62.32M-27 73.62L-27.1 74.4M-27.9 74.32L-27.9 75.8M72.5 70L72.5 153.6M141.18 245.92L144.22 245.92M144.12 197.2L144.12 200.8M144.12 226.58L144.12 228.08M144.12 244.6L144.12 246.08M-27.08 74.2L-27.12 74.32M125.8 20.3L125.8 42.8M24.84 61.72L25.72 61.94M0.68 140L0.68 157.1M114.6 170.92L114.6 171.08M0.9 309.3L145.1 309.3M72.6 69.46L144.2 69.46M-27.54 74.2L-27.6 74.32M142.18 227.8L142.16 227.92M24 62.12L24.8 62.12M25.58 62.32L26.28 62.68M24.4 67.66L24.54 67.72M24.48 65.66L24.6 65.7M28.1 65.4L28 66.28M141.38 224.36L142.22 224.8M-26.46 74.32L-26.46 74.48M142.74 228.08L142.72 228.2M146.7 262.1L146.7 309.1M140.44 242.32L141.32 242.54M-18.9 53.44L-19.82 54.16M23.96 61.72L23.08 61.94M125.7 42.9L144.2 42.9M24.32 67.88L25.8 67.88M72.6 68.94L144.2 68.94M136.4 227.12L136.3 228M24.32 67.72L24.48 67.72M125.7 43.06L144.2 43.06M24.32 65.66L24.48 65.66M26.62 62.2L27.32 62.82M142.12 245.8L142.08 245.92M23.08 61.94L22.3 62.36M-24.28 70.52L-23.32 70.52M139.52 249.88L140.48 249.88M136.7 228L136.8 228.78M142.76 243.54L143.28 244.28M143.2 228.78L142.92 229.54M24.48 65.3L24.48 68.1M10.5 57.84L9.58 58.56M125.7 42.7L144.2 42.7M141.66 228.08L141.7 228.2M0.9 310.7L145.1 310.7M143.74 228.08L143.7 228.2M137.24 230.46L137.9 231.04M144 226.56L144.08 226.58M112 170.8L111.94 170.92M24.32 65.3L24.48 65.3M24.4 65.26L24.54 65.3M141.7 245.8L141.66 245.92M150.7 250L151.3 250M163.7 250L164.3 250M-20.6 75.18L-20.88 75.94M-27.58 73.46L-27.7 74.4M143.28 227.8L143.32 227.92M-22.62 71.32L-21.92 71.68M76.3 2.5L102.43 2.5M27.16 67.86L26.5 68.44M-0.68 139L-0.04 139M142.12 227.8L142.08 227.92M-27.8 74.36L-27.8 75.84M119.8 260.7L143.6 260.7M112.24 170.8L112.32 170.92M142.92 230.58L142.22 231.2M137.08 247.54L137.52 248.18M136.22 227.06L136.1 228M143.74 227.8L143.8 227.92M2.1 54.16L1.5 55.04M24.6 68.02L24.48 68.1M137.08 225.42L136.54 226.18M143.9 228L143.78 228.94M-27.4 75.28L-27.08 76.12M75.9 20.04L125.7 20.04M140.4 242.72L141.18 242.92M-27.3 53.44L-26.38 54.16M-27.6 74.48L-27.54 74.6M138.12 230.72L138.82 231.08M141.6 227.92L141.6 228.08M141.6 245.92L141.6 246.08M-26.54 74.32L-26.54 74.48M72.86 70L72.86 153.6M143.24 227.92L143.24 228.08M143.24 245.92L143.24 246.08M-27.1 74.4L-27 75.18M76.3 2.92L102.43 2.92M24.32 66.08L24.48 66.08M111.94 170.92L111.94 171.08M21.92 63.22L21.48 63.86M138.62 224.36L137.78 224.8M144.26 180.98L143.9 181.04M-19.82 54.16L-21.02 54.7M22.3 68.44L23.08 68.86M136.8 228.78L137.08 229.54M141.6 228.08L141.66 228.2M24.32 68.1L25.78 68.1M-25.98 74.2L-25.96 74.32M142.74 227.92L142.74 228.08M142.74 245.92L142.74 246.08M143.32 228.08L143.28 228.2M-20.52 76.12L-21.04 76.86M25.76 68L25.78 68.08M137.9 242.96L137.24 243.54M143.2 246.78L142.92 247.54M0.04 141L0.68 141M24.6 67.7L24.48 67.74M-25.68 71.68L-26.28 72.22M-28.1 51.6L-27.9 52.56M-14.78 107.6L-14.78 108.5M137.08 243.42L136.54 244.18M-24.98 71.32L-25.68 71.68M-22.62 77.48L-23.4 77.68M11.1 55.04L11.3 56M143.74 246.08L143.7 246.2M143.3 183.84L142.38 184.56M141.38 245.8L141.29 245.93M142.68 227.8L142.66 227.92M0.04 141L0.04 157M143.72 227.92L143.72 228.08M143.72 245.92L143.72 246.08M137.24 243.54L136.72 244.28M136.54 247.82L137.08 248.58M24.2 67.22L24.32 67.24M26.28 62.68L26.88 63.22M-27.72 75.82L-27.8 75.84M-27.08 76.12L-26.56 76.86M136.8 245.22L136.7 246M20.7 65.4L20.8 66.28M24.32 66.08L24.2 66.12M-26.72 71.82L-27.26 72.58M21.48 63.86L21.2 64.62M-20.02 75.34L-20.34 76.22M141.18 231.08L140.4 231.28M142.68 245.8L142.66 245.92M27.7 65.4L27.6 66.18M142.92 248.58L142.22 249.2M24.48 65.6L24.6 65.66M-26.02 71.2L-26.72 71.82M-26.28 76.58L-25.68 77.12M-23.82 48.24L-25.18 48.5M27.16 62.94L27.68 63.68M114.54 171.08L114.62 171.2M142.66 246.08L142.68 246.2M-21.04 76.86L-21.7 77.44M-0.7 262.1L0.7 262.1M145.3 262.1L146.7 262.1M24.32 66.66L24.2 66.68M143.9 246L143.78 246.94M24.4 65.26L24.26 65.3M-28.02 74.32L-24.98 74.32M143.78 227.06L143.9 228M-27.9 52.56L-28.26 52.62M-27.26 72.58L-27.58 73.46M11.1 56.96L10.5 57.84M115.2 170.8L115.26 170.92M-24.24 78.08L-23.36 78.08M-22.48 70.94L-21.7 71.36M27.32 63.86L27.6 64.62M20.5 65.4L20.62 66.34M-26.28 72.22L-26.72 72.86M131.78 155.7L131.78 156.6M143.92 226.62L143.92 227.32M143.92 244.62L143.92 245.32M22.18 62.2L21.48 62.82M21.2 66.18L21.48 66.94M-25.12 77.86L-24.24 78.08M112.34 170.92L112.34 171.08M136.72 226.28L136.4 227.12M137.24 248.46L137.9 249.04M-27.54 74.48L-27.5 74.6M136.8 246.78L137.08 247.54M143.9 182.96L144.26 183.02M112.6 171.08L112.54 171.2M143.28 229.72L142.76 230.46M114.62 170.8L114.54 170.92M-25.1 74.48L-25.18 74.6M143.22 245.8L143.24 245.92M76.32 2.7L76.3 2.92M114.66 170.8L114.6 170.92M-25.96 74.32L-25.96 74.48M24.2 68.02L24.32 68.1M24.2 67.7L24.32 67.74M23.96 61.72L24.84 61.72M111.98 170.8L111.9 170.92M25.82 67.92L25.84 68M-27.7 74.4L-27.58 75.34M143.46 247.82L142.92 248.58M136.22 228.94L136.54 229.82M21.64 67.86L22.3 68.44M136.4 246.88L136.72 247.72M143.28 226.28L143.6 227.12M-0.7 157.1L0.7 157.1M143.46 229.82L142.92 230.58M28 66.28L27.68 67.12M24.26 65.68L24.4 65.74M143.22 227.8L143.24 227.92M20.94 63.58L20.62 64.46M142.48 248.18L141.88 248.72M-26.52 74.2L-26.54 74.32M141.66 245.8L141.6 245.92M-25.08 74.32L-25.08 74.48M141.64 227.8L141.72 227.92M142.16 246.08L142.18 246.2M-24.28 70.52L-25.18 70.76M21.12 67.12L21.64 67.86M-22.38 48.24L-21.02 48.5M-27.82 74.2L-27.9 74.32M112.66 171.08L112.58 171.2M76.3 2.92L76.22 3.06M-18.9 49.76L-18.3 50.64M139.52 231.88L140.48 231.88M8.38 59.1L7.02 59.36M8.38 52.9L9.58 53.44M24.6 67.74L24.48 67.8M115.28 169.62L115.2 169.64M139.82 178.64L141.18 178.9M-20.88 76.98L-21.58 77.6M-27.6 74.32L-27.6 74.48M114.94 170.8L114.86 170.92M-24.2 77.68L-23.4 77.68M9.58 58.56L8.38 59.1M144.04 227.8L144.12 227.92M115.12 169.62L115.2 169.64M-22.42 78.04L-23.32 78.28M-27.08 72.68L-27.4 73.52M-15.4 107.6L-15.4 108.5M76.32 2.7L102.45 2.7M141.18 242.92L141.88 243.28M139.6 249.28L140.4 249.28M137.78 231.2L138.62 231.64M139.56 249.68L140.44 249.68M137.02 178.9L135.82 179.44M141.28 246.08L141.37 246.21M142.66 227.92L142.66 228.08M142.66 245.92L142.66 246.08M143.24 228.08L143.22 228.2M-27.56 74.2L-27.48 74.32M5.58 59.36L7.02 59.36M142.48 230.18L141.88 230.72M-26.54 74.48L-26.52 74.6M139.56 242.32L140.44 242.32M76.3 2.5L76.32 2.7M143.92 226.62L144 226.64M145.3 262.1L145.3 309.1M137.9 224.96L137.24 225.54M144.04 245.8L144.12 245.92M-27.12 74.32L-27.12 74.48M24.4 65.16L24.4 65.26M24.4 68.14L24.4 68.24M-25.12 70.94L-25.9 71.36M141.18 224.92L141.88 225.28M-18.1 51.6L-18.3 52.56M137.08 244.46L136.8 245.22M25.54 68.86L26.53 68.86M137.52 248.18L138.12 248.72M-21.32 72.22L-20.88 72.86M136.54 244.18L136.22 245.06M-0.7 122.9L-0.7 157.1M-0.7 262.1L-0.7 309.1M112.34 171.08L112.26 171.2M-25.96 74.48L-25.98 74.6M144 226.56L143.92 226.58M141.32 242.54L142.1 242.96M4.22 59.1L5.58 59.36M1.5 56.96L1.14 57.02M21.48 66.94L21.92 67.58M134.9 183.84L135.82 184.56M-20.52 72.68L-20.2 73.52M5.58 52.64L4.22 52.9M-15 107.6L-15 108.5M24.26 68.1L24.4 68.14M143.28 244.28L143.6 245.12M138.68 231.46L139.56 231.68M-27.5 74.2L-27.54 74.32M23.22 68.48L24 68.68M21.64 62.94L21.12 63.68M111.9 171.08L111.98 171.2M143.88 226.6L143.88 227.3M143.88 244.6L143.88 245.3M-27.54 74.32L-27.54 74.48M142.92 229.54L142.48 230.18M-21.7 71.36L-21.04 71.94M-26.02 77.6L-25.18 78.04M143.46 244.18L143.78 245.06M141.88 243.28L142.48 243.82M24.38 67.92L25.78 67.92M139.6 242.72L138.82 242.92M143.78 245.06L143.9 246M25.78 67.92L25.76 68M138.38 178.64L139.82 178.64M20.99 67.19L21.53 67.95M136.54 229.82L137.08 230.58M125.28 20.3L125.28 21.05M143.76 245.8L143.68 245.92M134.3 181.04L134.1 182M137.08 226.46L136.8 227.22M-26.48 74.2L-26.46 74.32M24.48 65.3L24.6 65.38M143.8 228.08L143.74 228.2M24.6 67.28L24.48 67.32M27.68 63.68L28 64.52M115.12 169.58L115.12 170.98M136.72 244.28L136.4 245.12M-14.6 107.6L-14.6 108.5M-19.82 49.04L-18.9 49.76M-27.3 49.76L-27.9 50.64M24.4 67.66L24.26 67.72M-21.58 71.2L-20.88 71.82M144.1 246.08L144.02 246.2M-21.58 77.6L-22.42 78.04M-21.92 71.68L-21.32 72.22M141.72 246.08L141.64 246.2M20.8 64.52L20.7 65.4M136.22 246.94L136.54 247.82M142.16 227.92L142.16 228.08M142.16 245.92L142.16 246.08M142.72 245.8L142.74 245.92M1.5 56.96L2.1 57.84M27.86 67.22L27.32 67.98M138.82 249.08L139.6 249.28M-27.72 75.12L-27.72 75.82M-27.12 74.48L-27.08 74.6M1.5 55.04L1.3 56M142.48 243.82L142.92 244.46M143.78 228.94L143.46 229.82M-26.38 49.04L-27.3 49.76M126.08 42.05L126.08 42.8M-25.92 74.2L-25.88 74.32M134.9 180.16L134.3 181.04M-25.16 74.2L-25.08 74.32M2.1 57.84L3.02 58.56M138.38 178.64L137.02 178.9M143.92 244.62L144 244.64M-20.34 76.22L-20.88 76.98M24.36 68L25.84 68M25.84 68L25.82 68.08M-20.1 74.4L-20.2 75.28M136.1 228L136.22 228.94M143.68 246.08L143.76 246.2M138.62 249.64L139.52 249.88M142.76 225.54L143.28 226.28M24.6 66.72L24.48 66.74M142.92 247.54L142.48 248.18M0.04 157L0.68 157M-27.04 74.32L-27.04 74.48M-27.58 75.34L-27.26 76.22M-21.92 77.12L-22.62 77.48M-0.7 122.9L0.7 122.9M-25.44 74.2L-25.52 74.32M137.08 230.58L137.78 231.2M-0.04 123L-0.04 139M141.32 249.46L140.44 249.68M26.5 62.36L27.16 62.94M3.02 53.44L2.1 54.16M143.76 227.8L143.68 227.92M24.4 68.12L25.8 68.12M24.48 66.08L24.6 66.12M143.24 246.08L143.22 246.2M76.22 2.34L76.3 2.5M140.4 224.72L141.18 224.92M24.32 65.66L24.2 65.7M141.32 224.54L142.1 224.96M136.7 246L136.8 246.78M115.08 169.6L115.08 171M141.18 185.1L139.82 185.36M-25.88 74.48L-25.92 74.6M143.3 246L143.2 246.78M24.54 65.3L24.62 65.42M143.6 259.3L143.6 260.7M137.08 229.54L137.52 230.18M142.74 246.08L142.72 246.2M143.3 228L143.2 228.78M138.12 243.28L137.52 243.82M-18.3 52.56L-18.9 53.44M138.38 185.36L139.82 185.36M139.52 242.12L138.62 242.36M-25.18 70.76L-26.02 71.2M140.48 224.12L141.38 224.36M-20.02 73.46L-19.9 74.4M-20.2 75.28L-20.52 76.12M142.72 227.8L142.74 227.92M143.32 227.92L143.32 228.08M143.32 245.92L143.32 246.08M138.68 249.46L139.56 249.68M139.52 224.12L138.62 224.36M143.78 246.94L143.46 247.82M142.1 249.04L141.32 249.46M141.38 227.8L141.29 227.93M141.38 249.64L140.48 249.88M-0.68 123L-0.04 123M144 244.56L143.92 244.58M-15.22 107.6L-15.22 108.5M137.08 248.58L137.78 249.2M136.4 245.12L136.3 246M-25.52 74.32L-25.52 74.48M24.32 67.74L24.48 67.74M-27.02 74.2L-27.04 74.32M24 68.68L24.8 68.68M21.2 64.62L21.1 65.4M24.32 66.16L24.48 66.16M115.3 171.08L115.22 171.2M141.66 246.08L141.7 246.2M138.12 248.72L138.82 249.08M136.72 247.72L137.24 248.46M-27.9 52.56L-27.3 53.44M143.46 226.18L143.78 227.06M142.22 249.2L141.38 249.64M141.32 231.46L140.44 231.68M114.88 170.92L114.88 171.08M143.6 246.88L143.28 247.72M-25.5 74.2L-25.46 74.32M26.88 67.58L26.28 68.12M4.22 52.9L3.02 53.44M28.18 64.46L28.3 65.4M141.7 227.8L141.66 227.92M22.3 62.36L21.64 62.94M142.38 184.56L141.18 185.1M-0.7 309.1L0.7 309.1M145.3 309.1L146.7 309.1M24.54 68.1L24.4 68.14M28 64.52L28.1 65.4M-27.88 75.82L-27.8 75.84M26.5 68.44L25.72 68.86M138.12 225.28L137.52 225.82M24.62 67.98L24.54 68.1M21.92 67.58L22.52 68.12M141.18 178.9L142.38 179.44M143.9 181.04L144.1 182M149 250.4L163.5 250.4M164.47 250.4L166.4 250.4M112.58 170.8L112.66 170.92M-25.46 74.2L-25.4 74.32M142.66 228.08L142.68 228.2M-27.8 75.76L-27.88 75.78M144.26 227.55L144.26 228.55M144.26 245.45L144.26 246.45M134.3 182.96L134.9 183.84M139.56 231.68L140.44 231.68M21.1 65.4L21.2 66.18M142.22 231.2L141.38 231.64M141.6 246.08L141.66 246.2M-24.28 78.28L-23.32 78.28M136.4 228.88L136.72 229.72M138.68 224.54L137.9 224.96M-27.9 50.64L-28.1 51.6M136.72 229.72L137.24 230.46M143.32 246.08L143.28 246.2M143.3 180.16L143.9 181.04M24.48 66.16L24.6 66.18M114.86 171.08L114.94 171.2M144.08 244.62L144 244.64M26.28 68.12L25.58 68.48M137.24 225.54L136.72 226.28M135.82 184.56L137.02 185.1M28.3 65.4L28.18 66.34M143.28 245.8L143.32 245.92M143.8 246.08L143.74 246.2M-23.32 70.52L-22.42 70.76M24.32 65.3L24.2 65.38M141.66 227.8L141.6 227.92M-23.82 54.96L-22.38 54.96M112.54 170.8L112.6 170.92M138.62 242.36L137.78 242.8M-24.2 71.12L-23.4 71.12M-20.5 74.4L-20.6 75.18M132.22 155.7L132.22 156.6M-21.02 48.5L-19.82 49.04M143.9 182.96L143.3 183.84M24.32 67.24L24.48 67.24M28.18 66.34L27.86 67.22M24.32 66.66L24.48 66.66M24.18 67.98L24.26 68.1M141.38 242.36L142.22 242.8M141.29 228.07L141.38 228.2M-23.36 70.72L-22.48 70.94M-20.6 73.62L-20.5 74.4M-25.52 74.48L-25.44 74.6M-20.88 75.94L-21.32 76.58M141.18 249.08L140.4 249.28M24.32 65.6L24.2 65.66M-27.04 74.48L-27.02 74.6M25.58 68.48L24.8 68.68M111.94 171.08L112 171.2M11.3 56L11.1 56.96M142.08 228.08L142.12 228.2M137.9 249.04L138.68 249.46M141.88 225.28L142.48 225.82M136.8 227.22L136.7 228M137.52 225.82L137.08 226.46M-27.48 74.48L-27.56 74.6M132.4 155.7L132.4 156.6M143.28 247.72L142.76 248.46M136.3 246L136.4 246.88M5.58 52.64L7.02 52.64M143.7 228L143.6 228.88M7.02 52.64L8.38 52.9M24.2 67.74L24.32 67.8M142.22 224.8L142.92 225.42M145.1 309.3L145.1 310.7M-26.72 75.94L-26.28 76.58M137.9 231.04L138.68 231.46M-24.98 77.48L-24.2 77.68M-27.8 75.76L-27.72 75.78M22.52 68.12L23.22 68.48M0.7 122.9L0.7 141.47M0.7 262.1L0.7 309.1M22.52 62.68L21.92 63.22M27.68 67.12L27.16 67.86M142.22 242.8L142.92 243.42M143.6 227.12L143.7 228M-23.82 48.24L-22.38 48.24M24.32 67.32L24.48 67.32M137.78 224.8L137.08 225.42M139.6 231.28L140.4 231.28M-27.5 74.4L-27.4 75.28M-24.24 70.72L-25.12 70.94M-24.24 70.72L-23.36 70.72M115.26 171.08L115.2 171.2M139.56 224.32L140.44 224.32M0.9 309.3L0.9 310.7M-23.4 71.12L-22.62 71.32M142.38 179.44L143.3 180.16M-26.38 54.16L-25.18 54.7M24.48 66.66L24.6 66.68M138.82 224.92L138.12 225.28M27.6 66.18L27.32 66.94M9.58 53.44L10.5 54.16M136.3 228L136.4 228.88M20.62 64.46L20.5 65.4M-26.72 72.86L-27 73.62M-20.88 71.82L-20.34 72.58M-25.46 74.48L-25.5 74.6M137.78 249.2L138.62 249.64M142.08 246.08L142.12 246.2M-28.26 50.58L-27.9 50.64M142.48 225.82L142.92 226.46M-27.4 73.52L-27.5 74.4M131.6 155.7L131.6 156.6M27.32 66.94L26.88 67.58M21.12 63.68L20.8 64.52M135.82 179.44L134.9 180.16M139.56 224.32L138.68 224.54M-25.18 48.5L-26.38 49.04M137.52 243.82L137.08 244.46M10.5 54.16L11.1 55.04M24.2 67.28L24.32 67.32M20.62 66.34L20.94 67.22M138.68 242.54L137.9 242.96M142.92 243.42L143.46 244.18M-25.4 74.48L-25.46 74.6M143.6 245.12L143.7 246M141.88 230.72L141.18 231.08M142.76 248.46L142.1 249.04M137.52 230.18L138.12 230.72M136.1 246L136.22 246.94M142.1 224.96L142.76 225.54M23.22 62.32L22.52 62.68M119.8 259.3L119.8 260.7M-24.2 71.12L-24.98 71.32M136.54 226.18L136.22 227.06M-26.56 76.86L-25.9 77.44M141.64 245.8L141.72 245.92M24.6 67.22L24.48 67.24M143.7 245.8L143.74 245.92M27.6 64.62L27.7 65.4M137.02 185.1L138.38 185.36M139.6 224.72L138.82 224.92M-27.26 76.22L-26.72 76.98M24.32 66.74L24.48 66.74M132 155.7L132 156.6M139.52 224.12L140.48 224.12M142.92 244.46L143.2 245.22M142.16 228.08L142.18 228.2M27.32 67.98L26.62 68.6M-21.04 71.94L-20.52 72.68M143.2 245.22L143.3 246M134.1 182L134.3 182.96M-27 75.18L-26.72 75.94M136.22 245.06L136.1 246M141.72 228.08L141.64 228.2M-25.18 78.04L-24.28 78.28M138.82 242.92L138.12 243.28M24.54 65.68L24.4 65.74M-22.42 70.76L-21.58 71.2M-20.2 73.52L-20.1 74.4M-20.88 72.86L-20.6 73.62M138.82 231.08L139.6 231.28M-21.32 76.58L-21.92 77.12M114.6 171.08L114.66 171.2M-25.68 77.12L-24.98 77.48M-19.9 74.4L-20.02 75.34M-26.72 76.98L-26.02 77.6M142.1 231.04L141.32 231.46M27.86 63.58L28.18 64.46M-22.48 77.86L-23.36 78.08M140.44 224.32L141.32 224.54" stroke="var(--K)" stroke-width="0.22"/>
+<path d="M144.1 195.4L144.54 195.4M125.6 20.3L126.08 20.3M126.08 19.5L126.08 42.05M125.7 43.18L144.2 43.18M76.1 2.28L101.3 2.28M111.76 170.92L111.76 171.08M75.7 19.5L126.5 19.5M74.28 -2.28L74.52 -2.28M141.08 -2.28L141.32 -2.28M76 -0.7L76.9 -0.7M96.88 -0.7L97.78 -0.7M118.22 -0.7L119.12 -0.7M139.1 -0.7L140 -0.7M147.5 -1.5L147.5 74M147.5 95L147.5 180M147.5 196L147.5 202M147.5 259.55L147.5 261.5M24.6 67.54L24.64 67.62M72.98 70L72.98 153.6M138.34 178.44L136.86 178.72M144.26 219.6L144.5 219.6M125.28 21.05L125.28 42.8M24.16 65.32L24.16 68.08M75.98 3.06L76.1 3.12M24.62 65.32L24.62 68.08M141.26 246.2L144.14 246.2M141.24 245.78L141.16 245.92M75.9 19.92L126.5 19.92M133.94 183.02L134.58 183.94M72.22 70L72.22 153.6M136.86 185.28L138.34 185.56M144.2 42.42L144.2 43.18M144.2 68.82L144.2 69.58M144.5 1.44L144.5 74M144.5 95L144.5 153.15M144.5 219L144.5 239.49M144.5 242.47L144.5 255M72.6 68.82L72.6 69.58M24.2 67.78L24.13 68M-15.52 107.6L-15.52 108.5M23.92 61.52L23.02 61.76M24.26 68.2L24.4 68.24M145.3 25.9L145.3 65.1M145.3 74L145.3 95M145.3 95.9L145.3 125.1M24.64 66.2L24.6 66.28M24.18 67.11L24.14 67.19M-23.86 48.04L-22.34 48.04M143.62 227.76L143.54 227.8M8.54 52.72L9.82 53.28M115.42 171.08L115.34 171.2M71.84 69.58L144.2 69.58M114.62 171.2L114.74 171.24M141.63 228.17L141.4 228.24M50.9 69.1L50.9 80M50.9 96L50.9 108.88M50.9 111.85L50.9 189.1M-1.9 261.5L-1.9 311.5M-1.5 111.33L-1.5 121M-1.5 159L-1.5 261.5M166.4 239L166.4 256.8M166.4 258.5L166.4 261.5M142.12 228.2L142.2 228.24M-27.34 74.6L-27.42 74.64M73 153.2L108 153.2M128 153.2L144 153.2M75.9 20.68L125.7 20.68M111.86 171.2L112.58 171.2M114.62 171.2L115.34 171.2M-1.9 311.5L1.9 311.5M144.1 311.5L147.9 311.5M143.8 197.6L143.8 200.4M143.78 228.19L144 228.26M141.63 246.17L141.4 246.24M143.76 228.2L143.99 228.27M2.78 53.28L1.78 54.06M75.98 3.06L102.35 3.06M141.26 245.76L144.14 245.76M-25.44 74.6L-25.3 74.64M141.34 185.28L139.86 185.56M1.5 189.1L49.03 189.1M51.01 189.1L52 189.1M68 189.1L117.1 189.1M125.7 42.42L144.2 42.42M1.5 258.5L89 258.5M91 258.5L116.88 258.5M148.4 258.5L166.4 258.5M73.02 70L73.02 153.6M141.5 245.76L141.38 245.8M0.9 69.1L23.56 69.1M25.54 69.1L31.1 69.1M32.99 69.1L50.9 69.1M24.6 65.66L24.64 65.78M5.54 52.44L7.06 52.44M-0.7 261.2L0.7 261.2M145.3 261.2L146.7 261.2M148.4 258.5L148.4 261.5M-15.52 107.6L-14.48 107.6M-27.8 74.16L-25.2 74.16M144.5 66L147.5 66M75.9 20.72L125.7 20.72M-28.5 1.5L76 1.5M140 1.5L144.5 1.5M111.86 170.8L111.78 170.92M-31.5 111.5L-1.15 111.5M1.8 111.5L49 111.5M51 111.5L71.5 111.5M141.41 245.73L141.64 245.8M166.82 260L168.8 260M141.26 227.8L141.18 227.92M72.22 70L144.5 70M143.19 227.74L143.11 227.78M142.28 228.2L142.2 228.24M144.5 25L147.5 25M72.6 68.82L144.2 68.82M142.2 245.76L142.12 245.8M24.2 65.7L24.16 65.78M75.9 19.92L75.9 20.68M1.9 261.5L1.9 308.5M141.18 228.08L141.26 228.2M24.6 66.12L24.64 66.2M143.99 245.73L143.76 245.8M-27.94 74.6L-25.06 74.6M74.28 -2.52L74.52 -2.52M141.08 -2.52L141.32 -2.52M143.78 246.2L144 246.27M126.5 19.5L126.5 42M146.7 25.9L146.7 65.1M146.7 74L146.7 95M146.7 95.9L146.7 125.1M24.64 65.78L24.6 65.9M24.26 65.2L24.26 65.3M24.26 68.1L24.26 68.2M24.6 65.2L24.6 65.3M24.6 65.62L24.6 67.78M24.6 68.1L24.6 68.2M-25.06 74.2L-24.98 74.32M0.9 70.9L48.91 70.9M75.98 2.34L102.35 2.34M111.76 171.08L111.84 171.22M141.4 228.24L144 228.24M-25.3 74.16L-25.42 74.2M111.84 171.22L112 171.26M167.42 175.5L167.2 175.58M112.11 170.73L111.86 170.8M18.6 68.86L18.6 69.1M23.02 61.76L22.18 62.2M143.28 246.2L143.2 246.24M143.76 246.2L143.99 246.27M116.86 209.1L116.86 209.8M-25.66 74.6L-25.58 74.64M136 255L144.5 255M159.78 174.9L159.64 175.08M144.14 245.8L144.22 245.92M115.32 170.78L115.42 170.88M144.4 179.6L144.4 184.4M0 74L0 86M-27.94 74.2L-28.02 74.32M-28.5 62L-19 62M18 62L22.68 62M26.42 62L31.1 62M-15.52 108.5L-14.48 108.5M0.5 108.5L49 108.5M51 108.5L71.5 108.5M128 149.9L128 153.9M-28.02 74.48L-27.94 74.6M-25.18 74.6L-25.3 74.64M75.7 1.5L75.7 19.9M112.12 170.76L112 170.8M112.26 171.2L112.01 171.27M72.18 70L72.18 153.6M-31.5 -1.5L76 -1.5M140 -1.5L147.5 -1.5M151.3 256.53L151.3 258.4M90.9 190.9L90.9 193M90.9 210L90.9 258M141.66 228.2L141.78 228.24M76.1 3.12L101.3 3.12M141.18 227.92L141.18 228.08M141.18 245.92L141.18 246.08M131.48 156.6L132.52 156.6M5.54 52.44L4.06 52.72M141.86 228.2L141.78 228.24M-27.92 74.18L-28.02 74.28M141.49 227.73L141.26 227.8M149 239L166.4 239M166.84 175.08L166.84 175.32M-1.9 261.5L-0.5 261.5M0.5 261.5L145.25 261.5M146.75 261.5L147.9 261.5M148.4 261.5L166.4 261.5M117.1 155.7L117.1 189.1M117.1 190.89L117.1 193.82M117.1 209.8L117.1 258.03M-27.57 74.57L-27.8 74.64M153.5 196L153.5 202M-18.58 49.66L-17.94 50.58M89.1 190.9L89.1 193M89.1 210L89.1 258M-27 74.16L-26.92 74.2M-26.09 74.62L-26.01 74.66M141.38 228.2L141.5 228.24M76.9 -0.7L76.9 0.7M1.5 111.33L1.5 189M1.5 191L1.5 258.59M72.7 155.7L117.1 155.7M131.48 155.7L132.52 155.7M143.9 227.76L144.13 227.83M-25.5 74.6L-25.58 74.64M24.64 65.78L24.6 65.86M139.86 178.44L141.34 178.72M24.88 61.52L25.78 61.76M-27.8 74.64L-25.2 74.64M144.1 202.6L144.54 202.6M142.12 246.2L142.2 246.24M144.14 228.2L144 228.24M-25.3 74.16L-25.44 74.2M-2.2 121.4L-0.5 121.4M-28.5 41.1L16 41.1M30 41.1L32.9 41.1M89.1 193L90.9 193M16 40.86L16.7 40.86M141.26 227.8L144.14 227.8M147.5 202L153.5 202M115.42 170.92L115.42 171.08M115.42 171.14L115.32 171.22M-28.26 49.2L-28.26 54M-28.26 62.6L-28.26 86.4M150.7 258.4L151.3 258.4M163.7 258.4L164.3 258.4M76 0.7L76.9 0.7M96.88 0.7L97.78 0.7M118.22 0.7L119.12 0.7M139.1 0.7L140 0.7M76.1 1.5L76.1 2.47M76.1 3.44L76.1 19.9M-19.58 54.32L-20.86 54.88M-28.5 1.5L-28.5 41.5M-28.5 62L-28.5 87M24.6 65.38L24.64 65.5M114.94 171.2L115.19 171.27M133.72 182L133.94 183.02M144.12 246.22L143.92 246.29M141.26 228.2L144.14 228.2M160.22 174.9L160.36 175.08M-27.7 74.16L-27.93 74.23M141.9 246.2L141.78 246.24M143.2 227.76L143.28 227.8M72 111.5L72 154M75.88 2.7L75.9 2.92M144 227.74L144.12 227.78M111.86 170.8L112.58 170.8M114.62 170.8L115.34 170.8M16 43.14L16.7 43.14M1.5 311.9L144.5 311.9M84.5 2.28L84.38 2.34M-28.02 74.28L-28.06 74.4M96.88 -0.7L96.88 0.7M72.22 153.6L72.98 153.6M143.62 180.06L144.26 180.98M11.68 56L11.46 57.02M24.64 67.9L24.57 68.1M141.4 227.74L141.56 227.78M71.84 69.6L71.84 70M-25.04 74.18L-24.96 74.32M125.7 19.92L125.7 20.2M125.7 42.9L125.7 43.18M111.98 171.2L112.12 171.24M75.9 19.88L125.7 19.88M24.18 68.08L24.26 68.2M147.5 196L153.5 196M144.5 95L147.5 95M144.5 126L147.5 126M-25.58 74.16L-25.66 74.2M-27 74.16L-27.08 74.2M24.6 65.7L24.64 65.78M67.3 188.86L68 188.86M115.08 170.76L115.33 170.83M163.7 256.53L163.7 258.4M144.22 228.14L144.12 228.22M141.78 227.76L141.7 227.8M24.14 68L24.18 68.12M0.9 42.9L0.9 69.03M0.9 71L0.9 72M0.9 87L0.9 108.5M-2.2 121.4L-2.2 158.6M-25.92 74.6L-26 74.64M111.78 171.08L111.86 171.2M-25.2 74.14L-25.36 74.18M93.02 3.06L92.9 3.12M48.86 95.3L48.86 96M131.48 155.7L131.48 156.6M7.06 52.44L8.54 52.72M141.4 227.76L144 227.76M-28.5 87L-19 87M143.19 245.74L143.11 245.78M142.28 246.2L142.2 246.24M-27.94 74.2L-25.06 74.2M141.36 246.2L141.5 246.24M112.46 170.76L112.54 170.8M1.78 54.06L1.14 54.98M-27.9 74.57L-27.7 74.64M136.86 178.72L135.58 179.28M4.06 52.72L2.78 53.28M48.86 95.3L51.14 95.3M138.34 178.44L139.86 178.44M148.4 259.1L166.4 259.1M8.54 59.28L7.06 59.56M141.62 228.2L141.5 228.24M24.64 67.62L24.6 67.7M141.18 246.08L141.26 246.2M-2.2 158.6L-0.5 158.6M24.6 67.5L24.64 67.62M1 58.4L1.14 58.4M115.34 170.8L115.42 170.92M-14.48 107.6L-14.48 108.5M112 170.76L112.46 170.76M114.74 170.76L115.2 170.76M143.62 227.76L143.5 227.8M167.81 180L168.8 180M74.52 -2.52L74.52 -2.28M144.1 195.4L144.1 197.2M144.1 200.8L144.1 202.6M144.1 261.5L144.1 308.5M-19 62L-19 87M167.2 174.82L167.42 174.9M31.1 42.9L31.1 69.1M141.32 -2.52L141.32 -2.28M143.62 227.76L143.7 227.8M159.64 175.08L159.64 175.32M143.9 245.76L144.02 245.8M141.78 245.76L141.7 245.8M144 245.73L143.78 245.8M24.2 65.38L24.16 65.5M145.3 125.1L146.7 125.1M149 239L149 256.8M1.14 53.6L1.14 58.4M1.14 86.3L1.14 87M-20.86 54.88L-22.34 55.16M92.78 3.06L92.9 3.12M-24.98 74.48L-25.06 74.6M72 154L73 154M24.16 66.2L24.2 66.28M24.62 67.11L24.66 67.19M125.32 42.8L125.6 42.8M32.9 41.1L32.9 69.1M25.78 61.76L26.62 62.2M101.3 2.28L101.42 2.34M141.24 227.78L141.16 227.92M145.3 94.1L146.7 94.1M141.34 178.72L142.62 179.28M4.06 59.28L5.54 59.56M-25.3 74.16L-25.16 74.2M126.1 42L144.5 42M143.74 246.2L143.62 246.24M-24.96 74.48L-25.04 74.62M147.9 261.5L147.9 311.5M144.26 184.4L144.4 184.4M141.4 245.74L141.24 245.78M142.2 245.76L142.28 245.8M143.11 246.22L143.19 246.26M108 153.9L128 153.9M144 245.74L144.12 245.78M-27.42 74.16L-27.54 74.2M144.5 74L145.25 74M146.75 74L147.5 74M141.5 227.76L141.38 227.8M-25.58 74.16L-25.5 74.2M142.62 179.28L143.62 180.06M18.6 68.86L25.54 68.86M26.53 68.86L30.5 68.86M115.2 170.74L115.32 170.78M1.5 190.9L51.01 190.9M68 190.9L88.62 190.9M90.59 190.9L117.1 190.9M114.66 171.2L114.74 171.24M115.2 170.74L114.97 170.82M-27.62 49.66L-28.26 50.58M72.7 153.9L72.7 155.7M112.46 170.76L112.58 170.8M-27.7 74.16L-27.56 74.2M-27.7 74.16L-27.82 74.2M141.7 228.2L141.78 228.24M142.2 227.76L142.12 227.8M24.4 65.16L24.54 65.2M168.8 180L168.8 260M141.78 227.76L141.9 227.8M-31.5 -1.5L-31.5 111.5M0.9 42.9L16 42.9M112.12 170.76L112.26 170.8M-24.96 74.32L-24.96 74.48M160 174.82L160.22 174.9M-25.42 74.6L-25.3 74.64M141.16 246.08L141.24 246.22M141.26 228.2L141.4 228.24M97.78 -0.7L97.78 0.7M160.22 175.5L160 175.58M114.96 171.2L115.19 171.28M24.4 65.14L24.24 65.18M143.28 228.2L143.2 228.24M133.94 180.98L133.72 182M141.78 245.76L141.86 245.8M167.56 175.08L167.56 175.32M-25.3 74.16L-25.18 74.2M141.26 245.8L141.18 245.92M-27.42 74.16L-27.3 74.2M-28.02 74.32L-28.02 74.48M112 170.74L112.16 170.78M144 245.76L144.14 245.8M143.8 200.4L144.1 200.4M-28.06 74.4L-28.02 74.52M24.16 67.62L24.2 67.74M144.12 227.78L144.22 227.88M143.5 228.2L143.62 228.24M1.5 308.1L144.5 308.1M24.16 65.78L24.2 65.9M141.78 245.76L141.9 245.8M143.7 228.2L143.62 228.24M24.18 68.12L24.28 68.22M144.26 179.6L144.4 179.6M147.6 179.6L167.6 179.6M115.19 170.73L114.94 170.8M144.14 227.8L144.22 227.92M143.12 228.2L143.2 228.24M149 256.8L163.5 256.8M164.47 256.8L166.4 256.8M147.6 179.6L147.6 180.4M144.12 228.22L144 228.26M143.7 246.2L143.62 246.24M24.16 67.9L24.2 68.02M116.86 209.1L117.62 209.1M24.6 67.78L24.67 68M-25.46 74.6L-25.58 74.64M141.5 245.76L141.62 245.8M112.54 171.2L112.46 171.24M24.64 67.62L24.6 67.74M167.6 179.6L167.6 180.4M1 53.6L1.14 53.6M138.34 185.56L139.86 185.56M-26 74.16L-26.08 74.2M-26.91 74.62L-26.99 74.66M141.5 227.76L141.64 227.8M-27.8 74.14L-27.92 74.18M136 219L136 238.46M136 241.38L136 255M145.3 74.9L146.7 74.9M136 219L144.5 219M141.16 -2.52L141.16 -2.28M141.16 227.92L141.16 228.08M141.16 245.92L141.16 246.08M143.9 227.76L144.02 227.8M167.2 174.82L166.98 174.9M145.3 95.9L146.7 95.9M144.22 228.08L144.14 228.2M141.78 245.76L141.66 245.8M115.32 171.22L115.1 171.29M-19.58 48.88L-18.58 49.66M-27.58 74.6L-27.7 74.64M166.98 174.9L166.84 175.08M132.52 155.7L132.52 156.6M-28.02 74.52L-27.92 74.62M84.38 3.06L84.5 3.12M144.12 245.78L144.22 245.88M-25.16 74.6L-25.3 74.64M-25.04 74.62L-25.2 74.66M11.46 54.98L11.68 56M167.56 175.32L167.42 175.5M108 149.9L128 149.9M166.84 175.32L166.98 175.5M24.16 67.2L24.2 67.28M141.9 228.2L141.78 228.24M141.66 246.2L141.78 246.24M108 149.9L108 153.9M143.62 227.76L143.74 227.8M144.13 246.17L143.9 246.24M9.82 58.72L8.54 59.28M141.5 227.76L141.62 227.8M67.3 191.14L68 191.14M145.3 25.9L146.7 25.9M118.22 -0.7L118.22 0.7M76.1 2.28L75.98 2.34M143.62 183.94L142.62 184.72M164.3 256.53L164.3 258.4M23.92 69.28L24.88 69.28M-28.5 86.4L-28.26 86.4M144.54 195.4L144.54 202.6M104.5 155.7L104.5 189.1M30.5 68.86L30.5 69.1M-26 74.16L-25.92 74.2M147.6 180.4L167.6 180.4M166.98 175.5L167.2 175.58M24.62 68.12L24.52 68.22M-27.3 74.6L-27.42 74.64M143.62 245.76L143.54 245.8M-17.94 52.62L-18.58 53.54M150.7 256.53L150.7 258.4M75.98 2.34L75.9 2.48M144.22 246.08L144.14 246.2M140 -1.5L140 -0.5M140 0.5L140 1.5M-27.62 53.54L-26.62 54.32M144 227.74L143.78 227.81M167.42 174.9L167.56 175.08M112.58 171.2L112.46 171.24M24.2 66.12L24.16 66.2M1 53.6L1 58.4M24.28 68.22L24.4 68.26M-27.42 74.16L-27.5 74.2M-25.7 74.6L-25.58 74.64M101.18 3.06L101.3 3.12M74.28 -2.52L74.28 -2.28M-17.72 51.6L-17.94 52.62M84.62 3.06L84.5 3.12M51.14 95.3L51.14 96M24.64 65.48L24.56 65.62M143.62 245.76L143.74 245.8M-28.5 62.6L-28.26 62.6M24.26 65.2L24.18 65.32M-25.58 74.16L-25.7 74.2M-27.54 74.6L-27.42 74.64M143.54 246.2L143.62 246.24M143.5 246.2L143.62 246.24M10.82 57.94L9.82 58.72M144.26 179.6L144.26 184.4M144.26 219.6L144.26 227.55M144.26 228.55L144.26 239.49M144.26 242.47L144.26 245.45M144.26 246.45L144.26 254.4M112.12 170.76L112.24 170.8M114.74 170.76L114.62 170.8M111.86 171.2L112 171.24M49.1 70.9L49.1 79.09M49.1 96L49.1 108.88M49.1 111.85L49.1 189.1M24.54 68.2L24.4 68.24M144.26 254.4L144.5 254.4M-25.34 48.32L-26.62 48.88M141.86 246.2L141.78 246.24M135.58 184.72L136.86 185.28M112 170.76L112.14 170.8M-20.86 48.32L-19.58 48.88M141.38 246.2L141.5 246.24M-18.58 53.54L-19.58 54.32M75.9 2.48L75.88 2.7M-25.36 74.62L-25.2 74.66M112 170.74L111.84 170.78M24.64 67.2L24.6 67.28M10.82 54.06L11.46 54.98M18 62L18 69.1M143.54 228.2L143.62 228.24M101.3 2.28L101.18 2.34M101.42 3.06L101.3 3.12M76 -1.5L76 -0.5M76 0.5L76 1.5M24.16 65.78L24.2 65.86M24.2 65.66L24.16 65.78M132.56 155.7L132.56 156.6M71.5 108.5L71.5 111.5M141.24 246.22L141.4 246.26M-25.34 54.88L-23.86 55.16M75.9 2.92L75.98 3.06M134.58 183.94L135.58 184.72M24.16 67.62L24.2 67.7M-25.58 74.16L-25.46 74.2M-26.62 54.32L-25.34 54.88M76.1 2.28L76.22 2.34M141.36 228.2L141.5 228.24M118 197.48L118 209.38M67.3 188.86L67.3 191.14M-0.5 121.4L-0.5 122.38M-0.5 157.62L-0.5 158.6M76.22 3.06L76.1 3.12M-17.94 50.58L-17.72 51.6M144.22 246.14L144.12 246.22M9.82 53.28L10.82 54.06M143.74 228.2L143.62 228.24M24.54 65.2L24.62 65.32M11.46 57.02L10.82 57.94M114.74 170.76L114.66 170.8M1.14 57.02L1.78 57.94M-27.8 74.16L-27.66 74.2M24.2 67.54L24.16 67.62M24.16 65.48L24.24 65.62M24.24 65.18L24.16 65.32M144.02 228.2L143.9 228.24M24.16 65.5L24.2 65.62M-27.8 74.14L-27.58 74.21M0.38 86.3L1.14 86.3M-27.94 74.6L-27.8 74.64M115.42 170.88L115.46 171M143.62 245.76L143.7 245.8M160.36 175.08L160.36 175.32M-27.42 74.16L-27.34 74.2M142.62 184.72L141.34 185.28M-0.7 158L1.5 158M24.4 65.16L24.26 65.2M167.76 179.86L167.64 179.92M119.12 -0.7L119.12 0.7M160 174.82L159.78 174.9M115.34 171.2L115.2 171.24M-0.7 122L1.5 122M112 171.2L112.12 171.24M2.78 58.72L4.06 59.28M143.99 227.73L143.76 227.8M23.92 61.52L24.88 61.52M143.8 197.6L144.1 197.6M141.62 246.2L141.5 246.24M126.1 41.6L144.5 41.6M16.7 40.86L16.7 43.14M84.5 2.28L84.62 2.34M159.78 175.5L160 175.58M160.36 175.32L160.22 175.5M89.1 210L90.9 210M145.3 65.1L146.7 65.1M159.64 175.32L159.78 175.5M92.9 2.28L93.02 2.34M-27.5 74.6L-27.42 74.64M-27.08 74.6L-27 74.64M142.2 227.76L142.28 227.8M-25.2 74.14L-25.04 74.18M24.4 65.14L24.56 65.18M24.56 65.18L24.64 65.32M-28.4 54L-28.26 54M141.16 228.08L141.24 228.22M5.54 59.56L7.06 59.56M167.76 179.86L167.88 179.92M139.1 -0.7L139.1 0.7M115.08 170.76L115.2 170.8M24.52 68.22L24.4 68.26M1.78 57.94L2.78 58.72M144.26 183.02L143.62 183.94M141.7 246.2L141.78 246.24M143.9 245.76L144.04 245.8M-28.4 49.2L-28.26 49.2M24.64 65.5L24.6 65.62M141.78 227.76L141.66 227.8M134.58 180.06L133.94 180.98M-23.86 48.04L-25.34 48.32M-28.26 52.62L-27.62 53.54M141.78 227.76L141.86 227.8M-28.4 49.2L-28.4 54M115.22 171.2L115.08 171.24M-23.86 55.16L-22.34 55.16M148.4 260.9L166.4 260.9M-22.34 48.04L-20.86 48.32M111.84 170.78L111.76 170.92M24.62 68.08L24.54 68.2M143.62 245.76L143.5 245.8M135.58 179.28L134.58 180.06M115.46 171L115.42 171.14M-27.68 74.62L-27.8 74.66M24.2 67.5L24.16 67.62M92.9 2.28L92.78 2.34M112.24 171.2L112.12 171.24M143.2 245.76L143.28 245.8M-26.62 48.88L-27.62 49.66M144.04 228.2L143.9 228.24M141.5 245.76L141.36 245.8M-27.84 74.6L-27.7 74.64M112.16 171.22L112 171.26" stroke="var(--K)" stroke-width="0.3"/>
+<path d="M-33.2 -80L-33.2 372M172 -80L172 372" stroke="var(--M)" stroke-width="0.4"/>
+<path d="M-31.5 111.5L-31.5 -1.5L-28.5 -1.5L-28.5 111.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M-1.5 111.5L-28.5 111.5L-28.5 108.5L-1.5 108.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M-5 110.68L-25 110.68" stroke="var(--P)" stroke-width="0.3" stroke-dasharray="1.4 .9"/>
+<path d="M-5 109.32L-25 109.32" stroke="var(--P)" stroke-width="0.3" stroke-dasharray="1.4 .9"/>
+<path d="M-1.5 261.5L-1.5 158L1.5 158L1.5 261.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M-1.5 122L-1.5 108.5L1.5 108.5L1.5 122Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M147.5 -1.5L147.5 25L144.5 25L144.5 -1.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M147.5 66L147.5 74L144.5 74L144.5 66Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M147.5 126L147.5 261.5L144.5 261.5L144.5 126Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M146.68 158L146.68 178" stroke="var(--P)" stroke-width="0.3" stroke-dasharray="1.4 .9"/>
+<path d="M145.32 158L145.32 178" stroke="var(--P)" stroke-width="0.3" stroke-dasharray="1.4 .9"/>
+<path d="M-28.5 -1.5L76 -1.5L76 1.5L-28.5 1.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M140 -1.5L144.5 -1.5L144.5 1.5L140 1.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M-20 -0.68L60 -0.68" stroke="var(--P)" stroke-width="0.3" stroke-dasharray="1.4 .9"/>
+<path d="M-20 0.68L60 0.68" stroke="var(--P)" stroke-width="0.3" stroke-dasharray="1.4 .9"/>
+<path d="M170 178.5L170 261.5L167.6 261.5L167.6 178.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M167.6 261.5L166.4 261.5L166.4 258.5L167.6 258.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M148.4 261.5L147.5 261.5L147.5 258.5L148.4 258.5Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M-28.5 41.1L0.9 41.1L0.9 42.9L-28.5 42.9Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M0.9 42.9L0.9 70L-0.9 70L-0.9 42.9Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M0.9 41.1L16 41.1L16 42.9L0.9 42.9Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M30 41.1L32.9 41.1L32.9 42.9L30 42.9Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M2.4 41.6L30 41.6" stroke="var(--P)" stroke-width="0.3" stroke-dasharray="1.4 .9"/>
+<path d="M2.4 42.41L30 42.41" stroke="var(--P)" stroke-width="0.3" stroke-dasharray="1.4 .9"/>
+<path d="M32.9 42.9L32.9 69.1L31.1 69.1L31.1 42.9Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M0.9 70L0.9 73L-0.9 73L-0.9 70Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M0.9 87L0.9 108.5L-0.9 108.5L-0.9 87Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M0.9 69.1L32 69.1L32 70.9L0.9 70.9Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M32 69.1L50.9 69.1L50.9 70.9L32 70.9Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M50.9 70.9L50.9 80L49.1 80L49.1 70.9Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M50.9 96L50.9 189.1L49.1 189.1L49.1 96Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M1.5 189.1L52 189.1L52 190.9L1.5 190.9Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M68 189.1L117.1 189.1L117.1 190.9L68 190.9Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M90.9 190.9L90.9 193L89.1 193L89.1 190.9Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M90.9 210L90.9 260L89.1 260L89.1 210Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M118.9 155.7L118.9 194.8L117.1 194.8L117.1 155.7Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M118.9 209.8L118.9 260L117.1 260L117.1 209.8Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M72.7 153.9L144.5 153.9L144.5 155.7L72.7 155.7Z" fill="var(--D)" stroke="none" stroke-width="0"/>
+<path d="M-0.44 158L-0.44 122" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M0.44 158L0.44 122" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M1.5 158L-1.5 158" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M1.5 122L-1.5 122" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M146.44 25L146.44 66" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M145.56 25L145.56 66" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M144.5 25L147.5 25" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M144.5 66L147.5 66" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M146.44 74L146.44 95" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M145.56 74L145.56 95" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M144.5 74L147.5 74" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M144.5 95L147.5 95" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M146.44 95L146.44 126" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M145.56 95L145.56 126" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M144.5 95L147.5 95" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M144.5 126L147.5 126" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M76 -0.44L140 -0.44" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M76 0.44L140 0.44" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M76 1.5L76 -1.5" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M140 1.5L140 -1.5" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M144.5 260.44L118.9 260.44" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M144.5 259.56L118.9 259.56" stroke="var(--C)" stroke-width="0.22"/>
+<path d="M144.5 259.1L144.5 260.9" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M118.9 259.1L118.9 260.9" stroke="var(--L)" stroke-width="0.12"/>
+<path d="M126.5 58.7L144.5 58.7" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M126.5 53.1L144.5 53.1" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M126.5 47.5L144.5 47.5" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M126.5 41.9L144.5 41.9" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M126.5 36.3L144.5 36.3" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M126.5 30.7L144.5 30.7" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M126.5 25.1L144.5 25.1" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M126.5 19.5L144.5 19.5" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M126.5 1.5L126.5 19.5" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M120.9 1.5L120.9 19.5" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M115.3 1.5L115.3 19.5" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M109.7 1.5L109.7 19.5" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M104.1 1.5L104.1 19.5" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M98.5 1.5L98.5 19.5" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M92.9 1.5L92.9 19.5" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M87.3 1.5L87.3 19.5" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M81.7 1.5L81.7 19.5" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M76.1 1.5L76.1 19.5" stroke="var(--D)" stroke-width="0.16"/>
+<path d="M126.5 19.5L126.5 58.7" stroke="var(--D)" stroke-width="0.25"/>
+<path d="M76.1 19.5L126.5 19.5" stroke="var(--D)" stroke-width="0.25"/>
+<path d="M135.5 59.7L135.5 10.5L77.1 10.5" fill="none" stroke="var(--A)" stroke-width="0.22"/>
+<path d="M77.1 10.5L79.5 9.5L79.5 11.5Z" fill="var(--A)" stroke="var(--A)" stroke-width="0.1"/>
+<circle cx="135.5" cy="59.7" r="0.7" fill="var(--A)" stroke="var(--A)" stroke-width="0.2"/></g><text x="315" y="364" class="room" text-anchor="middle">MEZANINO</text><text x="527" y="437" class="room" text-anchor="middle">FAIXA</text><text x="298" y="444" class="room" text-anchor="middle">LAVABO</text><text x="234" y="522" class="room" text-anchor="middle">BANHO</text><text x="326" y="630" class="room" text-anchor="middle">QUARTO</text><text x="471" y="713" class="room" text-anchor="middle">COPA</text><text x="370" y="860" class="room" text-anchor="middle">SUÍTE</text><text x="508" y="837" class="room" text-anchor="middle" transform="rotate(-90 508 837)">CLOSET</text><text x="570" y="796" class="room" text-anchor="middle" transform="rotate(-90 570 796)">BANHO</text><text x="423" y="594" class="room" text-anchor="middle" transform="rotate(-90 423 594)">CORREDOR</text><text x="435" y="971" class="room" text-anchor="middle">SACADA</text><text x="635" y="814" class="room" text-anchor="middle" transform="rotate(-90 635 814)">TÉCNICA</text><text x="522" y="548" class="room" text-anchor="middle">VÃO DUPLO</text><rect x="607" y="711" width="26" height="16" class="quadro"/><text x="604" y="722" class="quadrolbl" text-anchor="end">QDCA</text>`;
+function baseT(){return BASE_T}
+function baseS(){return BASE_S}
 function sym(p){
  const c='var(--sym)';
  switch(p.s){
@@ -532,6 +510,7 @@ function sym(p){
   case 'esg': return `<circle cx="${p.x}" cy="${p.y}" r="6" fill="var(--bp-blue)" stroke="${c}" stroke-width="1.6" stroke-dasharray="2.6 2"/><circle cx="${p.x}" cy="${p.y}" r="2" fill="${c}"/>`;
   case 'ralo':return `<rect x="${p.x-9}" y="${p.y-3.5}" width="18" height="7" fill="var(--bp-blue)" stroke="${c}" stroke-width="1.5"/><line x1="${p.x-5}" y1="${p.y-3.5}" x2="${p.x-5}" y2="${p.y+3.5}" stroke="${c}" stroke-width="1"/><line x1="${p.x}" y1="${p.y-3.5}" x2="${p.x}" y2="${p.y+3.5}" stroke="${c}" stroke-width="1"/><line x1="${p.x+5}" y1="${p.y-3.5}" x2="${p.x+5}" y2="${p.y+3.5}" stroke="${c}" stroke-width="1"/>`;
   case 'pru': return `<circle cx="${p.x}" cy="${p.y}" r="7" fill="var(--bp-blue)" stroke="${c}" stroke-width="1.7"/><line x1="${p.x-4.6}" y1="${p.y-4.6}" x2="${p.x+4.6}" y2="${p.y+4.6}" stroke="${c}" stroke-width="1.4"/><line x1="${p.x-4.6}" y1="${p.y+4.6}" x2="${p.x+4.6}" y2="${p.y-4.6}" stroke="${c}" stroke-width="1.4"/>`;
+  case 'cx':  return `<rect x="${p.x-6}" y="${p.y-6}" width="12" height="12" fill="var(--bp-blue)" stroke="${c}" stroke-width="1.7"/><rect x="${p.x-3}" y="${p.y-3}" width="6" height="6" fill="none" stroke="${c}" stroke-width="1.1"/>`;
   case 'mnf': return `<rect x="${p.x-11}" y="${p.y-5}" width="22" height="10" fill="var(--bp-blue)" stroke="${c}" stroke-width="1.8"/><line x1="${p.x-6}" y1="${p.y+5}" x2="${p.x-6}" y2="${p.y+9}" stroke="${c}" stroke-width="1.2"/><line x1="${p.x}" y1="${p.y+5}" x2="${p.x}" y2="${p.y+9}" stroke="${c}" stroke-width="1.2"/><line x1="${p.x+6}" y1="${p.y+5}" x2="${p.x+6}" y2="${p.y+9}" stroke="${c}" stroke-width="1.2"/>`;
   case 'eqh': return `<rect x="${p.x-10}" y="${p.y-7}" width="20" height="14" rx="2" fill="var(--bp-blue)" stroke="${c}" stroke-width="1.7"/><circle cx="${p.x}" cy="${p.y}" r="3.4" fill="none" stroke="${c}" stroke-width="1.2"/>`;
  }
@@ -543,7 +522,7 @@ const GRUPOS = {
   hid:[['AF','Água fria'],['AQ','Água quente'],['ESG','Esgoto'],['PLU','Pluvial']]
 };
 const SET = { ele:CIRC, hid:CIRC_HID };
-const VB  = '170 215 520 800';
+const VB  = {t:'170 95 520 1062',s:'170 215 520 800'};
 const sel = { ele:'ALL', hid:'ALL' };
 
 function ptG(c,p){
@@ -557,7 +536,7 @@ function desenha(fase, pav){
     for(const p of c.pts)       if(p.f===pav) g += ptG(c,p);
   }
   document.getElementById(`pl-${fase}-${pav}`).innerHTML =
-    `<svg viewBox="${VB}" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+    `<svg viewBox="${VB[pav]}" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
 }
 function coluna(fase, pav){
   const flag = c => c.dr ? (fase==='ele' ? ' · <span class="flag">DR</span>' : ' · <span class="flag">RADIER</span>') : '';
@@ -569,7 +548,7 @@ function coluna(fase, pav){
     h += `<h2>${t}</h2>`;
     for(const c of g){
       const n = c.pts.filter(p=>p.f===pav).length;
-      h += `<button class="circ" data-f="${fase}" data-id="${c.id}"><b>${c.id} · ${c.nome}</b>`+
+      h += `<button class="circ" data-f="${fase}" data-id="${c.id}"><b>${c.id} · ${c.nome}</b>${c.novo?`<small class="nv">${c.novo}</small>`:""}`+
            `<small>${c.disj} · ${c.cabo}${flag(c)}${n?` · ${n} pt`:' · —'}</small></button>`;
     }
   }

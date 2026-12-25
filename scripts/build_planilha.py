@@ -65,10 +65,10 @@ for col, w in zip('ABCD', (34, 20, 20, 46)):
 n = len(etapas) + 1
 linhas = [
     ('INDICADOR', 'VALOR', '', 'OBSERVAÇÃO'),
-    ('Área construída', 183, 'm²', 'térreo 75 + garagem 27,5 + superior 62 + extensão 18'),
+    ('Área construída', 216.8, 'm²', 'faces externas: térreo 77,8 + garagem 28,7 + lavanderia 4,7 + superior 87,1 + sacada 18,6 (eram 183 por outra contagem)'),
     ('Estimativa — faixa baixa', f'=SUM(Etapas!C3:C{n + 1})', '', 'soma das 13 etapas'),
     ('Estimativa — faixa alta', f'=SUM(Etapas!D3:D{n + 1})', '', 'soma das 13 etapas'),
-    ('Custo/m² — baixo', '=B7/B6', '', 'referência CUB-SP R8-N: R$ 2.129,86'),
+    ('Custo/m² — baixo', '=B7/B6', '', 'faixa de custo antiga sobre a área nova: recotar · CUB-SP R8-N R$ 2.129,86'),
     ('Custo/m² — alto', '=B8/B6', '', 'diferença = sistemas premium (bomba de calor, automação, resinados)'),
     ('Total cotado/contratado', f'=SUM(Cotações!K2:K{max(len(cots) + 1, 2)})', '', 'soma de tudo lançado no site'),
     ('  ├ material', f'=SUMIF(Cotações!C2:C{max(len(cots) + 1, 2)},"<>mão de obra",Cotações!K2:K{max(len(cots) + 1, 2)})', '', ''),
@@ -95,20 +95,22 @@ ws['B16'].number_format = PCT
 ws['A19'] = 'SISTEMA CONSTRUTIVO (revisão atual)'
 ws['A19'].font = Font(name='Arial', size=11, bold=True, color=AZUL)
 sist = [
-    ('Paredes estruturais', 'Monolev ~320 m² líquidos — perímetro + estruturais do térreo (divisa da garagem, testada)'),
-    ('Divisórias em Lightwall', 'Lightwall 2P 90 mm ~100 m²: todo o pav. superior (conceito mezanino) + caixas do lavabo e do banheiro do térreo — nenhuma delas é estrutural'),
-    ('Lajes', 'Vigotas + EPS ~86 m² — SÓ pisos (superior, extensão, técnica). Não há laje de forro.'),
-    ('Forro', 'Madeira acompanhando o telhado ~45 m² (mezanino + vão duplo) · gesso+EPS nivelado ~47 m² (demais)'),
-    ('Cobertura', '3 treliças galvanizadas a fogo @3,25 m (banzos paralelos h=0,40, degrau triangulado) + terças Ue 100 · ~1,0 t'),
-    ('Faixa NE (1,20)', 'Da fachada ao fundo: portinha (0,80) · Luz 1 = jardim de inverno c/ parede verde e janelão 3,50 (4,10) · PAREDE CEGA · Luz 2 = varal (4,10) · lavanderia + área técnica acima (4,00, único trecho coberto até a divisa)'),
-    ('Fundação', 'Radier ~103 m²'),
-    ('Exaustão da ilha', 'Plenum no forro c/ 2 frestas lineares de 30 mm + luz integrada · 1.100 m³/h · duto Ø250 · motor inline REMOTO na área técnica (32-38 dB(A) na cozinha) · liga sozinho pelo consumo do circuito do Invisacook'),
-    ('Área técnica', 'ABERTA (sem porta, só portão-gradil) — garante ar para a bomba de calor · acesso por escada marinheiro na parede da Luz 2 · equipamentos em IP65'),
-    ('Pluviais', 'Calhas retangulares 150×100 nas 2 bordas longas (i=0,5% p/ o fundo) + 2 condutores Ø100 · I=172 mm/h · 108 m² de captação · rufos em chapa galv. #24'),
-    ('Cisterna', 'Água de chuva 5.000 L na parede do fundo (SE) c/ first flush de 216 L e filtro · 121 m³/ano de potencial · rede não potável separada, em tubo roxo'),
-    ('Reservação potável', 'NO SOLO (3.000 L) + pressurizador com inversor — a caixa elevada na área técnica daria 340 kgf/m² contra 150 da NBR 6120'),
-    ('Muro de divisa', 'Pré-moldado (placa de concreto) 210 m² — 2 laterais (30,00 m cada, SO/viela + NE/vizinho) + fundo (10,00 m, SE) · h=3,00 m · frente (NO) sem muro (condomínio fechado)'),
-    ('Térreo — faixa SO', 'Lavabo 1,50 × 1,50 no canto da garagem c/ o corredor (janela p/ o corredor) · despensa (1,50 × 1,10) + bancada + banheiro completo (1,50 × 2,50, sem box) no fundo, porta ÚNICA p/ a área gourmet'),
+    ('Paredes estruturais', 'Monolev 150 mm, 276 m² líquidos medidos no modelo: perímetro e garagem'),
+    ('Divisórias', 'Lightwall 90 mm, 111 m² medidos: todo o superior, com o lavabo novo, mais as caixas do lavabo e do banheiro do térreo. Não são estruturais'),
+    ('Lajes', 'Vigotas + EPS: 87 m² de piso no superior, com a faixa do mezanino de 3,50 m, mais 18 m² de sacada. Não há laje de forro'),
+    ('Escada', 'Em L na parede da frente: 8 + 10 espelhos de 17,5 cm, patamar 0,90 × 0,90 a 1,40 m'),
+    ('Forro', 'Madeira acompanhando o telhado, cerca de 45 m² (mezanino e vão duplo) · gesso nivelado, cerca de 55 m² (demais)'),
+    ('Cobertura', '4 treliças galvanizadas a fogo, terças Ue 100, telha branca com núcleo de 50 mm, 145 m². Sem cálculo final'),
+    ('Faixa NE (1,20 m)', 'Jardim de inverno com parede verde e acesso pela sala · varal · lavanderia com a área técnica em cima'),
+    ('Fundação', 'Radier de 130 m² no desenho, sem cálculo e sem sondagem'),
+    ('Tubo canadense', 'Três circuitos Ø200 de 24,3 m no gramado do fundo, coleta Ø300 e dois troncos sob o radier até a sala · 600 m³/h propostos'),
+    ('Exaustão da ilha', 'Plenum no forro com 2 frestas de 30 mm e luz integrada · 1.100 m³/h · duto Ø250 · motor remoto na área técnica'),
+    ('Área técnica', 'Aberta, com portão-gradil e escada marinheiro · bomba de calor, boiler, manifolds, quadro QDCA e condensadora'),
+    ('Pluviais', 'Calhas 150 × 100 com 0,5% para o fundo, três descidas Ø100, 143 m² de captação, chuva de 172 mm/h'),
+    ('Cisterna', 'Água de chuva, 5.000 L enterrados no fundo · descarte de 286 L e filtro · rede roxa separada'),
+    ('Reservação potável', '3.000 L enterrados na frente + pressurizador com inversor. Na laje da técnica passaria da carga da NBR 6120'),
+    ('Muro de divisa', 'Pré-moldado, 210 m²: 2 laterais de 30,00 m e fundo de 10,00 m, h = 3,00 m. Frente sem muro'),
+    ('Térreo, lado SO', 'Lavabo 1,50 × 1,50 · despensa em marcenaria · banheiro 1,50 × 2,50, com porta só para a varanda'),
 ]
 for i, (a, b) in enumerate(sist, start=20):
     ws.cell(row=i, column=1, value=a).font = Font(name='Arial', size=9, bold=True, color=AZUL2)
@@ -117,13 +119,14 @@ for i, (a, b) in enumerate(sist, start=20):
     c.alignment = Alignment(wrap_text=True, vertical='top')
     ws.row_dimensions[i].height = 24
 
-ws['A29'] = 'COMO USAR'
-ws['A29'].font = Font(name='Arial', size=11, bold=True, color=AZUL)
-ws['A30'] = ('Esta planilha é um EXPORT do painel de obra e é regerada a cada cotação lançada no site. '
+uso = 20 + len(sist) + 1   # antes ficava fixo na linha 29 e escondia quatro linhas do sistema construtivo
+ws[f'A{uso}'] = 'COMO USAR'
+ws[f'A{uso}'].font = Font(name='Arial', size=11, bold=True, color=AZUL)
+ws[f'A{uso + 1}'] = ('Esta planilha é um EXPORT do painel de obra e é regerada a cada cotação lançada no site. '
              'Edições feitas aqui serão perdidas na próxima geração — lance tudo pelo site '
              '(pvizioli.github.io/projeto_casa_pedro) para que vire commit e volte para cá.')
-ws['A30'].font = Font(name='Arial', size=9, italic=True, color=AMBAR)
-ws.merge_cells('A30:D32'); ws['A30'].alignment = Alignment(wrap_text=True, vertical='top')
+ws[f'A{uso + 1}'].font = Font(name='Arial', size=9, italic=True, color=AMBAR)
+ws.merge_cells(f'A{uso + 1}:D{uso + 3}'); ws[f'A{uso + 1}'].alignment = Alignment(wrap_text=True, vertical='top')
 
 # ============================ 2 · ETAPAS ============================
 ws = wb.create_sheet('Etapas')
@@ -255,6 +258,12 @@ revs = [
     ('21/12/2026', 'REVISÃO 01 · Suíte e sacada num ambiente só; banheiro da suíte com parede de vidro; closet aberto para a sacada; copa do outro lado do corredor', 'Suíte 32,5 m² · 4ª treliça e quadro de topo no balanço (validar no estrutural)'),
     ('21/12/2026', 'REVISÃO 01 · Telhado +15 cm e água NE 18% → 8% para a treliça passar acima dos forros; calha embutida na divisa da viela', 'Forro 2,70 nos dormitórios · telha 100 → 145 m² (medido) · calhas 26 → 32 m'),
     ('21/12/2026', 'REVISÃO 01 · Despensa sem parede, em marcenaria; churrasqueira na faixa NE com chaminé externa; janela alta no mezanino', '4 itens novos (IT166 a IT169) · erros e pendências na F-15'),
+    ('25/12/2026', 'REVISÃO 02 · Mezanino com faixa de 3,50 m até a parede NE; escada em L na parede da frente; lavabo no mezanino', 'Superior 78,7 → 87,1 m² · laje 79 → 87 m² · ver F-03, F-07 e F-10'),
+    ('25/12/2026', 'REVISÃO 02 · Vidros da frente com topo em 5,60; J3 a J6 no lugar do janelão da área de luz, com acesso ao jardim', 'Frente 14,7 m² · lado NE 15,8 m² · ver F-11'),
+    ('25/12/2026', 'REVISÃO 02 · Ilha 2,80 → 2,40 m', 'Passagem de 0,995 m até o banheiro da varanda · cooktop anda 0,22 m no radier'),
+    ('25/12/2026', 'REVISÃO 02 · Tubo canadense no gramado, com duas saídas de ar na sala', '72,9 m de Ø200 · cava de cerca de 130 m³ · troncos entram antes do radier · itens IT170 a IT174'),
+    ('25/12/2026', 'REVISÃO 02 · Reservas enterradas, porta garagem-flex, duto de roupa suja, bandeiras, telas externas, circuitos C20 a C24 e DR revistos', 'Itens IT175 a IT181 · condensadora saiu do poço de luz'),
+    ('25/12/2026', 'REVISÃO 02 · Quantidades de parede, laje e radier medidas no modelo', 'Monolev 320 → 276 m² · Lightwall 95 → 111 m² · radier 103 → 130 m² · faixas de custo NÃO foram recotadas'),
 ]
 for i, (d, a, imp) in enumerate(revs):
     corpo(ws, 3 + i, [d, a, imp])

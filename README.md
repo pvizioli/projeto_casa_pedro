@@ -9,12 +9,16 @@ Cada gravação feita pelo site vira um **commit** nos arquivos `dados/*.json`.
 ```
 projeto_casa_pedro/
 ├── index.html            → painel: régua de obra, etapas, cotações, comparativo
-├── blueprints.html       → caderno de 15 pranchas (F-01 a F-15) + índice lateral
+├── blueprints.html       → caderno R02, 24 folhas A2 (F-00 a F-23), gerado do 3D
+├── blueprints-r01.html   → caderno da Revisão 01, guardado para comparação
+├── caderno-q22-l8-r02.pdf → o mesmo caderno em PDF vetorial A2
+├── img/pranchas/         → imagens do 3D usadas nas folhas
 ├── circuitos.html        → instalações: E-01 a E-03 (elétrica), H-01 a H-03 (hidráulica)
 ├── modelo-3d.html        → casa em 3D com luz calculada: caminhar, passeio, fotos
-├── modelo-3d-mobiliado.html → maquete anterior, com móveis
+├── modelo-3d-mobiliado.html → abre o modelo 3D com a camada de móveis ligada
 ├── modelo/               → geometria, luz, texturas e fotos do 3D
 ├── ferramentas/render/   → gerador da casa em 3D (Python + Blender)
+├── ferramentas/pranchas/ → gerador das folhas, das instalações e da conferência
 ├── css/estilo.css
 ├── js/
 │   ├── github.js         → leitura/escrita via API do GitHub (pvizioli/projeto_casa_pedro)
@@ -31,14 +35,13 @@ projeto_casa_pedro/
 
 ## Modelo 3D
 
-`modelo-3d.html` mostra a casa construída, sem móveis, com luz calculada por traçado de raios
+`modelo-3d.html` mostra a casa construída, com ou sem móveis, com luz calculada por traçado de raios
 (Blender/Cycles) gravada na geometria e sol em tempo real por cima.
 
 - **Por fora / Entrar / Passeio**: girar a casa, caminhar (paredes, portas e escada valem) ou passeio guiado de 1 minuto.
 - **Manhã / Tarde / Noite**: sol de São Paulo em 21 de julho, e as lâmpadas do projeto.
-- **Camadas**: pavimentos, estrutura, corte, telhado, cobogó, muro, vegetação e nomes.
-- **Fotos**: 14 imagens finais em `modelo/fotos/`.
-- `modelo-3d-mobiliado.html`: a maquete anterior, com móveis.
+- **Camadas**: pavimentos, estrutura, corte, telhado, cobogó, muro, vegetação, nomes, móveis e o que fica enterrado (tubo canadense e reservas).
+- **Fotos**: 17 imagens finais em `modelo/fotos/`.
 
 Tudo é local (three.js r186 em `js/vendor`), cerca de 7 MB na primeira abertura. Para mudar uma medida,
 edite `ferramentas/render/casa.py` (o 3D e as pranchas saem dele) e siga o `LEIA-ME.md` da mesma pasta.
@@ -88,8 +91,8 @@ O site fica em `https://SEU_USUARIO.github.io/projeto_casa_pedro/`.
 Cada folha de planta tem a lista de circuitos ao lado — clicar isola os pontos daquele circuito
 na planta. O botão ⎙ gera o PDF A4 das 6 folhas em tema claro.
 
-Para editar: os dados ficam nos arrays `CIRC` (elétrica) e `CIRC_HID` (hidráulica) dentro do
-próprio arquivo. Cada ponto é `{f:'t'|'s', x, y, s:símbolo, l:rótulo}`; `rts` são os trechos
+Para editar: os pontos ficam em `ferramentas/pranchas/pontos.py`, em metros. Rode `circuitos.py` para
+regerar a página e `gera.py --site` para as folhas F-15 a F-21. Cada ponto é `{f:'t'|'s', x, y, s:símbolo, l:rótulo}`; `rts` são os trechos
 de eletroduto/tubulação desenhados. Circuitos com `dr:true` aparecem marcados — na elétrica
 como **DR 30 mA**, na hidráulica como **ponto sem retorno (radier)**.
 

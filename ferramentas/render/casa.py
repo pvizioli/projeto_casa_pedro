@@ -5,6 +5,23 @@ ySO=lambda X:6.55+0.22*X
 yNE=lambda X:6.53-0.08*(X-4)
 topo=lambda X: ySO(X) if X<4 else yNE(X)
 wood=lambda X: topo(X)-AL
+# ---------- REVISÃO 02 (25/12/2026): medidas novas num lugar só; 3D, pranchas e quantitativos leem daqui ----------
+FX=3.50                                   # largura da faixa nova do mezanino (Z da borda voltada para o vão)
+N1,N2=8,10; DH=P2/(N1+N2); RUN=.28        # escada em L: 8 + 10 espelhos de 17,5 cm, piso 28 cm
+EX2=7.225; EX1=EX2-.90; EZ1=.075; EZ2=EZ1+.90   # patamar 0,90 x 0,90 no canto NE da frente
+YPAT=N1*DH                                # patamar a 1,40
+ZPE=EZ2+(N1-1)*RUN; XCH=EX1-(N2-1)*RUN    # pé da escada (Z) e chegada no mezanino (X)
+ZAB=2.10                                  # recorte da laje sobre o lance 1: até onde falta altura livre
+LV=dict(x=1.60,z0=2.10,z1=3.50,pa=.80,pb=1.50)   # lavabo do mezanino (eixos) e porta
+IL=dict(x0=2.54,x1=4.94,z0=10.0,z1=11.30,cuba=(2.89,3.64,10.38,10.88),coc=(4.02,4.50))   # ilha 2,40 x 1,30
+JNE=dict(j1a=(1.25,2.03,.15,2.55),j1b=(2.17,3.30,.15,2.55),j2=(1.25,3.30,3.30,5.0),j3=(3.70,4.75,.15,5.0),j4=(4.75,6.30,3.30,5.0))   # vidros NE (z0,z1,y0,y1)
+JNO=dict(x0=3.8,x1=7.0,y0=1.0,y1=5.60,h=(2.0,P2,5.0))
+VBC=(7.76,3.53)                            # VM6 (z) e VM7 (x): bordas da laje do quarto, corredor e copa
+VMZ=(FX-.05,ZAB+.05)                      # vigas da faixa (posição proposta): VM1 na borda do vão, VM2 na borda do recorte
+TB=dict(xm=-.60,xc=7.50,xa=-.20,xb=7.10,z0=16.6,p=.80,n=3,D=.20,cap=(2.2,24.0),yf=-1.45,yc=-1.94,tx=(5.45,5.85),ne=(4.95,5.85,.12,.37),bc=(3.575,3.975,2.05,3.35,.45),bcg=(2.10,2.90,.08,.33),poco=(7.50,23.6))   # tubo canadense
+CIS=dict(chuva=(4.0,6.3,23.4,25.4,-2.35),potavel=(5.9,8.4,-3.85,-1.85,-2.10))     # reservas enterradas
+DR=(7.375,7.675,9.80,10.10)               # duto de roupa suja
+PAR=[]; BOX=[]                            # registro de paredes e caixas, lido pelas pranchas
 M={}          # (camada,material,modo) -> dict(v,f,uv,sm)
 MAPA=dict(paredes=[],pisos=[])
 LUZES=[]      # luminárias p/ a noite: (tipo,x,y,z,sx,sz,potencia)
@@ -31,7 +48,7 @@ def vira(verts,f,ref):
 def quadr(c,m,pts,ref,modo='L'): faces(c,m,list(pts),[vira(pts,[0,1,2,3],ref)],modo)
 def quad(c,m,a,b,cc,d,modo='L',giro=False): faces(c,m,[a,b,cc,d],[[0,1,2,3]],modo,giro=giro)
 def caixa(c,m,x1,x2,y1,y2,z1,z2,modo='L',sem='',giro=False):
-    x1,x2=sorted((x1,x2)); y1,y2=sorted((y1,y2)); z1,z2=sorted((z1,z2))
+    x1,x2=sorted((x1,x2)); y1,y2=sorted((y1,y2)); z1,z2=sorted((z1,z2)); BOX.append((c,m,x1,x2,y1,y2,z1,z2))
     v=[(x1,y1,z1),(x2,y1,z1),(x2,y1,z2),(x1,y1,z2),(x1,y2,z1),(x2,y2,z1),(x2,y2,z2),(x1,y2,z2)]
     F=dict(b=[0,1,2,3],t=[4,7,6,5],f=[0,4,5,1],k=[2,6,7,3],e=[3,7,4,0],d=[1,5,6,2])   # b baixo t topo f z- k z+ e x- d x+
     faces(c,m,v,[f for k,f in F.items() if k not in sem],modo,giro=giro)
@@ -76,8 +93,9 @@ def parede(c,x1,z1,x2,z2,ya,yb,vaos=(),t=.15,mat='pintura',mat2=None,e0=0,e1=0,c
     """mat = lado esquerdo do sentido (normal n), mat2 = lado direito. yb pode ser função de X (perfil do telhado)."""
     mat2=mat2 or mat; L0=math.hypot(x2-x1,z2-z1); ux,uz=(x2-x1)/L0,(z2-z1)/L0; nx,nz=uz,-ux
     s0,s1=-e0,L0+e1; tf=yb if callable(yb) else (lambda X:yb)
+    PAR.append(dict(c=c,x1=x1,z1=z1,x2=x2,z2=z2,ya=ya,yb=tf,t=t,s0=s0,s1=s1,vaos=[dict(v) for v in vaos],mat=mat,mat2=mat2,L=L0))
     andar='s' if c=='superior' else 't'
-    if mapa: MAPA['paredes'].append(dict(a=andar,x1=x1,z1=z1,x2=x2,z2=z2,t=t,vaos=[dict(a=v['a'],b=v['b'],y0=v['y0'],y1=v['y1'],v=bool(v.get('v')),l=v.get('lado',1),pv=v.get('piv',0),p=v.get('p',0),co=v.get('corr',0),ab=v.get('abre',82)) for v in vaos]))
+    if mapa: MAPA['paredes'].append(dict(a=andar,x1=x1,z1=z1,x2=x2,z2=z2,t=t,vaos=[dict(a=v['a'],b=v['b'],y0=v['y0'],y1=v['y1'],v=bool(v.get('v')),l=v.get('lado',1),pv=v.get('piv',0),p=v.get('p',0),co=v.get('corr',0),ab=v.get('abre',82),ps=v.get('ps',0),id=v.get('id','')) for v in vaos]))
     S=sorted({round(s,4) for s in [s0,s1,*cortes]+[q for v in vaos for q in(v['a'],v['b'])] if s0-1e-6<=s<=s1+1e-6})
     Xs=lambda s:x1+ux*s; tops=[(tf(Xs(S[i]+1e-4)),tf(Xs(S[i+1]-1e-4))) for i in range(len(S)-1)]
     mt=min(min(q) for q in tops)
@@ -121,6 +139,11 @@ def caixal(c,m,o,u,n,s0,s1,y0,y1,l0,l1,modo='V'):
 def esquadria(c,o,u,n,v,t,ya,yb):
     a,b,y0,y1=v['a'],v['b'],max(v['y0'],ya),min(v['y1'],yb); tipo=v.get('v')
     if y1-y0<.05 or v.get('p'): return
+    if v.get('lv'):                    # bandeira ventilada: aletas fixas que deixam o ar passar com a porta fechada
+        for s0,s1,q0,q1 in((a,a+.03,y0,y1),(b-.03,b,y0,y1),(a+.03,b-.03,y0,y0+.03),(a+.03,b-.03,y1-.03,y1)): caixal(c,'esquadria',o,u,n,s0,s1,q0,q1,-.045,.045)
+        k=y0+.05
+        while k<y1-.04: caixal(c,'esquadria',o,u,n,a+.03,b-.03,k,k+.008,-.035,.035); k+=.045
+        return
     if tipo:
         vid='vidroFosco' if v.get('f') else 'vidro'; e=.045; d=.07; full0=v['y0']>=ya-1e-4; full1=v['y1']<=yb+1e-4; r=v.get('rec',0)
         C=lambda s0,s1,q0,q1,l0=-d/2,l1=d/2,m='esquadria': caixal(c,m,o,u,n,s0,s1,q0,q1,l0+r,l1+r)
@@ -137,11 +160,19 @@ def esquadria(c,o,u,n,v,t,ya,yb):
                 C(p+.05,q-.05,y0+e,y0+e+.07,off-.016,off+.016); C(p+.05,q-.05,y1-e-.05,y1-e,off-.016,off+.016)
             elif i: C(p-e/2,p+e/2,y0+(e if full0 else 0),y1-(e if full1 else 0))
             pl=lambda s,y:(o[0]+u[0]*s+n[0]*(off+r),y,o[1]+u[1]*s+n[1]*(off+r))
-            if i in v.get('bas',()):      # folha maxim-ar aberta p/ fora
-                gg=math.radians(24); hh=y1-e-(y0+e); pb=lambda s_,k:(o[0]+u[0]*s_+n[0]*math.sin(gg)*k*hh,y1-e-math.cos(gg)*k*hh,o[1]+u[1]*s_+n[1]*math.sin(gg)*k*hh); a1,b1=p+e*.6,q-e*.6
-                quad(c,vid,pb(a1,1),pb(b1,1),pb(b1,0),pb(a1,0),'G')
-                for (m1,m2) in((pb(a1,0),pb(a1,1)),(pb(b1,0),pb(b1,1)),(pb(a1,1),pb(b1,1))): barra(c,'esquadria',m1,m2,.032)
-            else: quad(c,vid,pl(p,y0),pl(q,y0),pl(q,y1),pl(p,y1),'G')
+            lin=[v['y0'],*sorted(v.get('h',[])),v['y1']]
+            for j in range(len(lin)-1):
+                r0,r1=max(lin[j],y0),min(lin[j+1],y1)
+                if r1-r0<.04: continue
+                if i in v.get('bas',()) or (i,j) in v.get('ab',()):      # folha maxim-ar aberta p/ fora
+                    gg=math.radians(v.get('ang',22)); t1=r1-e*.75; hh=t1-(r0+e*.75); pb=lambda s_,k:(o[0]+u[0]*s_+n[0]*(r+math.sin(gg)*k*hh),t1-math.cos(gg)*k*hh,o[1]+u[1]*s_+n[1]*(r+math.sin(gg)*k*hh)); a1,b1=p+e*.6,q-e*.6
+                    quad(c,vid,pb(a1,1),pb(b1,1),pb(b1,0),pb(a1,0),'G')
+                    for (m1,m2) in((pb(a1,0),pb(a1,1)),(pb(b1,0),pb(b1,1)),(pb(a1,1),pb(b1,1)),(pb(a1,0),pb(b1,0))): barra(c,'esquadria',m1,m2,.036)
+                else:
+                    quad(c,vid,pl(p,r0),pl(q,r0),pl(q,r1),pl(p,r1),'G')
+                    if (i,j) in v.get('giro',()):                       # folha de abrir: quadro próprio e puxador
+                        for (s0,s1,q0,q1) in((p+e,p+e+.06,r0+e,r1-e/2),(q-e-.06,q-e,r0+e,r1-e/2),(p+e+.06,q-e-.06,r0+e,r0+e+.08),(p+e+.06,q-e-.06,r1-e/2-.06,r1-e/2)): C(s0,s1,q0,q1,-.022,.022)
+                        C(p+e+.02,p+e+.04,r0+.95,r0+1.25,-.075,-.055,'inox'); C(p+e+.02,p+e+.04,r0+.97,r0+.99,-.075,-.02,'inox'); C(p+e+.02,p+e+.04,r0+1.21,r0+1.23,-.075,-.02,'inox')
         if v.get('peit') and full0:   # pingadeira
             C(a-.03,b+.03,y0-.025,y0,t/2-.05-r,t/2+.035-r,'pingadeira')
     elif y0<=ya+.05:
@@ -166,27 +197,29 @@ H=.075; h=.045
 # =============================== PAREDES MONOLEV ===============================
 # sentido escolhido p/ que 'mat' (lado n=(uz,-ux)) seja a face externa
 perim(-1.5,5.5,-1.5,0,[],lambda X:ySO(-1.5)+.13,e0=H,e1=H,mat='reboco',mat2='pintura')
-parede('terreo',3.5,5.5,-1.5,5.5,0,P2,[dict(a=3.95,b=4.70,y0=0,y1=2.1,abre=0,lado=1)],e0=H,e1=-H,mat='pintura',mat2='pintura')
-parede('superior',0,5.5,-1.5,5.5,P2,lambda X:ySO(X)+.02,[dict(a=.25,b=1.25,y0=4.80,y1=5.40,v=1,f=1,n=1,peit=0)],e0=-H,e1=-H,mat='pintura',mat2='reboco')
-perim(0,13,0,5.5,[dict(a=6.15,b=7.15,y0=1.6,y1=2.2,v=1,f=1,n=1,peit=1),dict(a=.75,b=1.75,y0=1.6,y1=2.2,v=1,f=1,n=1,peit=1),
-   dict(a=5.10,b=6.90,y0=4.15,y1=5.35,v=1,n=2,corr=1,peit=1)],lambda X:ySO(0)+.02,e0=(H,H),e1=(-H,H),mat='reboco',mat2='pintura')
-perim(7.3,0,7.3,13,[dict(a=1.25,b=4.75,y0=.15,y1=5.0,v=1,n=3,h=[2.45],peit=1),dict(a=8,b=9,y0=1.25,y1=2.30,v=1,n=1,peit=1),
-   dict(a=11.3,b=12.1,y0=0,y1=2.1,lado=-1,piv=1),dict(a=7.90,b=8.90,y0=4.70,y1=5.55,v=1,f=1,n=1,peit=1)],lambda X:yNE(7.3)+.02,e0=H,e1=H,mat='reboco',mat2='pintura')
-parede('terreo',7.3,13,0,13,0,P2,[dict(a=6.15,b=6.95,y0=0,y1=2.1,lado=1,piv=1),dict(a=1.90,b=5.40,y0=0,y1=2.5,v=1,n=4,corr=1)],e0=-H,e1=-H,mat='pintura',mat2='reboco')
-parede('terreo',3.5,0,3.5,5.5,0,3.0,[dict(a=1.0,b=1.9,y0=0,y1=2.1,abre=0)],e0=H,e1=-H,mat='pintura',mat2='pintura')
-JAN=dict(y0=1.0,y1=5.7,v=1,n=3,h=[P2],peit=1)
+parede('terreo',3.5,5.5,-1.5,5.5,0,P2,[dict(a=3.95,b=4.70,y0=0,y1=2.1,abre=0,lado=1,id='P2'),dict(a=.50,b=1.30,y0=0,y1=2.1,abre=78,lado=1,piv=0,id='P3')],e0=H,e1=-H,mat='pintura',mat2='pintura')
+parede('superior',0,5.5,-1.5,5.5,P2,lambda X:ySO(X)+.02,[dict(a=.25,b=1.25,y0=4.80,y1=5.40,v=1,f=1,n=1,peit=0,id='J8')],e0=-H,e1=-H,mat='pintura',mat2='reboco')
+perim(0,13,0,5.5,[dict(a=6.15,b=7.15,y0=1.6,y1=2.2,v=1,f=1,n=1,peit=1,id='J8'),dict(a=.75,b=1.75,y0=1.6,y1=2.2,v=1,f=1,n=1,peit=1,id='J8'),
+   dict(a=5.10,b=6.90,y0=4.15,y1=5.35,v=1,n=2,corr=1,peit=1,id='J7')],lambda X:ySO(0)+.02,e0=(H,H),e1=(-H,H),mat='reboco',mat2='pintura')
+perim(7.3,0,7.3,13,[dict(a=JNE['j1a'][0],b=JNE['j1a'][1],y0=.15,y1=2.55,v=1,n=1,peit=1,id='J3'),dict(a=JNE['j1b'][0],b=JNE['j1b'][1],y0=.15,y1=2.55,v=1,n=1,peit=1,id='J3'),
+   dict(a=JNE['j2'][0],b=JNE['j2'][1],y0=JNE['j2'][2],y1=5.0,v=1,n=2,h=[4.35],ab=((1,1),),peit=0,id='J4'),dict(a=JNE['j3'][0],b=JNE['j3'][1],y0=.15,y1=5.0,v=1,n=1,h=[2.55,3.30],giro=((0,0),),ps=1,peit=1,id='J5'),
+   dict(a=JNE['j4'][0],b=JNE['j4'][1],y0=JNE['j4'][2],y1=5.0,v=1,n=1,h=[4.35],ab=((0,1),),peit=0,id='J6'),dict(a=8,b=9,y0=1.25,y1=2.30,v=1,n=1,peit=1,id='J9'),
+   dict(a=11.3,b=12.1,y0=0,y1=2.1,lado=-1,piv=1,id='P6'),dict(a=7.90,b=8.90,y0=4.70,y1=5.55,v=1,f=1,n=1,peit=1,id='J10')],lambda X:yNE(7.3)+.02,e0=H,e1=H,mat='reboco',mat2='pintura')
+parede('terreo',7.3,13,0,13,0,P2,[dict(a=6.15,b=6.95,y0=0,y1=2.1,lado=1,piv=1,id='P5'),dict(a=1.90,b=5.40,y0=0,y1=2.5,v=1,n=4,corr=1,id='PB1')],e0=-H,e1=-H,mat='pintura',mat2='reboco')
+parede('terreo',3.5,0,3.5,5.5,0,3.0,[dict(a=1.0,b=1.9,y0=0,y1=2.1,abre=0,id='P1')],e0=H,e1=-H,mat='pintura',mat2='pintura')
+JAN=dict(y0=JNO['y0'],y1=JNO['y1'],v=1,n=3,h=list(JNO['h']),ab=((0,0),(0,3),(1,3),(2,3)),peit=1,id='J1')
 parede('terreo',3.5,0,7.3,0,0,P2,[dict(a=.3,b=3.5,**JAN)],e0=-H,e1=-H,mat='reboco',mat2='pintura')
 parede('superior',-1.5,0,3.425,0,3.0,P2,e0=-H,e1=.15,mat='reboco',mat2='pintura',mapa=False)
-parede('superior',-1.5,0,7.3,0,P2,lambda X:topo(X)+.02,[dict(a=5.3,b=8.5,**JAN),dict(a=.5,b=4.5,y0=5.00,y1=5.60,v=1,n=4,bas=(1,3),peit=1)],e0=-H,e1=-H,cortes=[5.5],mat='reboco',mat2='pintura')
-quad('superior','pelicula',(3.8,P2,-.012),(7.0,P2,-.012),(7.0,5.7,-.012),(3.8,5.7,-.012),'G')
+parede('superior',-1.5,0,7.3,0,P2,lambda X:topo(X)+.02,[dict(a=5.3,b=8.5,**JAN),dict(a=.5,b=4.5,y0=5.00,y1=5.60,v=1,n=4,bas=(1,3),peit=1,id='J2')],e0=-H,e1=-H,cortes=[5.5],mat='reboco',mat2='pintura')
+quad('superior','pelicula',(3.8,P2,-.012),(7.0,P2,-.012),(7.0,JNO['y1'],-.012),(3.8,JNO['y1'],-.012),'G')
 # faixa NE: jardim de inverno, varal, lavanderia
 parede('terreo',7.3,.8,8.5,.8,0,3.0,e0=-H,e1=0,mat='reboco',mat2='reboco')
 parede('terreo',7.3,4.9,8.5,4.9,0,3.0,e0=-H,e1=0,mat='reboco',mat2='reboco')
-parede('terreo',7.3,9.0,8.44,9.0,0,3.0,[dict(a=.18,b=.98,y0=0,y1=2.1,p=1)],e0=-H,e1=-.06,mat='reboco',mat2='pintura')
-parede('terreo',8.44,13,7.3,13,0,3.0,[dict(a=.24,b=.84,y0=1.2,y1=2.0,v=1,n=1,peit=0)],e0=.06,e1=-H,mat='pintura',mat2='reboco')
+parede('terreo',7.3,9.0,8.44,9.0,0,3.0,[dict(a=.18,b=.98,y0=0,y1=2.1,p=1,id='V1')],e0=-H,e1=-.06,mat='reboco',mat2='pintura')
+parede('terreo',8.44,13,7.3,13,0,3.0,[dict(a=.24,b=.84,y0=1.2,y1=2.0,v=1,n=1,peit=0,id='J12')],e0=.06,e1=-H,mat='pintura',mat2='reboco')
 parede('terreo',8.44,9.0,8.44,13,0,3.0,t=.12,e0=H,e1=-H,mat='reboco',mat2='pintura')
 parede('superior',8.44,9.0,8.44,13,3.0,lambda X:yNE(8.44)+.02,t=.12,e0=H,e1=H,mat='reboco',mat2='reboco')
-parede('superior',8.44,13,7.3,13,3.0,lambda X:yNE(X)+.02,[dict(a=.12,b=1.02,y0=4.0,y1=5.0,p=1)],e0=-.06,e1=-H,mat='reboco',mat2='reboco')
+parede('superior',8.44,13,7.3,13,3.0,lambda X:yNE(X)+.02,[dict(a=.12,b=1.02,y0=4.0,y1=5.0,p=1,id='VZ')],e0=-.06,e1=-H,mat='reboco',mat2='reboco')
 for i in range(11): barra('superior','esquadria',(7.42,4.05+i*.09,13.0),(8.32,4.05+i*.09,13.0),.09,.012)
 
 # =============================== LAJES, RADIER E PISOS ===============================
@@ -199,48 +232,53 @@ for r in [(3.5,7.3,0,13),(1.5,3.5,5.5,13),(0,1.5,5.5,10.5)]: piso('terreo','resi
 piso('terreo','pedra',0,1.5,10.5,13,0,'t'); piso('terreo','pedraExt',-.075,7.375,13,15.6,0,'t'); piso('terreo','resina',7.3,8.44,9,13,0,'t')
 for r in [(-1.5,0,0,5.5),(0,3.59,0,9.5),(3.59,7.3,7.74,9.5),(0,7.3,9.5,13)]: caixa('superior','gesso',r[0],r[1],3.0,3.14,r[2],r[3],sem='t')
 caixa('superior','concreto',7.3,8.44,3.0,3.14,9.0,13)
+FAIXA=[(3.59,XCH,0,EZ2),(3.59,EX1,EZ2,ZAB),(3.59,7.3,ZAB,FX)]     # laje da faixa: chegada da escada, atrás da escada e largura inteira
+for (a,b,q,r) in((3.59,XCH-.02,0,EZ2),(3.59,EX1-.02,EZ2+.02,ZAB),(3.59,7.3,ZAB,FX-.02)): caixa('superior','gesso',a,b,3.0,3.14,q,r,sem='t')
 quadr('superior','pintura',[(3.592,3.0,.075),(3.592,3.0,5.425),(3.592,3.152,5.425),(3.592,3.152,.075)],(1,0,0))
-for r in [(-1.5,3.59,0,2.1),(0,3.59,2.1,3.5),(0,3.59,3.5,9.5),(3.59,5.9,7.74,9.5),(0,5.9,9.5,13),(0,7.3,13,15.5)]: piso('superior','resina',*r,P2+.004,'s')
+for r in [(-1.5,3.59,0,2.1),(0,3.59,2.1,3.5),(0,3.59,3.5,9.5),(3.59,5.9,7.74,9.5),(0,5.9,9.5,13),(0,7.3,13,15.5),*FAIXA]: piso('superior','resina',*r,P2+.004,'s')
 piso('superior','pedra',-1.5,0,2.1,5.5,P2+.004,'s'); piso('superior','pedra',5.9,7.3,7.74,13,P2+.004,'s')
 piso('superior','concreto',7.3,8.44,9,13,P2+.004,'s')
 
 # =============================== DIVISÓRIAS LIGHTWALL (90 mm) ===============================
 def T(x1,z1,x2,z2,vaos=(),mat='pintura',mat2=None,e0=0,e1=0,yb=FC+.02): parede('terreo',x1,z1,x2,z2,0,yb,vaos,t=.09,mat=mat,mat2=mat2,e0=e0,e1=e1)
 def D(x1,z1,x2,z2,vaos=(),mat='pintura',mat2=None,e0=0,e1=0,yb=GES+.02,cortes=()): parede('superior',x1,z1,x2,z2,P2,yb,vaos,t=.09,mat=mat,mat2=mat2,e0=e0,e1=e1,cortes=cortes)
-T(1.5,5.5,1.5,7.0,[dict(a=.5,b=1.3,y0=0,y1=2.1,lado=1)],mat='pintura',mat2='microcimento',e0=-H,e1=h)
+T(1.5,5.5,1.5,7.0,[dict(a=.5,b=1.3,y0=0,y1=2.1,lado=1,id='P4')],mat='pintura',mat2='microcimento',e0=-H,e1=h)
 T(0,7.0,1.5,7.0,mat='microcimento',mat2='pintura',e0=-H,e1=-h)
 T(1.5,10.5,1.5,13,mat='pintura',mat2='microcimento',e0=h,e1=-H)
 T(0,10.5,1.5,10.5,mat='pintura',mat2='microcimento',e0=-H,e1=-h)
 wt=lambda X:max(GES+.02,wood(X)+.012)
 # banheiro do quarto 1,50 x 3,40 (absorveu o lavabo do mezanino) e quarto 2,50 x 6,00 (absorveu a copa)
 D(-1.5,2.1,0,2.1,yb=lambda X:wood(X)+.012,mat='pintura',mat2='microcimento',e0=-H,e1=h)
-D(0,2.1,0,3.5,yb=lambda X:wood(0)+.012,mat='pintura',mat2='microcimento',e0=-h,e1=0)
-D(0,3.5,0,5.5,[dict(a=.15,b=.85,y0=P2,y1=P2+2.1,lado=1)],mat='pintura',mat2='microcimento',e0=0,e1=-H)
-D(0,3.5,2.5,3.5,yb=wt,e0=-h,e1=h)
-parede('superior',2.5,3.5,3.59,3.5,GB,lambda X:(wood(X)+.012 if X<3.05 else ySO(X)-.01),t=.09,e0=-h,e1=h,cortes=[.55],mapa=False)
-parede('superior',-1.5,3.5,0,3.5,GB,wt,t=.09,e0=-H,e1=-h,mapa=False)
-D(2.5,3.5,2.5,9.5,[dict(a=.5,b=1.3,y0=P2,y1=P2+2.1,lado=-1)],e0=-h,e1=-h)
-D(0,9.5,5.9,9.5,[dict(a=2.6,b=3.4,y0=P2,y1=P2+2.1,lado=-1)],e0=-H,e1=-h)
+D(0,2.1,0,3.5,yb=lambda X:wood(0)+.012,mat='microcimento',mat2='microcimento',e0=-h,e1=0)
+D(0,LV['z0'],LV['x'],LV['z0'],[dict(a=LV['pa'],b=LV['pb'],y0=P2,y1=P2+2.1,lado=-1,piv=1,abre=80,id='P7'),dict(a=.12,b=LV['x']-.10,y0=P2+2.14,y1=P2+2.46,v=1,f=1,n=2,peit=0,id='J11')],yb=lambda X:wood(X)+.012,mat='pintura',mat2='microcimento',e0=-h,e1=h)
+D(LV['x'],LV['z0'],LV['x'],LV['z1'],yb=lambda X:wood(LV['x'])+.012,mat='pintura',mat2='microcimento',e0=-h,e1=-h)
+D(0,3.5,0,5.5,[dict(a=.15,b=.85,y0=P2,y1=P2+2.1,lado=1,id='P10')],mat='pintura',mat2='microcimento',e0=0,e1=-H)
+D(0,3.5,LV['x'],3.5,yb=wt,mat='microcimento',mat2='pintura',e0=-h,e1=0); D(LV['x'],3.5,2.5,3.5,yb=wt,e0=0,e1=h)
+parede('superior',2.5,3.5,3.59,3.5,GB-.004,lambda X:(wood(X)+.012 if X<3.05 else ySO(X)-.01),t=.09,e0=-h,e1=h,cortes=[.55],mapa=False)
+parede('superior',-1.5,3.5,0,3.5,GB-.004,wt,t=.09,e0=-H,e1=-h,mapa=False)
+D(2.5,3.5,2.5,9.5,[dict(a=.5,b=1.3,y0=P2,y1=P2+2.1,lado=-1,id='P8'),dict(a=.5,b=1.3,y0=P2+2.14,y1=P2+2.44,lv=1,id='BV')],e0=-h,e1=-h)
+D(0,9.5,5.9,9.5,[dict(a=2.6,b=3.4,y0=P2,y1=P2+2.1,lado=-1,id='P9'),dict(a=2.6,b=3.4,y0=P2+2.14,y1=P2+2.44,lv=1,id='BV')],e0=-H,e1=-h)
 # copa 2,31 x 1,76 aberta p/ o corredor; closet 1,40 x 3,50 aberto p/ a sacada; banheiro 1,40 x 5,26 com parede de vidro
-D(4.5,9.5,4.5,13,[dict(a=.15,b=1.0,y0=P2,y1=P2+2.3,p=1)],e0=-h,e1=0)
-D(5.9,7.74,5.9,13,[dict(a=2.0,b=2.75,y0=P2,y1=P2+2.1,lado=-1)],mat='microcimento',mat2='pintura',e0=-h,e1=0)
+D(4.5,9.5,4.5,13,[dict(a=.15,b=1.0,y0=P2,y1=P2+2.3,p=1,id='V2')],e0=-h,e1=0)
+D(5.9,7.74,5.9,13,[dict(a=2.0,b=2.75,y0=P2,y1=P2+2.1,lado=-1,id='P11')],mat='microcimento',mat2='pintura',e0=-h,e1=0)
 D(3.59,7.74,7.3,7.74,yb=lambda X:ySO(X)-.01 if X<4 else (yNE(4) if X<4.1 else GES+.02),cortes=[.41,.51],e0=-h,e1=-H)
-parede('superior',3.59,3.5,3.59,7.74,GB,lambda X:ySO(3.59)-.01,t=.09,e0=h,e1=h,mapa=False)
-parede('superior',3.59,7.74,3.59,9.5,GB,GES+.02,t=.09,e0=-h,e1=-h,mapa=False)
+parede('superior',3.59,3.5,3.59,7.74,GB-.004,lambda X:ySO(3.59)-.01,t=.09,e0=-h,e1=h,mapa=False)
+parede('superior',3.59,7.74,3.59,9.5,GB-.004,GES+.02,t=.09,e0=-h,e1=-h,mapa=False)
 parede('superior',5.945,9.5,7.225,9.5,GB-.02,GES+.02,t=.09,mapa=False)
 # linha da TR4: verga sobre a parede de vidro do banheiro e sobre a abertura do closet
-parede('superior',7.225,13,4.455,13,GB,GES+.02,t=.09,mapa=False)
-parede('superior',7.3,13,5.9,13,P2,GB,[dict(a=.075,b=1.355,y0=P2,y1=GB,v=1,n=2)],t=.09,e0=-H,e1=-h)
+parede('superior',7.225,13,4.455,13,GB-.004,GES+.02,t=.09,mapa=False)
+parede('superior',7.3,13,5.9,13,P2,GB,[dict(a=.075,b=1.355,y0=P2,y1=GB,v=1,n=2,id='J15')],t=.09,e0=-H,e1=-h)
 
 # =============================== TERRAÇO EM BALANÇO: mureta 1,00 + vidro até o forro + oitão ===============================
 MU=P2+1.0
-for (x1,z1,x2,z2,e0,e1,n) in((0,15.5,0,13,H,-H,2),(7.3,13,7.3,15.5,-H,H,2),(7.3,15.5,0,15.5,-H,-H,5)):
+YB=5.05     # travessa: fixo embaixo, maxim-ar em cima
+for (x1,z1,x2,z2,e0,e1,n,ab) in((0,15.5,0,13,H,-H,2,((1,1),)),(7.3,13,7.3,15.5,-H,H,2,((0,1),)),(7.3,15.5,0,15.5,-H,-H,5,((0,1),(2,1),(4,1)))):
     parede('superior',x1,z1,x2,z2,2.98,MU,e0=e0,e1=e1,mat='reboco',mat2='pintura')
     L=math.hypot(x2-x1,z2-z1); yt=GES
     cut=[7.3-4] if x1!=x2 else []
     parede('superior',x1,z1,x2,z2,yt,(lambda X:topo(X)+.02),e0=e0,e1=e1,mat='reboco',mat2='pintura',cortes=cut,mapa=False) if yt<topo(max(x1,x2))-.03 or x1==0 else None
     ux,uz=(x2-x1)/L,(z2-z1)/L; o=(x1,z1); nn=(uz,-ux)
-    esquadria('superior',o,(ux,uz),nn,dict(a=(-.0 if x1!=x2 else (0 if x1==0 else .06)),b=L-(0 if x1!=x2 else (.06 if x1==0 else 0)),y0=MU+.02,y1=yt,v=1,n=n),.15,MU,yt+.001)
+    esquadria('superior',o,(ux,uz),nn,dict(a=(-.0 if x1!=x2 else (0 if x1==0 else .06)),b=L-(0 if x1!=x2 else (.06 if x1==0 else 0)),y0=MU+.02,y1=yt,v=1,n=n,h=[YB],ab=ab,ang=18),.15,MU,yt+.001)
     caixal('superior','pingadeira',o,(ux,uz),nn,-e0*(-1) if False else (-H if e0>0 else H),L+(H if e1>0 else -H),MU,MU+.02,-.095,.095)
 plano('superior','gesso',0,7.3,13,15.5,3.0,baixo=True)
 # película espelhada em todo o envidraçamento da suíte
@@ -260,19 +298,21 @@ forroMad(-1.5,3.05,0,3.5,wood); forroMad(4.1,7.3,0,7.74,wood)
 quadr('forro','pintura',[(3.05,wood(3.05),0),(3.05,wood(3.05),3.5),(3.05,ySO(3.05)-.01,3.5),(3.05,ySO(3.05)-.01,0)],(1,0,0))
 quadr('forro','pintura',[(4.1,wood(4.1),7.74),(4.1,wood(4.1),0),(4.1,yNE(4.1)-.005,0),(4.1,yNE(4.1)-.005,7.74)],(-1,0,0))
 faces('forro','pintura',[(3.05,ySO(3.05)-.012,0),(4,ySO(4)-.012,0),(4,ySO(4)-.012,7.74),(3.05,ySO(3.05)-.012,7.74)],[[0,1,2,3]])
-plano('forro','gesso',-1.5,0,2.1,3.5,GB,baixo=True)
+plano('forro','gesso',-1.5,0,2.1,3.5,GB,baixo=True); plano('forro','gesso',0,LV['x'],LV['z0'],LV['z1'],GB,baixo=True)
 for r,y in(((0,2.5,3.5,9.5),GES),((-1.5,0,3.5,5.5),GB),((2.5,3.59,3.5,9.5),GB),((3.59,5.9,7.74,9.5),GB),((5.9,7.3,7.74,13),GB),((4.5,5.9,9.5,13),GB),((0,4.5,9.5,13),GES),((0,7.3,13,15.5),GES)): plano('forro','gesso',*r,y,baixo=True)
 # térreo: gesso com o plenum da exaustão — 2 frestas de 30 mm e luz linear entre elas (IT152)
-for r in [(0,3.64,5.5,7.7),(0,7.3,7.7,10.03),(0,7.3,11.27,13),(0,2.1,10.03,11.27),(4.7,7.3,10.03,11.27),(2.1,4.7,10.06,10.60),(2.1,4.7,10.70,11.24)]: plano('terreo','gesso',*r,FC,baixo=True)
-for z in((10.03,10.06),(11.24,11.27)): caixa('terreo','preto',2.1,4.7,FC+.05,FC+.06,*z,'V')
-plano('terreo','luz',2.1,4.7,10.60,10.70,FC,'V',baixo=True); LUZES.append(('area',3.4,FC-.01,10.65,2.6,.08,38))
+PX0,PX1=IL['x0']+.05,IL['x1']-.05
+for r in [(0,3.64,5.5,7.7),(0,7.3,7.7,10.03),(0,7.3,11.27,13),(0,PX0,10.03,11.27),(PX1,7.3,10.03,11.27),(PX0,PX1,10.06,10.60),(PX0,PX1,10.70,11.24),(3.575,XCH-.02,.075,EZ2+.02),(3.575,EX1-.02,EZ2+.02,ZAB),(3.575,7.3,ZAB,FX-.02)]: plano('terreo','gesso',*r,FC,baixo=True)
+for z in((10.03,10.06),(11.24,11.27)): caixa('terreo','preto',PX0,PX1,FC+.05,FC+.06,*z,'V')
+plano('terreo','luz',PX0,PX1,10.60,10.70,FC,'V',baixo=True); LUZES.append(('area',(PX0+PX1)/2,FC-.01,10.65,PX1-PX0,.08,36))
+for q in((XCH-.02,XCH,.075,EZ2+.02),(XCH-.02,EX1,EZ2,EZ2+.02),(EX1-.02,EX1,EZ2,ZAB),(EX1-.02,7.225,ZAB-.02,ZAB),(3.592,7.225,FX-.02,FX)): caixa('terreo','pintura',q[0],q[1],FC-.004,P2+.002,q[2],q[3])
 caixa('terreo','pintura',3.60,3.64,FC,P2,5.575,7.70); caixa('terreo','pintura',3.60,7.3,FC,P2,7.66,7.70)
 def spot(x,z,y,w=9):
     lathe('forro' if y>4 else 'terreo','luz',x,y-.004,z,[(.0001,0),(.042,0)],12); lathe('forro' if y>4 else 'terreo','inoxFosco',x,y-.006,z,[(.042,0),(.055,0),(.055,.006)],16)
     LUZES.append(('area',x,y-.02,z,.09,.09,w))
-for x,z in((2.3,8.7),(5.4,8.7),(5.9,11.9),(2.6,12.1),(.75,6.3),(.75,11.1),(.75,12.3),(2.5,6.4),(.75,9.95),(5.9,10.4)): spot(x,z,FC)
+for x,z in((2.3,8.7),(5.4,8.7),(5.9,11.9),(2.6,12.1),(.75,6.3),(.75,11.1),(.75,12.3),(2.5,6.4),(.75,9.95),(5.9,10.4),(4.3,2.75),(5.6,2.75),(6.75,2.75),(4.6,1.5),(5.7,1.5)): spot(x,z,FC)
 for x,z in((1.25,4.9),(1.25,6.6),(1.25,8.4),(1.2,10.7),(3.4,10.7),(1.2,12.3),(3.4,12.3),(1.4,14.25),(3.65,14.25),(5.6,14.25)): spot(x,z,GES,7)
-for x,z in((3.05,5.0),(3.05,7.0),(3.05,8.8),(4.7,8.6),(5.2,10.4),(5.2,12.1),(6.6,8.4),(6.6,10.6),(6.6,12.1),(-.75,2.9),(-.75,4.6)): spot(x,z,GB,7)
+for x,z in((3.05,5.0),(3.05,7.0),(3.05,8.8),(4.7,8.6),(5.2,10.4),(5.2,12.1),(6.6,8.4),(6.6,10.6),(6.6,12.1),(-.75,2.9),(-.75,4.6),(.8,2.75)): spot(x,z,GB,7)
 for x,z in((.2,1.7),(1.8,1.7),(.2,4.0),(1.8,4.0)): spot(x,z,3.0,8)              # garagem
 for x,z in((1.8,14.4),(3.65,14.4),(5.4,14.4)): spot(x,z,3.0,8)                    # gourmet
 # iluminação externa: balizadores entre o cobogó e o janelão, jardim e quintal
@@ -281,39 +321,44 @@ for x,z in((4.4,-.62),(5.6,-.62),(6.8,-.62),(4.6,-1.9),(7.3,-1.9),(1.2,18.0),(4.
 for z in(6.6,9.2,11.8): caixa('terreo','preto',-.13,-.075,2.35,2.52,z-.05,z+.05,'V'); LUZES.append(('area',-.16,2.33,z,.05,.05,7))
 for z in(1.6,3.9): LUZES.append(('sobe',7.65,.05,z,.07,.07,12))
 # pendentes do vão duplo e arandelas do mezanino
-for x,z,y in((5.45,1.7,3.0),(6.15,2.6,3.55),(5.6,6.6,2.7)):
+PEND=((6.55,4.35,3.2),(4.55,6.75,3.6),(6.35,6.95,2.6))
+for x,z,y in PEND:
     tubo('forro','preto',(x,y+.17,z),(x,wood(x),z),.004,6); lathe('forro','luzOpala',x,y,z,[(.001,-.16)]+[(.16*math.sin(math.pi*k/14),-.16*math.cos(math.pi*k/14)) for k in range(1,14)]+[(.02,.159)],28); lathe('forro','preto',x,y+.155,z,[(.035,0),(.035,.03),(.005,.035)],12)
     LUZES.append(('esfera',x,y,z,.16,0,40))
-for x in(-.6,1.6): spot(x,1.3,wood(x),8)
+for x,z in((-.6,1.0),(1.6,1.0),(4.9,2.75),(6.4,2.75)): spot(x,z,wood(x),8)
 
 # =============================== ESCADA METÁLICA ABERTA ===============================
-n=18; dh=P2/n; run=.28; XA,XB=3.62,4.52; ZT,ZL=1.90,1.00; ZP=ZT+17*run     # 18 espelhos de 17,5 cm, 17 pisos de 28 cm, 2e+p=63
-for i in range(17):
-    z=ZP-(i+.5)*run; y=(i+1)*dh; caixa('terreo','madeira',XA+.05,XB-.05,y-.045,y,z-run/2-.02,z+run/2+.015)
-    for x in(XA+.05,XB-.05): barra('terreo','acoPreto',(x,y-.055,z-run/2),(x,y-.055,z+run/2),.03,.02)
-    for k in(.047,.14,.233): zz=ZP-i*run-k; tubo('terreo','acoPreto',(XB,y-.08,zz),(XB,y+.92+(k-.14)/run*dh,zz),.005,6)
-for x in(XA+.02,XB-.02): barra('terreo','acoPreto',(x,0,ZP+.02),(x,P2-.12,ZT),.012,.22,seg=8)
-barra('terreo','acoPreto',(XB,dh+.93-.09,ZP),(XB,P2+.93,ZT),.045,.02,seg=6)
-caixa('terreo','madeira',3.59,XB,P2-.045,P2,ZL,ZT)                                                       # patamar de chegada
-for a,b in(((XB-.006,ZL),(XB+.006,ZT)),((3.60,ZL-.006),(XB,ZL+.006)),((3.60,ZT-.006),(XB,ZT+.006))): caixa('terreo','acoPreto',a[0],b[0],P2-.25,P2-.045,a[1],b[1],'V')
-k=ZL
-while k<=ZT+.001: tubo('terreo','acoPreto',(XB,P2-.05,k),(XB,P2+1.05,k),.005,6); k+=.10
-k=3.72
-while k<XB: tubo('terreo','acoPreto',(k,P2-.05,ZL),(k,P2+1.05,ZL),.005,6); k+=.10
-barra('terreo','acoPreto',(XB,P2+1.06,ZL),(XB,P2+1.06,ZT),.045,.02); barra('terreo','acoPreto',(3.62,P2+1.06,ZL),(XB,P2+1.06,ZL),.045,.02)
-for q in((XB,ZL,XB,ZT),(3.62,ZL,XB,ZL)): MAPA['paredes'].append(dict(a='s',x1=q[0],z1=q[1],x2=q[2],z2=q[3],t=.03,vidro=True,vaos=[]))
-MAPA['escada']=dict(x0=XA,x1=XB,z0=ZP,z1=ZT)
+def lance(a,b,n,y0,fixo,lado):
+    """a->b: do pé ao topo do lance, no eixo de subida; degraus de madeira sobre 2 longarinas; fixo=(borda na parede, borda livre)"""
+    ax,s=lado; L=(n-1)*RUN; P=lambda t,w,y:(w,y,a+s*t) if ax=='z' else (a+s*t,y,w)
+    w0,w1=fixo
+    for i in range(n-1):
+        t=i*RUN; y=y0+(i+1)*DH; q=(P(t-.015,min(fixo)+.05,0),P(t+RUN+.02,max(fixo)-.05,0)); caixa('terreo','madeira',q[0][0],q[1][0],y-.045,y,q[0][2],q[1][2])
+        for w in(min(fixo)+.05,max(fixo)-.05): barra('terreo','acoPreto',P(t,w,y-.055),P(t+RUN,w,y-.055),.03,.02)
+        for k in(.047,.14,.233): tubo('terreo','acoPreto',P(t+k,w1,y-.08),P(t+k,w1,y+.92+(k-.14)/RUN*DH),.005,6)
+    for w in(min(fixo)+.02,max(fixo)-.02): barra('terreo','acoPreto',P(-.02,w,y0-.02 if y0>.1 else 0),P(L,w,y0+n*DH-.13),.012,.22,seg=8)
+    barra('terreo','acoPreto',P(0,w1,y0+DH+.84),P(L,w1,y0+n*DH+.84),.045,.02,seg=6)           # guarda e corrimão do lado livre
+    tubo('terreo','inox',P(0,w0+(.06 if w1>w0 else -.06),y0+DH+.75),P(L,w0+(.06 if w1>w0 else -.06),y0+n*DH+.75),.021,12,seg=6)   # corrimão do lado da parede e do vidro
+lance(ZPE,EZ2,N1,0,(EX2,EX1),('z',-1)); lance(EX1,XCH,N2,YPAT,(EZ1,EZ2),('x',-1))
+caixa('terreo','madeira',EX1-.015,EX2,YPAT-.045,YPAT,EZ1,EZ2+.015)                                     # patamar
+for q in((EX1,EX2,EZ1,EZ1+.05),(EX1,EX2,EZ2-.05,EZ2),(EX1,EX1+.05,EZ1,EZ2),(EX2-.05,EX2,EZ1,EZ2)): caixa('terreo','acoPreto',q[0],q[1],YPAT-.165,YPAT-.045,q[2],q[3],'V')
+for x,z in((EX1+.04,EZ2-.04),(EX1+.04,EZ1+.04),(EX2-.04,EZ1+.04)): caixa('terreo','acoPreto',x-.03,x+.03,0,YPAT-.165,z-.03,z+.03,'V')   # apoios do patamar
+tubo('terreo','inox',(EX1,YPAT+.92,EZ1+.06),(EX2-.02,YPAT+.92,EZ1+.06),.021,12); tubo('terreo','inox',(EX2-.06,YPAT+.92,EZ1+.02),(EX2-.06,YPAT+.92,EZ2),.021,12)
+for x in(EX1+.10,EX2-.10): tubo('terreo','acoPreto',(x,YPAT,EZ1+.06),(x,YPAT+.92,EZ1+.06),.010,8)
+for k in range(9): x=EX1+.06+k*(EX2-EX1-.12)/8; tubo('terreo','acoPreto',(x,YPAT,EZ1+.06),(x,YPAT+.90,EZ1+.06),.005,6)
+MAPA['escada']=dict(l1=dict(x0=EX1,x1=EX2,z0=ZPE,z1=EZ2),pat=dict(x0=EX1,x1=EX2,z0=EZ1,z1=EZ2,y=YPAT),l2=dict(x0=EX1,x1=XCH,z0=EZ1,z1=EZ2))
 # guarda-corpo do mezanino/corredor: vidro laminado + corrimão de inox
 def guarda(x1,z1,x2,z2):
     L=math.hypot(x2-x1,z2-z1); u=((x2-x1)/L,(z2-z1)/L); N=max(1,round(L/1.35))
     MAPA['paredes'].append(dict(a='s',x1=x1,z1=z1,x2=x2,z2=z2,t=.03,vidro=True,vaos=[]))
     for i in range(N):
-        a,b=L*i/N+.01,L*(i+1)/N-.01; p=lambda s,y:(x1+u[0]*s,y,z1+u[1]*s)
+        a,b=L*i/N+.01,L*(i+1)/N-.01; p=lambda s,y:(x1+u[0]*s,y,z1+u[1]*s); nx,nz=-u[1],u[0]
         quad('superior','vidro',p(a,3.02),p(b,3.02),p(b,P2+1.05),p(a,P2+1.05),'G')
         for s in(a+.18,b-.18):
-            for y in(3.05,3.12): tubo('superior','inox',(x1+.0-.03,y,z1+u[1]*s),(x1+.015,y,z1+u[1]*s),.02,12)
+            for y in(3.05,3.12): tubo('superior','inox',(x1+u[0]*s-nx*.02,y,z1+u[1]*s-nz*.02),(x1+u[0]*s+nx*.02,y,z1+u[1]*s+nz*.02),.02,12)
     tubo('superior','inox',(x1,P2+1.07,z1),(x2,P2+1.07,z2),.021,14,seg=10)
-guarda(3.63,.09,3.63,ZL-.02); guarda(3.63,ZT+.02,3.63,7.68)
+guarda(3.63,FX,3.63,7.68); guarda(3.63,FX-.04,7.21,FX-.04)                         # corredor e borda da faixa sobre o vão
+guarda(XCH-.01,EZ2+.04,EX1-.04,EZ2+.04); guarda(EX1-.04,EZ2+.04,EX1-.04,ZAB+.04); guarda(EX1-.04,ZAB+.04,7.21,ZAB+.04)   # em volta da abertura da escada
 
 # =============================== COBERTURA: telha sanduíche EPS trapezoidal ===============================
 def agua(xa,xb,za,zb,f,sobe):
@@ -453,16 +498,16 @@ def muro(x1,z1,x2,z2,sent):
 muro(-1.66,-4,-1.66,26,1); muro(8.60,-4,8.60,26,1); muro(-1.66,26.06,8.60,26.06,1)
 
 # =============================== FIXOS DECIDIDOS ===============================
-# ilha 2,80×1,30: sinterizado com laterais em cascata, pia grande e Invisacook sob a pedra
-caixa('terreo','laca',2.02,4.78,.08,.905,10.03,11.27); caixa('terreo','preto',2.05,4.75,0,.08,10.10,11.20,'V')
-for x in(2.94,3.86): caixa('terreo','preto',x-.0015,x+.0015,.10,.89,11.2702,11.2712,'V')
-for y in(.36,.63): caixa('terreo','preto',2.04,4.76,y-.0015,y+.0015,11.2702,11.2712,'V')
-pi=(2.35,3.15,10.38,10.88)                                             # cuba
-for r in((1.98,pi[0],10.0,11.30),(pi[1],4.82,10.0,11.30),(pi[0],pi[1],10.0,pi[2]),(pi[0],pi[1],pi[3],11.30)): caixa('terreo','sinter',r[0],r[1],.905,.93,r[2],r[3])
-for x in(1.98,4.78): caixa('terreo','sinter',x,x+.04 if x>3 else x+.04,0,.905,10.0,11.30)
+# ilha 2,40×1,30: sinterizado com laterais em cascata, pia grande e Invisacook sob a pedra
+ix0,ix1,iz0,iz1=IL['x0'],IL['x1'],IL['z0'],IL['z1']; pi=IL['cuba']
+caixa('terreo','laca',ix0+.04,ix1-.04,.08,.905,iz0+.03,iz1-.03); caixa('terreo','preto',ix0+.07,ix1-.07,0,.08,iz0+.10,iz1-.10,'V')
+for k in(1,2): x=ix0+(ix1-ix0)*k/3; caixa('terreo','preto',x-.0015,x+.0015,.10,.89,iz1-.0298,iz1-.0288,'V')
+for y in(.36,.63): caixa('terreo','preto',ix0+.06,ix1-.06,y-.0015,y+.0015,iz1-.0298,iz1-.0288,'V')
+for r in((ix0,pi[0],iz0,iz1),(pi[1],ix1,iz0,iz1),(pi[0],pi[1],iz0,pi[2]),(pi[0],pi[1],pi[3],iz1)): caixa('terreo','sinter',r[0],r[1],.905,.93,r[2],r[3])
+for x in(ix0,ix1-.04): caixa('terreo','sinter',x,x+.04,0,.905,iz0,iz1)
 caixa('terreo','inoxFosco',*pi[:2],.69,.70,*pi[2:],'V'); 
 for a in((pi[0]-.004,pi[0],pi[2],pi[3]),(pi[1],pi[1]+.004,pi[2],pi[3]),(pi[0],pi[1],pi[2]-.004,pi[2]),(pi[0],pi[1],pi[3],pi[3]+.004)): caixa('terreo','inoxFosco',a[0],a[1],.69,.915,a[2],a[3],'V')
-for x in(3.75,4.33):
+for x in IL['coc']:
     for z in(10.43,10.87):   # marcação discreta das 4 zonas
         for a in range(4):
             q=math.pi/2*a; barra('terreo','inox',(x+.09*math.cos(q),.9306,z+.09*math.sin(q)),(x+.12*math.cos(q),.9306,z+.12*math.sin(q)),.003,.001)
@@ -471,7 +516,7 @@ def torneira(c,x,y,z,dx,dz,hh=.36,al=.2):
     pts=[(x+dx*R*(1-math.cos(math.pi*k/N)),y+hh+R*math.sin(math.pi*k/N),z+dz*R*(1-math.cos(math.pi*k/N))) for k in range(N+1)]
     for k in range(N): tubo(c,'inox',pts[k],pts[k+1],.012,10,tampas=False)
     tubo(c,'inox',pts[-1],(pts[-1][0],pts[-1][1]-.06,pts[-1][2]),.013,10); tubo(c,'inox',(x,y+.05,z),(x-dz*.07,y+.07,z+dx*.07),.006,8)
-torneira('terreo',2.75,.93,11.0,0,-1,.30,.24)
+torneira('terreo',(pi[0]+pi[1])/2,.93,11.0,0,-1,.30,.24)
 # bancada NE 3,10
 caixa('terreo','laca',6.66,7.225,.10,.905,8.03,11.13); caixa('terreo','preto',6.72,7.2,0,.10,8.03,11.13,'V'); caixa('terreo','sinter',6.62,7.225,.905,.93,8.0,11.15); caixa('terreo','sinter',7.205,7.225,.93,1.25,8.0,11.15)
 for z in(8.8,9.57,10.35): caixa('terreo','preto',6.6592,6.6602,.12,.89,z-.0015,z+.0015,'V')
@@ -517,12 +562,13 @@ def bancadaBanho(c,x1,x2,z1,z2,y,cubas,parede_,esp=True):
     caixa(c,'sinterEsc',x1,x2,y+.80,y+.86,z1,z2)
     for (cx,cz) in cubas:
         lathe(c,'louca',cx,y+.86,cz,[(.14,0),(.185,.05),(.195,.12),(.185,.12),(.165,.05),(.02,.02),(.001,.02)],26)
-        d={'x-':(1,0),'x+':(-1,0),'z-':(0,1)}[parede_]; k=.235 if d[0] else .2
-        torneira(c,cx-d[0]*.20,y+.86,cz-d[1]*.20,d[0],d[1],.20,.13)
+        d={'x-':(1,0),'x+':(-1,0),'z-':(0,1),'z+':(0,-1)}[parede_]; k=.20 if parede_!='z+' else .13
+        torneira(c,cx-d[0]*k,y+.86,cz-d[1]*k,d[0],d[1],.20,.13)
     e=.012
     if esp:
         if parede_=='x-': caixa(c,'espelho',x1,x1+e,y+1.1,y+2.0,z1+.03,z2-.03,'V')
         if parede_=='x+': caixa(c,'espelho',x2-e,x2,y+1.1,y+2.0,z1+.03,z2-.03,'V')
+        if parede_=='z+': caixa(c,'espelho',x1+.03,x2-.03,y+1.1,y+1.9,z2-e,z2,'V')
         if parede_=='z-': caixa(c,'espelho',x1+.03,x2-.03,y+1.1,y+1.9,z1,z1+e,'V')
 def ducha(c,x,y,z,dx,dz,ralo):
     tubo(c,'inox',(x,y+2.13,z),(x+dx*.36,y+2.13,z+dz*.36),.011,10); lathe(c,'inox',x+dx*.36,y+2.085,z+dz*.36,[(.001,0),(.125,0),(.125,.012),(.02,.02),(.012,.045)],28)
@@ -533,6 +579,7 @@ vaso('terreo',.95,0,5.575,0,1); bancadaBanho('terreo',.075,.50,6.02,6.92,0,[(.29
 bancadaBanho('terreo',.075,.55,11.45,12.35,0,[(.31,11.9)],'x-',True); vaso('terreo',1.455,0,12.55,-1,0); ducha('terreo',.60,0,10.545,0,1,(.1,1.42,11.22,11.27))
 bancadaBanho('superior',-1.425,-.95,3.10,4.35,P2,[(-1.19,3.72)],'x-'); vaso('superior',-1.425,P2,2.58,1,0); ducha('superior',-.75,P2,5.425,0,-1,(-1.42,-.06,4.55,4.60))
 bancadaBanho('superior',6.80,7.225,10.95,12.75,P2,[(7.0,11.40),(7.0,12.30)],'x+'); vaso('superior',7.225,P2,9.10,-1,0); ducha('superior',6.60,P2,7.785,0,1,(5.96,7.22,8.74,8.79))
+vaso('superior',.045,P2,2.80,1,0); bancadaBanho('superior',.90,1.555,3.10,3.455,P2,[(1.22,3.27)],'z+')      # lavabo do mezanino
 # copa: bancada com cuba, bebedouro e frigobar na parede hidráulica do banheiro
 caixa('superior','laca',5.255,5.855,P2+.08,P2+.88,7.80,9.44); caixa('superior','preto',5.30,5.85,P2,P2+.08,7.80,9.44,'V'); caixa('superior','sinter',5.225,5.855,P2+.88,P2+.905,7.785,9.455)
 for z in(8.35,8.90): caixa('superior','preto',5.2542,5.2552,P2+.10,P2+.86,z-.0015,z+.0015,'V')
@@ -558,17 +605,63 @@ for x in(8.0,8.36): tubo('terreo','galv',(x,.0,8.76),(x,P2+1.0,8.76),.019,10,seg
 for i in range(10): tubo('terreo','galv',(8.0,.3+i*.3,8.76),(8.36,.3+i*.3,8.76),.012,8)
 caixa('superior','plastico',7.45,8.32,P2+.06,P2+.86,11.95,12.75,'V'); lathe('superior','inoxFosco',7.95,P2+.02,10.55,[(.30,0),(.30,1.45),(.26,1.58),(.001,1.64)],30)
 tubo('superior','galv',(7.55,P2+2.0,9.4),(7.55,P2+2.0,11.2),.125,18)
-caixa('superior','plastico',7.38,7.70,4.0,4.65,6.4,7.25,'V'); lathe_x=None                                   # condensadora no alto da luz 2
-tubo('superior','preto',(7.70,4.33,6.75),(7.706,4.33,6.75),.25,28)
-for y in(3.98,): 
-    for z in(6.5,7.15): barra('superior','galv',(7.375,y,z),(7.75,y,z),.03)
+caixa('superior','plastico',7.45,8.32,P2+.95,P2+1.60,12.52,12.84,'V')                                   # condensadora multi: sai do poço de luz e sopra pela veneziana dos fundos
+for x in(7.55,8.20): barra('superior','galv',(x,P2+.93,12.50),(x,P2+.93,12.92),.03)
+xa,xb,za,zb=DR; caixa('superior','inoxFosco',xa,xb,2.98,P2+.95,za,zb,'V'); caixa('terreo','inoxFosco',xa,xb,1.75,2.99,za,zb,'V')   # duto de roupa suja: banheiro da suíte -> cesto na lavanderia
+caixa('superior','porta',7.205,7.227,P2+.55,P2+.93,za-.03,zb+.03,'V'); caixa('superior','inox',7.19,7.205,P2+.86,P2+.88,za+.08,zb-.08,'V')
+caixa('terreo','laca',xa,xb+.05,1.05,1.60,za-.05,zb+.05,'V')
 for x in(7.62,7.84,8.06): tubo('terreo','inoxFosco',(x,2.1,4.98),(x,2.1,8.6),.003,6)
 caixa('terreo','laca',7.86,8.37,.08,.86,10.5,11.3); caixa('terreo','sinter',7.84,8.38,.86,.89,10.48,11.32)
-# quintal: cisterna de chuva 5.000 L, reserva potável 3.000 L e pressurizador
-for (z,d,hh,m) in((14.75,.42,1.75,'polietileno'),(16.9,.42,1.62,'polietileno')):
-    for dz in((-.62,.62) if z<16 else (-.45,.45)):
-        lathe('lote',m,-1.05,-.05,z+dz,[(d,0),(d,.3),(d-.015,.32),(d-.015,.36),(d,.38),(d,.8),(d-.015,.82),(d-.015,.86),(d,.88),(d,hh-.2),(d*.6,hh-.04),(.16,hh),(.16,hh+.05),(.001,hh+.06)],30)
-caixa('lote','plastico',-1.35,-.95,-.05,.42,18.1,18.5,'V')
+# =============================== SUBSOLO: tubo canadense, cisternas enterradas ===============================
+SUB='subsolo'
+def tubos(pts,r,m='tuboAr',c=SUB):
+    for a,b in zip(pts,pts[1:]): tubo(c,m,a,b,r,14)
+    for p in pts[1:-1]: lathe(c,m,p[0],p[1],p[2],[(r*math.sin(math.pi*k/6)+1e-4,-r*math.cos(math.pi*k/6)) for k in range(7)],14)
+def circuitos_ar():
+    """três serpentinas de 3 pernas: lista de polilinhas em planta (x,z), da distribuição (SO) à coleta (NE)"""
+    o=[]
+    for k in range(TB['n']):
+        z=TB['z0']+k*3*TB['p']; p=TB['p']; o.append([(TB['xm'],z),(TB['xb'],z),(TB['xb'],z+p),(TB['xa'],z+p),(TB['xa'],z+2*p),(TB['xc'],z+2*p)])
+    return o
+CIRC_AR=circuitos_ar(); L_AR=[sum(math.dist(a,b) for a,b in zip(c,c[1:])) for c in CIRC_AR]
+zm=TB['z0']+(3*TB['n']-1)*TB['p']
+def yar(k,i,n): return TB['yf']+(TB['yc']-TB['yf'])*i/(n-1)
+for c in CIRC_AR: tubos([(x,yar(0,i,len(c)),z) for i,(x,z) in enumerate(c)],TB['D']/2)
+cx_,cz_=TB['cap']; ZD=23.60
+tubos([(cx_,.30,cz_),(cx_,TB['yf'],cz_),(cx_,TB['yf'],ZD),(TB['xm'],TB['yf'],ZD),(TB['xm'],TB['yf'],TB['z0'])],.15)
+TRON=[[(TB['xc'],TB['yc'],ZD),(TB['xc'],TB['yc'],16.05),(TB['tx'][1],TB['yc']+.10,16.05)]]
+tubos(TRON[0],.15)
+T_NE=[(TB['tx'][1],TB['yc']+.10,16.05),(TB['tx'][1],-.80,5.40),(7.60,-.75,5.40),(7.60,.245,5.40),(7.24,.245,5.40)]
+T_EN=[(TB['tx'][1],TB['yc']+.12,15.75),(TB['tx'][0],TB['yc']+.14,15.75),(TB['tx'][0],-.80,3.60),(3.77,-.70,3.60),(3.77,-.68,2.50),(3.77,.22,2.50)]
+tubos(T_NE,.10); tubos(T_EN,.10)
+lathe(SUB,'cisterna',TB['poco'][0],-2.30,TB['poco'][1],[(.30,0),(.30,2.27),(.001,2.27)],20)              # poço de dreno do condensado
+for n_,(x1,x2,z1,z2,y) in CIS.items(): caixa(SUB,'cisterna' if n_=='chuva' else 'potavel',x1,x2,y,-.35,z1,z2,'V'); lathe(SUB,'cisterna' if n_=='chuva' else 'potavel',(x1+x2)/2,-.35,(z1+z2)/2,[(.30,0),(.30,.33)],20)
+for x,z,r in((TB['poco'][0],TB['poco'][1],.32),((CIS['chuva'][0]+CIS['chuva'][1])/2,(CIS['chuva'][2]+CIS['chuva'][3])/2,.34),((CIS['potavel'][0]+CIS['potavel'][1])/2,(CIS['potavel'][2]+CIS['potavel'][3])/2,.34)): lathe('lote','concretoClaro',x,-.05,z,[(r,0),(r,.035),(.001,.035)],28); lathe('lote','galv',x,-.0149,z,[(r*.72,0),(r*.72,.004),(.001,.004)],28)
+# captação do ar: torre com tela, filtro e ventilador, à sombra das árvores
+caixa('lote','reboco',cx_-.35,cx_+.35,-.05,.35,cz_-.35,cz_+.35); caixa('lote','reboco',cx_-.38,cx_+.38,1.35,1.43,cz_-.38,cz_+.38)
+for a,b in((-.35,-.35),(.29,-.35),(-.35,.29),(.29,.29)): caixa('lote','reboco',cx_+a,cx_+a+.06,.35,1.35,cz_+b,cz_+b+.06)
+k=.40
+while k<1.33:
+    for q in((cx_-.29,cx_+.29,cz_-.34,cz_-.29),(cx_-.29,cx_+.29,cz_+.29,cz_+.34),(cx_-.34,cx_-.29,cz_-.29,cz_+.29),(cx_+.29,cx_+.34,cz_-.29,cz_+.29)): caixa('lote','esquadria',q[0],q[1],k,k+.012,q[2],q[3],'V')
+    k+=.075
+caixa('lote','preto',cx_-.27,cx_+.27,.35,1.34,cz_-.27,cz_+.27,'V')
+# chegada do ar na sala: grelha baixa na parede NE e banco-sapateira ao lado da porta de entrada
+def grelha(c,x,za,zb,ya,yb,d):
+    caixa(c,'esquadria',x,x+d*.012,ya-.02,yb+.02,za-.02,zb+.02,'V'); k=ya+.012
+    while k<yb-.01: caixa(c,'inoxFosco',x+d*.012,x+d*.02,k,k+.010,za,zb,'V'); k+=.026
+caixa('terreo','reboco',7.375,7.82,-.03,.46,5.08,5.72); g=TB['ne']; grelha('terreo',7.225,g[0],g[1],g[2],g[3],-1)
+b_=TB['bc']; caixa('terreo','laca',b_[0],b_[1]-.02,0,b_[4]-.04,b_[2],b_[3]); caixa('terreo','madeira',b_[0],b_[1],b_[4]-.04,b_[4],b_[2]-.02,b_[3]+.02); g=TB['bcg']; grelha('terreo',b_[1]-.02,g[0],g[1],g[2],g[3],1)
+# telas solares externas recolhidas (caixa no topo dos vidros que pegam sol)
+caixa('superior','esquadria',3.70,7.10,JNO['y1']+.02,JNO['y1']+.14,-.21,-.077,'V'); caixa('superior','esquadria',-.21,-.077,GES-.02,GES+.10,13.02,15.55,'V')
+for x in(3.72,7.06): barra('superior','esquadria',(x,P2,-.12),(x,JNO['y1']+.02,-.12),.012)
+# vigas da faixa do mezanino: POSIÇÃO PROPOSTA, perfil a calcular (I de 200 só como referência de espaço no forro)
+def vigaI(x1,z1,x2,z2,y=3.0,hh=.20,bf=.10):
+    q=(lambda a,b,ya,yb:caixa('estrutura','galv',x1,x2,ya,yb,z1+a,z1+b,'V')) if z1==z2 else (lambda a,b,ya,yb:caixa('estrutura','galv',x1+a,x1+b,ya,yb,z1,z2,'V'))
+    q(-bf/2,bf/2,y-.01,y); q(-.004,.004,y-hh+.01,y-.01); q(-bf/2,bf/2,y-hh,y-hh+.01)
+for z in VMZ: vigaI(3.5,z,7.3,z)
+vigaI(EX1-.06,EZ2+.05,EX1-.06,VMZ[1]); vigaI(3.5,EZ2+.05,EX1-.06,EZ2+.05)
+# viga da borda da laje da copa e do quarto (vão 7,30, já prevista na R01) e viga da lateral do corredor, que faltavam no 3D
+vigaI(0,VBC[0],7.3,VBC[0]); vigaI(VBC[1],5.5,VBC[1],VBC[0]-.05)
 # =============================== LOTE E ENTORNO ===============================
 G='lote'
 plano(G,'pisoGaragem',-1.72,3.35,-4.0,-.075,-.02)                                       # rampa de acesso
@@ -630,10 +723,10 @@ def moita(nome,seed,n,rx,ry,Lf,W=.5,arq=False):
 moita('buxo',31,900,.36,.62,.075); moita('capim',32,170,0,0,.75,.016,True); moita('forra',33,260,.30,.20,.10,.6)
 INST=[]   # (nome,x,y,z,rot,esc)
 rd=random.Random(77)
-INST+=[('arv1',7.2,-.04,24.4,0.4,.92),('arv2',-.3,-.04,24.6,2.1,.95)]
+INST+=[('arv1',7.55,-.04,24.75,0.4,.92),('arv2',.35,-.04,24.75,2.1,.95)]
 x=3.85
 while x<8.35: INST.append(('capim' if rd.random()<.55 else 'forra',x,-.03,-1.34+rd.uniform(-.08,.08),rd.uniform(0,6.28),rd.uniform(.8,1.15))); x+=rd.uniform(.20,.30)
-for i in range(9): INST.append(('buxo',.2+i*.92,-.04,25.55,rd.uniform(0,6),rd.uniform(1.0,1.25)))
+for i in(0,1,2,3,4,8): INST.append(('buxo',.2+i*.92,-.04,25.55,rd.uniform(0,6),rd.uniform(1.0,1.25)))
 for z in(1.05,1.6,3.0,4.4,4.65): INST.append(('forra',7.55 if z<2 else 8.3,-.03,z,rd.uniform(0,6),rd.uniform(.8,1.1)))
 LONGE=[]
 for i in range(330):
@@ -649,6 +742,7 @@ for i in range(6400):
     y=rd.uniform(.08,2.95); z=rd.uniform(.9,4.82); prof=.05+.15*(.5+.5*math.sin(z*3.1+1.3*math.sin(y*2.3))*math.cos(y*2.6+z))
     big=(math.sin(z*2.2+y*1.7)>.35); d=np.array([-1.0,-.55,0])+rv()*.75; folha(V,F,(8.48-prof*rd.uniform(.2,1),y,z),d,(0,1,0),rd.uniform(.11,.19) if big else rd.uniform(.06,.11),rd.uniform(.05,.085) if big else rd.uniform(.028,.05))
 PV=dict(v=np.array(V),f=F)
+import moveis
 # lâminas de grama: base (instâncias geradas no Blender e no navegador com a mesma regra)
 GRAMA=[(3.47,8.5,-3.98,-1.7),(-.33,8.5,15.72,18.8),(-1.55,8.5,18.8,25.95)]
 if __name__=='__main__':
