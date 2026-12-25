@@ -26,4 +26,4 @@ Os scripts usam os caminhos `/home/claude/render` e `/home/claude/projeto_casa_p
 | `confere.py` | Confere folhas, 3D, instalações e planilha contra `casa.py`. Falha se algo divergir |
 
 Precisa de `reportlab` e das fontes Archivo e IBM Plex Mono em TTF (pasta na variável `FONTES`).
-Todas as cotas são medidas no modelo; nenhuma é digitada. Os scripts `pranchas.py` e `aplica.py` são da Revisão 01 e ficam só como registro.
+Todas as cotas são medidas no modelo; nenhuma é digitada.

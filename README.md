@@ -10,7 +10,6 @@ Cada gravação feita pelo site vira um **commit** nos arquivos `dados/*.json`.
 projeto_casa_pedro/
 ├── index.html            → painel: régua de obra, etapas, cotações, comparativo
 ├── blueprints.html       → caderno R02, 24 folhas A2 (F-00 a F-23), gerado do 3D
-├── blueprints-r01.html   → caderno da Revisão 01, guardado para comparação
 ├── caderno-q22-l8-r02.pdf → o mesmo caderno em PDF vetorial A2
 ├── img/pranchas/         → imagens do 3D usadas nas folhas
 ├── circuitos.html        → instalações: E-01 a E-03 (elétrica), H-01 a H-03 (hidráulica)

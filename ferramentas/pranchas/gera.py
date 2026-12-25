@@ -34,7 +34,7 @@ main{{padding:16px;display:grid;gap:20px;justify-items:center;min-width:0}} .fol
 @media (max-width:860px){{body{{display:block}} nav{{position:static;height:auto;border-right:0;border-bottom:1px solid var(--K)}} main{{padding:8px}} .folha{{width:100%;overflow-x:auto}} .folha svg{{min-width:900px}}}}
 @media print{{:root{{{v(CLARO)}}} html,body{{background:#fff;display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}} nav{{display:none}} main{{display:block;padding:0}} .folha{{width:420mm;height:594mm;box-shadow:none;break-after:page;break-inside:avoid;overflow:hidden}} .folha:last-child{{break-after:auto}} .folha svg{{width:420mm;height:594mm;min-width:0}}}}
 </style></head><body>
-<nav aria-label="Folhas do caderno"><span class="topo">Residência Q22 · L8<br>Revisão 02</span><a href="index.html">Painel de obra</a><a href="modelo-3d.html">Casa em 3D</a><a href="circuitos.html">Instalações</a><a href="{pdfnome}" download>Baixar PDF em A2</a><a href="blueprints-r01.html">Ver a revisão 01</a><button id="papel" type="button">Ver em papel claro</button><hr>{nav}</nav>
+<nav aria-label="Folhas do caderno"><span class="topo">Residência Q22 · L8<br>Revisão 02</span><a href="index.html">Painel de obra</a><a href="modelo-3d.html">Casa em 3D</a><a href="circuitos.html">Instalações</a><a href="{pdfnome}" download>Baixar PDF em A2</a><button id="papel" type="button">Ver em papel claro</button><hr>{nav}</nav>
 <main>{corpo}</main>
 <script>const b=document.getElementById('papel');b.onclick=()=>{{const r=document.documentElement,c=r.dataset.papel==='claro';c?delete r.dataset.papel:r.dataset.papel='claro';b.textContent=c?'Ver em papel claro':'Ver em papel azul'}};</script>
 </body></html>
